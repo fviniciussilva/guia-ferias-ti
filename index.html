@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Estudos — Férias TI (Redes, SQL e Python)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-elev: #11182c;
+      --bg-card: #161f38;
+      --bg-card-hover: #1c2745;
+      --bg-code: #0a0f1d;
+      --border: #253256;
+      --text: #e6ecff;
+      --text-muted: #98a6cc;
+      --text-soft: #6f7fa8;
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, #162142 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Layout Principal */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: rgba(11, 16, 32, 0.94);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1rem; line-height: 1.25; font-weight: 700; }
+    .brand p { font-size: 0.76rem; color: var(--text-muted); }
+
+    .nav-group-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      padding: 0 10px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { background: var(--bg-card); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(99, 102, 241, 0.16);
+      border-color: rgba(99, 102, 241, 0.45);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .nav-pill {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .nav-btn.active .nav-pill {
+      background: rgba(99, 102, 241, 0.3);
+      border-color: var(--primary-light);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .small-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    /* Área Principal */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .progress-box { flex: 1; max-width: 420px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Timer 30 min */
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--cyan);
+      min-width: 54px;
+      text-align: center;
+    }
+    .timer-widget.running .timer-display { color: var(--emerald); }
+    .timer-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .timer-btn:hover { background: var(--primary); border-color: var(--primary); }
+
+    /* Conteúdo */
+    .content {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Tipografia e Cards */
+    .hero {
+      background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(34,211,238,0.08));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { color: var(--text-muted); max-width: 78ch; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card h4 { font-size: 0.98rem; margin: 14px 0 6px; color: var(--cyan); }
+    .card p { color: var(--text-muted); margin-bottom: 10px; font-size: 0.94rem; }
+    .card ul, .card ol { margin: 8px 0 12px 20px; color: var(--text-muted); font-size: 0.93rem; }
+    .card li { margin-bottom: 5px; }
+    .card strong { color: var(--text); }
+
+    .pillar-card {
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pillar-card:hover { transform: translateY(-2px); border-color: var(--primary-light); }
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .tag-net { background: rgba(34,211,238,0.14); color: var(--cyan); }
+    .tag-sql { background: rgba(251,191,36,0.14); color: var(--amber); }
+    .tag-py { background: rgba(52,211,153,0.14); color: var(--emerald); }
+
+    /* Callouts */
+    .callout {
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      margin: 12px 0;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--primary);
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--text);
+    }
+    .callout.tip { border-left-color: var(--emerald); background: rgba(52, 211, 153, 0.09); }
+    .callout.warn { border-left-color: var(--amber); background: rgba(251, 191, 36, 0.1); }
+    .callout.danger { border-left-color: var(--rose); background: rgba(251, 113, 133, 0.1); }
+    .callout strong { display: inline; }
+
+    /* Code */
+    code {
+      font-family: var(--font-mono);
+      background: rgba(10, 15, 29, 0.85);
+      border: 1px solid rgba(129, 140, 248, 0.22);
+      color: #c7d2fe;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+    pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #dbeafe;
+    }
+    pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--primary-light); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #4f46e5; border-color: #4f46e5; }
+    .btn-emerald {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+    }
+    .btn-emerald:hover { background: rgba(52, 211, 153, 0.26); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    /* Lesson Header + Checkbox */
+    .lesson-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .lesson-card.done { border-color: rgba(52, 211, 153, 0.45); }
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .lesson-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .lesson-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--primary-light);
+    }
+    .lesson-body { padding: 18px 20px; }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .check-label:hover { border-color: var(--emerald); color: var(--text); }
+    .check-label input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
+    .lesson-card.done .check-label {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--emerald);
+    }
+
+    /* Roadmap 21 dias */
+    .roadmap-list { display: flex; flex-direction: column; gap: 8px; }
+    .day-row {
+      display: grid;
+      grid-template-columns: 30px 76px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s;
+    }
+    .day-row.completed {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.06);
+    }
+    .day-row.completed .day-title { text-decoration: line-through; color: var(--text-muted); }
+    .day-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .day-title { font-weight: 600; font-size: 0.92rem; }
+    .day-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Tabelas */
+    .table-wrap { overflow-x: auto; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-elev); color: var(--cyan); font-weight: 700; font-family: var(--font-mono); font-size: 0.8rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* Terminal Simulador de Redes */
+    .terminal-box {
+      background: #060911;
+      border: 1px solid #2b3a63;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 14px 0;
+      font-family: var(--font-mono);
+    }
+    .terminal-bar {
+      background: #121a30;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .terminal-dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #fb7185; } .dot.y { background: #fbbf24; } .dot.g { background: #34d399; }
+    .terminal-output {
+      padding: 14px;
+      min-height: 210px;
+      max-height: 340px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #d1fae5;
+      white-space: pre-wrap;
+    }
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid #1e2947;
+      background: #090e1c;
+    }
+    .terminal-prompt { color: var(--cyan); font-weight: 700; font-size: 0.84rem; white-space: nowrap; }
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+    .quick-cmds { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #0d1426; border-top: 1px solid #1e2947; }
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .chip:hover { color: #fff; border-color: var(--cyan); }
+    .scenario-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scenario-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .scenario-btn.active {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Laboratório SQL */
+    .sql-editor {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      padding: 13px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.5;
+    }
+    .sql-editor:focus { border-color: var(--amber); }
+    .sql-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+    .sql-feedback {
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+      display: none;
+    }
+    .sql-feedback.ok { display: block; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+    .sql-feedback.err { display: block; background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.45); color: #fecdd3; }
+    .sql-feedback.info { display: block; background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.45); color: #c7d2fe; }
+
+    .challenge-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .ch-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ch-pill.active { border-color: var(--amber); color: var(--amber); background: rgba(251, 191, 36, 0.12); }
+    .ch-pill.solved { border-color: var(--emerald); color: var(--emerald); background: rgba(52, 211, 153, 0.12); }
+
+    /* Quizzes */
+    .quiz-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .quiz-q { font-weight: 600; margin-bottom: 10px; font-size: 0.94rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 7px; }
+    .quiz-opt {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.14s;
+    }
+    .quiz-opt:hover { border-color: var(--primary-light); background: var(--bg-card-hover); }
+    .quiz-opt.correct { border-color: var(--emerald); background: rgba(52, 211, 153, 0.16); color: #d1fae5; }
+    .quiz-opt.wrong { border-color: var(--rose); background: rgba(251, 113, 133, 0.16); color: #ffe4e6; }
+    .quiz-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: rgba(99, 102, 241, 0.12);
+      border-left: 3px solid var(--primary-light);
+      display: none;
+    }
+    .quiz-explain.show { display: block; }
+
+    /* Dicas Progressivas / Details */
+    details.hint-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin: 7px 0;
+    }
+    details.hint-box summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--amber);
+      user-select: none;
+    }
+    details.hint-box.solution summary { color: var(--emerald); }
+    details.hint-box .hint-content { margin-top: 8px; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Exercício Python Card */
+    .py-ex {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .py-ex-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .file-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    /* Mobile */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 25;
+    }
+    @media (max-width: 920px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: -290px;
+        width: 270px;
+        transition: left 0.22s ease;
+      }
+      .sidebar.open { left: 0; }
+      .overlay.open { display: block; }
+      .menu-toggle { display: inline-flex; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .day-row { grid-template-columns: 26px 68px 1fr; }
+      .day-row .btn { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&gt;_</div>
+        <div>
+          <h1>Férias TI — Base Real</h1>
+          <p>30 min/dia • Sem pular etapa</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Roteiro</div>
+        <div class="nav-list">
+          <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
+            <span class="nav-left">🗺️ Mapa 21 Dias</span>
+            <span class="nav-pill" id="pill-days">0/21</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Os 3 Pilares</div>
+        <div class="nav-list">
+          <button class="nav-btn" data-tab="redes" onclick="switchTab('redes')">
+            <span class="nav-left">🌐 1. Redes N1</span>
+            <span class="nav-pill" id="pill-redes">0/4</span>
+          </button>
+          <button class="nav-btn" data-tab="sql" onclick="switchTab('sql')">
+            <span class="nav-left">🗄️ 2. SQL na Mão</span>
+            <span class="nav-pill" id="pill-sql">0/5</span>
+          </button>
+          <button class="nav-btn" data-tab="python" onclick="switchTab('python')">
+            <span class="nav-left">🐍 3. Python Zero</span>
+            <span class="nav-pill" id="pill-python">0/7</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Treino & Consulta</div>
+        <div class="nav-list">
+          <button class="nav-btn" data-tab="simulado" onclick="switchTab('simulado')">
+            <span class="nav-left">🎯 Simulado Geral</span>
+            <span class="nav-pill" id="pill-sim">12 Q</span>
+          </button>
+          <button class="nav-btn" data-tab="cola" onclick="switchTab('cola')">
+            <span class="nav-left">📋 Cola & Git</span>
+            <span class="nav-pill">Ref</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div style="font-size: 0.76rem; color: var(--text-soft);">
+          Progresso salvo automaticamente neste navegador.
+        </div>
+        <div class="small-actions">
+          <button class="btn btn-sm" onclick="exportProgress()">⬇️ Backup</button>
+          <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">⬆️ Restaurar</button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)" />
+        <button class="btn btn-sm" style="color: var(--rose);" onclick="resetProgress()">🗑️ Zerar progresso</button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar(true)">☰</button>
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span>Progresso total do curso</span>
+              <strong id="globalProgressText">0% (0/16 aulas)</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="globalProgressBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-widget" id="timerWidget" title="Timer de foco diário">
+          <span>⏱️</span>
+          <span class="timer-display" id="timerDisplay">30:00</span>
+          <button class="timer-btn" id="timerStartBtn" onclick="toggleTimer()">Iniciar</button>
+          <button class="timer-btn" onclick="resetTimer(30)">30m</button>
+          <button class="timer-btn" onclick="resetTimer(15)">15m</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ==================== ABA 1: VISÃO GERAL & MAPA 21 DIAS ==================== -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="hero">
+            <span class="hero-badge">Plano Privado de Férias • 30 min por dia</span>
+            <h2>Sua base real em Redes, SQL e Python — sem pular etapa</h2>
+            <p>
+              Nada de assistir 40 horas de vídeo sem praticar, nem de deixar IA escrever código por você.
+              Aqui você estuda <strong>30 minutos por dia</strong> durante 21 dias, resolvendo problemas reais no
+              terminal simulado, escrevendo SQL na mão e programando Python direto no seu <strong>VS Code</strong>.
+            </p>
+          </div>
+
+          <div class="callout tip">
+            <strong>Regra de ouro das suas férias:</strong>
+            1) Aperte <strong>Iniciar</strong> no timer de 30 minutos lá no topo.
+            2) Leia a aula curta do dia e faça a prática sem copiar e colar.
+            3) Em Python, abra o arquivo correspondente na pasta <code>python-pratica/</code> no VS Code e quebre a cabeça antes de abrir as dicas.
+            4) Ao terminar, marque o dia como concluído e faça um <code>git commit</code> para registrar sua evolução.
+          </div>
+
+          <div class="grid-3">
+            <div class="card pillar-card" onclick="switchTab('redes')">
+              <div>
+                <span class="pillar-tag tag-net">DIAS 1 A 3 • SUPORTE N1</span>
+                <h3>🌐 1. Redes Básicas</h3>
+                <p>IP, DNS, Gateway, DHCP, <code>ping</code>, <code>ipconfig</code> e cabo vs Wi-Fi. O núcleo de 80% das entrevistas de Suporte N1.</p>
+              </div>
+              <div>
+                <div class="progress-meta"><span>Progresso</span><span id="card-redes-pct">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="card-redes-bar"></div></div>
+              </div>
+            </div>
+
+            <div class="card pillar-card" onclick="switchTab('sql')">
+              <div>
+                <span class="pillar-tag tag-sql">DIAS 4 A 9 • DADOS</span>
+                <h3>🗄️ 2. SQL na Mão</h3>
+                <p><code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>INNER JOIN</code> e <code>COUNT</code> com laboratório interativo no navegador.</p>
+              </div>
+              <div>
+                <div class="progress-meta"><span>Progresso</span><span id="card-sql-pct">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="card-sql-bar"></div></div>
+              </div>
+            </div>
+
+            <div class="card pillar-card" onclick="switchTab('python')">
+              <div>
+                <span class="pillar-tag tag-py">DIAS 10 A 21 • BASE DEV</span>
+                <h3>🐍 3. Lógica em Python</h3>
+                <p>Variáveis, <code>if/else</code>, <code>for</code>, listas, dicionários e funções simples — sem framework, consolidando sua linguagem principal.</p>
+              </div>
+              <div>
+                <div class="progress-meta"><span>Progresso</span><span id="card-py-pct">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="card-py-bar"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📅 Cronograma Guiado de 21 Dias (30 min/dia)</h3>
+            <p>Marque cada dia apenas quando terminar a leitura <strong>e</strong> a prática. Se falhar um dia, apenas continue do próximo — consistência vence perfeição.</p>
+            <div class="roadmap-list" id="roadmapContainer"></div>
+          </div>
+        </section>
+
+        <!-- ==================== ABA 2: MÓDULO 1 — REDES BÁSICAS ==================== -->
+        <section class="tab-panel" id="tab-redes">
+          <div class="hero">
+            <span class="hero-badge">Módulo 1 • Dias 1 a 3</span>
+            <h2>🌐 Redes Básicas para Suporte N1</h2>
+            <p>
+              Você não precisa decorar cálculos complexos de sub-rede agora. Você precisa saber <strong>o que cada peça faz</strong>
+              e <strong>como diagnosticar em 2 minutos</strong> por que um computador ficou sem internet ou sem acesso ao sistema da empresa.
+            </p>
+          </div>
+
+          <!-- Aula 1.1 -->
+          <article class="lesson-card" data-lesson="redes-1">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 1.1</span>
+                <h3>IP, Máscara, Gateway e Rede Local (LAN) vs Internet (WAN)</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('redes-1', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Pense na rede da empresa ou da sua casa como um <strong>condomínio fechado</strong>:</p>
+              <ul>
+                <li><strong>Endereço IP (IPv4):</strong> é o número da sua casa dentro do condomínio (ex: <code>192.168.1.25</code>). Sem IP, nenhum dado sabe para onde voltar.</li>
+                <li><strong>Máscara de Sub-rede:</strong> diz qual parte do IP é o "nome do condomínio" e qual parte é a "casa". Ex: <code>255.255.255.0</code> significa que os 3 primeiros blocos (<code>192.168.1</code>) identificam a rede local e o último (<code>.25</code>) identifica o computador.</li>
+                <li><strong>Gateway Padrão (Default Gateway):</strong> é a <strong>portaria / roteador</strong>. Se você quer falar com outro PC da mesma sala (LAN), fala direto. Se quer acessar o Google (WAN / fora do condomínio), o pacote precisa passar pelo Gateway (ex: <code>192.168.1.1</code>).</li>
+                <li><strong>IP Privado vs IP Público:</strong> dentro da empresa/casa usamos faixas privadas (<code>192.168.x.x</code>, <code>10.x.x.x</code>, <code>172.16.x.x</code>). Na internet, o roteador sai usando um <strong>IP Público</strong> entregue pela operadora.</li>
+                <li><strong>Loopback (<code>127.0.0.1</code>):</strong> é o endereço do próprio computador ("eu mesmo"). Testar <code>ping 127.0.0.1</code> verifica se a placa de rede e o protocolo TCP/IP do Windows estão saudáveis.</li>
+              </ul>
+
+              <div class="callout warn">
+                <strong>Pergunta clássica de entrevista N1:</strong> "Para que serve o Gateway Padrão?"<br />
+                <strong>Resposta curta e certeira:</strong> "É o endereço do roteador que conecta a rede local (LAN) às redes externas, como a internet. Sem gateway configurado ou respondendo, a máquina até conversa na rede interna, mas não sai para a internet."
+              </div>
+            </div>
+          </article>
+
+          <!-- Aula 1.2 -->
+          <article class="lesson-card" data-lesson="redes-2">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 1.2</span>
+                <h3>DNS e DHCP — Os dois serviços que mais geram chamados</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('redes-2', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <div class="grid-2">
+                <div class="card" style="margin-bottom:0; background: var(--bg-elev);">
+                  <h4>📖 DNS (Domain Name System)</h4>
+                  <p>É a <strong>agenda telefônica da internet</strong>. Humanos decoram <code>google.com</code>, mas computadores só falam com números IP (como <code>142.250.219.14</code>).</p>
+                  <p>O servidor DNS traduz o nome para o IP. Exemplos públicos famosos: <code>8.8.8.8</code> (Google) e <code>1.1.1.1</code> (Cloudflare).</p>
+                  <p><strong>Sintoma clássico de falha de DNS:</strong> <code>ping 8.8.8.8</code> funciona, mas <code>ping google.com</code> falha e os sites não abrem no navegador!</p>
+                </div>
+
+                <div class="card" style="margin-bottom:0; background: var(--bg-elev);">
+                  <h4>🎟️ DHCP (Dynamic Host Configuration Protocol)</h4>
+                  <p>É o <strong>recepcionista automático</strong> da rede. Quando você espeta o cabo ou conecta no Wi-Fi, o servidor DHCP entrega automaticamente: <strong>IP + Máscara + Gateway + DNS</strong>.</p>
+                  <p>Sem DHCP, você teria que digitar tudo na mão (IP estático) em cada máquina.</p>
+                  <p><strong>Sintoma clássico de falha de DHCP:</strong> o Windows se dá um IP começando com <code>169.254.x.x</code> (chamado de <strong>APIPA</strong>) e fica sem Gateway. Significa: "pedi um IP na rede e ninguém respondeu".</p>
+                </div>
+              </div>
+
+              <div class="callout tip">
+                <strong>Dica de ouro no Windows:</strong> Quando um PC pega IP <code>169.254.x.x</code> ou perde configuração, depois de checar o cabo/switch, dois comandos famosos de suporte são <code>ipconfig /release</code> (libera o IP atual) seguido de <code>ipconfig /renew</code> (pede um IP novo ao DHCP).
+              </div>
+            </div>
+          </article>
+
+          <!-- Aula 1.3 -->
+          <article class="lesson-card" data-lesson="redes-3">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 1.3</span>
+                <h3>Cabo (Ethernet) vs Wi-Fi &amp; Roteiro de Diagnóstico com ping e ipconfig</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('redes-3', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Critério</th>
+                      <th>Cabo de Rede (Ethernet / RJ-45)</th>
+                      <th>Wi-Fi (Sem Fio)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Estabilidade</strong></td><td>Alta (sem interferência de paredes/micro-ondas)</td><td>Oscila com distância, paredes e muitos aparelhos</td></tr>
+                    <tr><td><strong>Latência (ping)</strong></td><td>Baixa e constante (ex: 1ms até o roteador)</td><td>Mais alta e variável (picos de perda de pacote)</td></tr>
+                    <tr><td><strong>Velocidade real</strong></td><td>Entrega quase 100% da banda contratada</td><td>Perde velocidade conforme se afasta do Access Point</td></tr>
+                    <tr><td><strong>No Suporte N1</strong></td><td>Checar encaixe do RJ-45 e se o LED da placa acende</td><td>Checar SSID correto, sinal fraco, modo avião, driver</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>🩺 Roteiro Profissional de Diagnóstico N1 (ordem que impressiona entrevistador)</h4>
+              <ol>
+                <li><strong>Camada Física (o básico que salva vidas):</strong> o cabo está firme? A luz da placa de rede acendeu? O Wi-Fi está na rede certa? Acontece só nesse PC ou no setor inteiro?</li>
+                <li><strong>Ver a identidade da máquina (<code>ipconfig</code> / <code>ipconfig /all</code>):</strong> pegou IP válido (ex: <code>192.168.x.x</code>) ou caiu em <code>169.254.x.x</code>? Tem Gateway e DNS?</li>
+                <li><strong>Testar até o roteador (<code>ping 192.168.1.1</code>):</strong> se não pinga o Gateway, o problema é interno (cabo, Wi-Fi, switch ou roteador).</li>
+                <li><strong>Testar saída para internet por IP (<code>ping 8.8.8.8</code>):</strong> se o Gateway responde e o <code>8.8.8.8</code> não, a operadora/link de internet caiu.</li>
+                <li><strong>Testar resolução de nomes (<code>ping google.com</code> ou <code>nslookup google.com</code>):</strong> se <code>8.8.8.8</code> responde mas <code>google.com</code> não, o problema é <strong>DNS</strong>!</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Aula 1.4: Laboratório Interativo + Quiz -->
+          <article class="lesson-card" data-lesson="redes-4">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">PRÁTICA 1.4</span>
+                <h3>💻 Simulador de Terminal CMD + Simulado de Entrevista N1</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('redes-4', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Escolha um dos <strong>3 cenários reais</strong> abaixo e use os comandos do terminal para investigar a rede como um Analista de Suporte N1. Você pode digitar no prompt ou clicar nos atalhos.</p>
+
+              <div class="terminal-box">
+                <div class="terminal-bar">
+                  <div class="terminal-dots">
+                    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                    <span style="margin-left:8px; color:var(--text-muted);">Prompt de Comando — Diagnóstico N1</span>
+                  </div>
+                  <div class="scenario-tabs">
+                    <button class="scenario-btn active" id="sc-ok" onclick="setNetScenario('ok')">Cenário A: Normal</button>
+                    <button class="scenario-btn" id="sc-dns" onclick="setNetScenario('dns')">Cenário B: Chamado #401</button>
+                    <button class="scenario-btn" id="sc-dhcp" onclick="setNetScenario('dhcp')">Cenário C: Chamado #402</button>
+                  </div>
+                </div>
+                <div class="terminal-output" id="termOutput"></div>
+                <div class="terminal-input-row">
+                  <span class="terminal-prompt">C:\SuporteN1&gt;</span>
+                  <input class="terminal-input" id="termInput" placeholder="Digite um comando (ex: ipconfig, ping 8.8.8.8, help) e aperte Enter" autocomplete="off" />
+                  <button class="btn btn-sm btn-primary" onclick="runTermFromInput()">Executar</button>
+                </div>
+                <div class="quick-cmds">
+                  <button class="chip" onclick="runTermCmd('help')">help</button>
+                  <button class="chip" onclick="runTermCmd('ipconfig')">ipconfig</button>
+                  <button class="chip" onclick="runTermCmd('ipconfig /all')">ipconfig /all</button>
+                  <button class="chip" onclick="runTermCmd('ping 127.0.0.1')">ping 127.0.0.1</button>
+                  <button class="chip" onclick="runTermCmd('ping 192.168.1.1')">ping 192.168.1.1</button>
+                  <button class="chip" onclick="runTermCmd('ping 8.8.8.8')">ping 8.8.8.8</button>
+                  <button class="chip" onclick="runTermCmd('ping google.com')">ping google.com</button>
+                  <button class="chip" onclick="runTermCmd('nslookup google.com')">nslookup google.com</button>
+                  <button class="chip" onclick="runTermCmd('cls')">cls</button>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>Missão prática:</strong> Troque para o <strong>Cenário B</strong> e para o <strong>Cenário C</strong>, rode <code>ipconfig</code>, <code>ping 8.8.8.8</code> e <code>ping google.com</code> em cada um, e tente diagnosticar qual serviço falhou antes de responder o quiz abaixo!
+              </div>
+
+              <h4>🎯 Quiz de Entrevista — Suporte N1 (6 perguntas)</h4>
+              <div id="redesQuizContainer"></div>
+            </div>
+          </article>
+        </section>
+        <!-- ==================== ABA 3: MÓDULO 2 — SQL BÁSICO NA MÃO ==================== -->
+        <section class="tab-panel" id="tab-sql">
+          <div class="hero">
+            <span class="hero-badge">Módulo 2 • Dias 4 a 9</span>
+            <h2>🗄️ SQL Básico na Mão (Feijão com Arroz de Verdade)</h2>
+            <p>
+              Todo sistema — seja suporte, ERP, banco ou aplicativo — guarda dados em tabelas.
+              Dominar <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code> e <code>INNER JOIN</code> escrevendo
+              na mão (sem copiar pronto) te coloca na frente da maioria dos iniciantes.
+            </p>
+          </div>
+
+          <!-- Aula 2.1 -->
+          <article class="lesson-card" data-lesson="sql-1">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.1</span>
+                <h3>Tabelas, Linhas, Colunas, Chave Primária (PK) e Chave Estrangeira (FK)</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('sql-1', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Imagine uma planilha bem organizada onde cada aba é uma <strong>tabela</strong>:</p>
+              <ul>
+                <li><strong>Tabela:</strong> guarda um tipo de coisa (ex: <code>clientes</code>, <code>tecnicos</code>, <code>chamados</code>).</li>
+                <li><strong>Coluna (Campo):</strong> um atributo (ex: <code>nome</code>, <code>email</code>, <code>status</code>).</li>
+                <li><strong>Linha (Registro):</strong> um item específico (ex: o chamado número 101 da cliente Ana).</li>
+                <li><strong>Chave Primária (PK — Primary Key):</strong> um código único que nunca se repete na tabela (ex: <code>id</code>). É como o CPF de cada linha.</li>
+                <li><strong>Chave Estrangeira (FK — Foreign Key):</strong> uma coluna que aponta para o <code>id</code> de outra tabela. Ex: na tabela <code>chamados</code>, a coluna <code>cliente_id</code> guarda o <code>id</code> de quem abriu o chamado na tabela <code>clientes</code>. É isso que permite fazer o <code>INNER JOIN</code>!</li>
+              </ul>
+
+              <div class="callout tip">
+                <strong>Nosso banco de treino (já carregado no Laboratório abaixo):</strong><br />
+                • <code>clientes</code> (<code>id</code>, <code>nome</code>, <code>cidade</code>, <code>plano</code>)<br />
+                • <code>tecnicos</code> (<code>id</code>, <code>nome</code>, <code>nivel</code>)<br />
+                • <code>chamados</code> (<code>id</code>, <code>cliente_id</code>, <code>tecnico_id</code>, <code>titulo</code>, <code>prioridade</code>, <code>status</code>, <code>tempo_min</code>)
+              </div>
+            </div>
+          </article>
+
+          <!-- Aula 2.2 -->
+          <article class="lesson-card" data-lesson="sql-2">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.2</span>
+                <h3>SELECT e WHERE — Buscando e Filtrando Dados</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('sql-2', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>A estrutura mais usada em toda a computação é <code>SELECT ... FROM ... WHERE ...</code>:</p>
+              <pre><code>-- 1. Trazer TODAS as colunas da tabela clientes
+SELECT * FROM clientes;
+
+-- 2. Trazer apenas nome e cidade (boa prática no dia a dia)
+SELECT nome, cidade FROM clientes;
+
+-- 3. Filtrar com WHERE (texto sempre entre aspas simples ' ')
+SELECT titulo, status
+FROM chamados
+WHERE status = 'Aberto';
+
+-- 4. Combinar filtros com AND, OR, >, >=, !=, LIKE e IN
+SELECT titulo, prioridade, tempo_min
+FROM chamados
+WHERE prioridade = 'Alta' AND tempo_min &gt;= 40;
+
+-- 5. Buscar parte de um texto com LIKE (% significa "qualquer coisa")
+SELECT id, titulo
+FROM chamados
+WHERE titulo LIKE '%DNS%';</code></pre>
+
+              <div class="callout warn">
+                <strong>Pegadinha clássica:</strong> Em SQL, para comparar igualdade usamos <strong>um único <code>=</code></strong> (diferente de Python, que usa <code>==</code>), e textos ficam entre <strong>aspas simples</strong> (<code>'Aberto'</code>).
+              </div>
+            </div>
+          </article>
+
+          <!-- Aula 2.3 -->
+          <article class="lesson-card" data-lesson="sql-3">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.3</span>
+                <h3>ORDER BY, LIMIT e DISTINCT — Ordenando e Limpando Resultados</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('sql-3', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Depois de filtrar, quase sempre queremos ordenar (do maior para o menor ou em ordem alfabética) e limitar quantas linhas aparecem:</p>
+              <pre><code>-- Ordenar do maior tempo para o menor (DESC) e pegar só os 3 primeiros
+SELECT titulo, tempo_min
+FROM chamados
+ORDER BY tempo_min DESC
+LIMIT 3;
+
+-- Ordem alfabética crescente (ASC é o padrão)
+SELECT nome, cidade
+FROM clientes
+ORDER BY nome ASC;
+
+-- Ver valores únicos sem repetição (ex: quais cidades existem)
+SELECT DISTINCT cidade FROM clientes;</code></pre>
+              <p><strong>Ordem obrigatória das cláusulas no SQL:</strong> <code>SELECT</code> → <code>FROM</code> → <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>ORDER BY</code> → <code>LIMIT</code>.</p>
+            </div>
+          </article>
+
+          <!-- Aula 2.4 -->
+          <article class="lesson-card" data-lesson="sql-4">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.4</span>
+                <h3>INNER JOIN (e Bônus: COUNT + GROUP BY) — Juntando Tabelas</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('sql-4', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Na tabela <code>chamados</code>, temos apenas <code>cliente_id = 1</code>, e não o nome do cliente. Para mostrar o título do chamado <strong>junto com o nome do cliente</strong>, cruzamos as duas tabelas onde as chaves batem usando <code>INNER JOIN</code>:</p>
+              <pre><code>-- Juntando chamados (apelido ch) com clientes (apelido c)
+SELECT ch.id, ch.titulo, c.nome AS cliente, ch.status
+FROM chamados ch
+INNER JOIN clientes c ON ch.cliente_id = c.id
+WHERE ch.status = 'Aberto'
+ORDER BY ch.id ASC;</code></pre>
+              <ul>
+                <li><code>FROM chamados ch</code>: começamos pela tabela de chamados e demos o apelido curto <code>ch</code>.</li>
+                <li><code>INNER JOIN clientes c</code>: ligamos com a tabela <code>clientes</code> (apelido <code>c</code>).</li>
+                <li><code>ON ch.cliente_id = c.id</code>: dizemos ao banco <strong>qual coluna liga uma tabela na outra</strong>.</li>
+                <li><code>c.nome AS cliente</code>: renomeamos a coluna na exibição final para ficar claro.</li>
+              </ul>
+
+              <h4>📊 Bônus que cai muito em entrevistas: COUNT e GROUP BY</h4>
+              <pre><code>-- Quantos chamados existem em cada status?
+SELECT status, COUNT(*) AS total
+FROM chamados
+GROUP BY status;</code></pre>
+            </div>
+          </article>
+
+          <!-- Aula 2.5: Laboratório Interativo SQL -->
+          <article class="lesson-card" data-lesson="sql-5">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">LAB 2.5</span>
+                <h3>🧪 Laboratório SQL Interativo — 10 Desafios Corrigidos na Hora</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('sql-5', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Espie as tabelas quando precisar, selecione um desafio e escreva sua consulta SQL <strong>na mão</strong>. Atalho: <code>Ctrl + Enter</code> executa.</p>
+
+              <div class="sql-toolbar">
+                <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Espiar tabelas:</span>
+                <button class="btn btn-sm" onclick="previewSqlTable('clientes')">👁️ clientes</button>
+                <button class="btn btn-sm" onclick="previewSqlTable('tecnicos')">👁️ tecnicos</button>
+                <button class="btn btn-sm" onclick="previewSqlTable('chamados')">👁️ chamados</button>
+                <button class="btn btn-sm" onclick="setFreeSqlMode()">🆓 Modo Livre</button>
+              </div>
+
+              <div class="challenge-pills" id="sqlChallengePills"></div>
+
+              <div class="callout" id="sqlChallengePrompt"></div>
+
+              <textarea class="sql-editor" id="sqlEditor" spellcheck="false" placeholder="Escreva sua query SQL aqui... Ex: SELECT * FROM clientes;"></textarea>
+
+              <div class="sql-toolbar">
+                <button class="btn btn-primary" onclick="runSqlQuery(false)">▶ Executar SQL</button>
+                <button class="btn btn-emerald" id="btnCheckSql" onclick="runSqlQuery(true)">✅ Corrigir Desafio</button>
+                <button class="btn btn-sm" id="btnHintSql" onclick="showSqlHint()">💡 Ver Dica</button>
+                <button class="btn btn-sm" id="btnSolSql" onclick="showSqlSolution()">👀 Ver Gabarito</button>
+              </div>
+
+              <div class="sql-feedback" id="sqlFeedback"></div>
+              <div id="sqlResultArea"></div>
+            </div>
+          </article>
+        </section>
+        <!-- ==================== ABA 4: MÓDULO 3 — LÓGICA DE PYTHON DO ZERO ==================== -->
+        <section class="tab-panel" id="tab-python">
+          <div class="hero">
+            <span class="hero-badge">Módulo 3 • Dias 10 a 21 • Sem Framework e Sem IA</span>
+            <h2>🐍 Lógica de Python do Zero (Para Destravar no VS Code)</h2>
+            <p>
+              Como você já teve contato inicial com Python no VS Code, o objetivo aqui não é decorar biblioteca nem framework:
+              é <strong>conseguir ler um problema em português e transformar em código sozinho</strong> usando variáveis,
+              <code>if/else</code>, <code>for</code>, listas, dicionários e funções simples.
+            </p>
+          </div>
+
+          <div class="callout tip">
+            <strong>Como estudar este módulo no seu VS Code:</strong>
+            Na pasta <code>python-pratica/</code> deste repositório existem arquivos <code>.py</code> numerados (<code>01_</code> até <code>07_</code>) com os exercícios já comentados.
+            Abra o arquivo no VS Code, escreva seu código à mão e rode no terminal integrado com <code>python python-pratica/01_variaveis_e_input.py</code>.
+            Só abra as dicas ou a pasta <code>gabaritos/</code> depois de tentar por pelo menos 10 minutos!
+          </div>
+
+          <!-- Aula 3.1 -->
+          <article class="lesson-card" data-lesson="py-1">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.1</span>
+                <h3>Variáveis, Tipos de Dados, input() e f-strings</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-1', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Uma <strong>variável</strong> é uma caixinha com nome onde o programa guarda um valor na memória. Em Python, os 4 tipos básicos que você usa todo dia são:</p>
+              <ul>
+                <li><code>str</code> (texto): sempre entre aspas — ex: <code>"Lucas"</code>, <code>'Aberto'</code></li>
+                <li><code>int</code> (número inteiro): sem casas decimais — ex: <code>25</code>, <code>0</code>, <code>-3</code></li>
+                <li><code>float</code> (número decimal): usa <strong>ponto</strong>, não vírgula — ex: <code>7.5</code>, <code>19.90</code></li>
+                <li><code>bool</code> (booleano): verdadeiro ou falso — <code>True</code> ou <code>False</code> (inicial maiúscula)</li>
+              </ul>
+              <pre><code>nome = input("Digite seu nome: ")          # input() SEMPRE devolve texto (str)
+idade = int(input("Digite sua idade: "))   # int() converte o texto em número inteiro
+altura = float(input("Sua altura (ex 1.75): "))
+
+ano_que_vem = idade + 1
+print(f"Olá, {nome}! Ano que vem você fará {ano_que_vem} anos.")</code></pre>
+
+              <div class="callout danger">
+                <strong>Erro clássico nº 1:</strong> Tentar fazer conta direto com <code>input()</code> sem converter: <code>"10" + "5"</code> vira <code>"105"</code> (junta textos), e <code>"10" + 5</code> dá erro <code>TypeError</code>! Sempre use <code>int(...)</code> ou <code>float(...)</code> quando esperar número.
+              </div>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🛠️ Prática no VS Code — Aula 3.1</strong>
+                  <span class="file-tag">python-pratica/01_variaveis_e_input.py</span>
+                </div>
+                <p>Faça os 3 exercícios no arquivo: (1) Calculadora de tempo médio de atendimento em minutos, (2) Conversor de horas de estudo em minutos nas férias, (3) Gerador de mensagem de abertura de chamado usando <code>f-string</code>.</p>
+                <details class="hint-box">
+                  <summary>💡 Dica se travar no exercício 1</summary>
+                  <div class="hint-content">Peça os 3 tempos com <code>float(input(...))</code>, some os três e divida por <code>3</code>. Para mostrar 2 casas decimais na f-string, use <code>{media:.2f}</code>.</div>
+                </details>
+              </div>
+              <div id="py-quiz-1"></div>
+            </div>
+          </article>
+
+          <!-- Aula 3.2 -->
+          <article class="lesson-card" data-lesson="py-2">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.2</span>
+                <h3>Decisões com if, elif, else e Operadores Lógicos</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-2', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Programas úteis tomam decisões. Em Python, o que define o que está "dentro" do <code>if</code> é a <strong>indentação</strong> (4 espaços ou Tab) após os dois-pontos <code>:</code>.</p>
+              <pre><code>prioridade = input("Prioridade (alta/media/baixa): ").strip().lower()
+sistema_fora = True
+
+if prioridade == "alta" and sistema_fora:
+    print("Acionar Suporte N2 imediatamente!")
+elif prioridade == "alta" or prioridade == "media":
+    print("Atender hoje no SLA padrão.")
+else:
+    print("Colocar na fila normal.")</code></pre>
+              <ul>
+                <li><strong>Comparadores:</strong> <code>==</code> (igual), <code>!=</code> (diferente), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</li>
+                <li><strong>Operadores lógicos:</strong> <code>and</code> (as duas verdadeiras), <code>or</code> (pelo menos uma verdadeira), <code>not</code> (inverte).</li>
+                <li><strong>Truque útil:</strong> <code>.strip().lower()</code> remove espaços extras e deixa tudo minúsculo para evitar erro se o usuário digitar <code>" Alta "</code>.</li>
+              </ul>
+
+              <div class="callout danger">
+                <strong>Erro clássico nº 2:</strong> Usar um igual só (<code>=</code>) dentro do <code>if</code>. Um igual <strong>guarda valor</strong>; dois iguais (<code>==</code>) <strong>comparam</strong>!
+              </div>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🛠️ Prática no VS Code — Aula 3.2</strong>
+                  <span class="file-tag">python-pratica/02_condicionais.py</span>
+                </div>
+                <p>Resolva: (1) Classificador de nota da faculdade (Aprovado / Recuperação / Reprovado), (2) Triagem automática de chamado de rede (pergunta se pinga o gateway e se pinga <code>8.8.8.8</code> e dá o diagnóstico!), (3) Validador simples de senha (tamanho mínimo + sem espaço).</p>
+                <details class="hint-box">
+                  <summary>💡 Dica para a triagem de rede</summary>
+                  <div class="hint-content">Use <code>if ping_gateway == "n":</code> primeiro. Se pinga o gateway, teste <code>elif ping_ip == "n":</code> (link da operadora). Se pinga IP mas não abre site, é DNS!</div>
+                </details>
+              </div>
+              <div id="py-quiz-2"></div>
+            </div>
+          </article>
+
+          <!-- Aula 3.3 -->
+          <article class="lesson-card" data-lesson="py-3">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.3</span>
+                <h3>Laços de Repetição: for, range() e while</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-3', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Quando você sabe <strong>quantas vezes</strong> repetir (ou quer percorrer uma coleção), use <code>for</code>. Quando quer repetir <strong>enquanto uma condição for verdadeira</strong> (ex: menu até o usuário digitar "sair"), use <code>while</code>.</p>
+              <pre><code># FOR com range(inicio, fim_exclusivo) -> imprime 1, 2, 3, 4, 5
+for dia in range(1, 6):
+    print(f"Dia {dia}: estudei 30 minutos!")
+
+# Acumulador (padrão que aparece em 90% dos exercícios de lógica)
+soma = 0
+for i in range(1, 5):
+    valor = int(input(f"Digite o {i}º número: "))
+    soma = soma + valor  # ou soma += valor
+print(f"Total somado: {soma}")
+
+# WHILE para menu interativo
+opcao = ""
+while opcao != "0":
+    opcao = input("Digite 1 para testar ou 0 para sair: ")
+    if opcao == "1":
+        print("Executando teste...")</code></pre>
+
+              <div class="callout warn">
+                <strong>Atenção ao <code>range(1, 6)</code>:</strong> o número final <strong>não entra</strong>! Então <code>range(1, 6)</code> gera <code>1, 2, 3, 4, 5</code>. Já <code>range(5)</code> gera <code>0, 1, 2, 3, 4</code>.
+              </div>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🛠️ Prática no VS Code — Aula 3.3</strong>
+                  <span class="file-tag">python-pratica/03_loops.py</span>
+                </div>
+                <p>Resolva: (1) Tabuada de um número digitado pelo usuário, (2) Contador de números pares e ímpares entre 1 e N, (3) Loop de login com no máximo 3 tentativas usando <code>while</code> e <code>break</code>.</p>
+                <details class="hint-box">
+                  <summary>💡 Dica para saber se um número é par</summary>
+                  <div class="hint-content">Use o operador de resto da divisão <code>%</code>: se <code>numero % 2 == 0</code>, ele é par!</div>
+                </details>
+              </div>
+              <div id="py-quiz-3"></div>
+            </div>
+          </article>
+
+          <!-- Aula 3.4 -->
+          <article class="lesson-card" data-lesson="py-4">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.4</span>
+                <h3>Listas — Guardando e Percorrendo Vários Valores</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-4', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Em vez de criar <code>chamado1</code>, <code>chamado2</code>, <code>chamado3</code>, você guarda tudo em uma <strong>lista</strong> usando colchetes <code>[]</code>:</p>
+              <pre><code>tempos = [15, 45, 10, 60, 25]
+
+print(tempos[0])    # 15 (primeiro item: índice começa no ZERO!)
+print(tempos[-1])   # 25 (último item)
+print(len(tempos))  # 5  (quantidade de itens)
+
+tempos.append(30)   # adiciona 30 no final da lista
+
+# Padrão clássico: filtrar itens com for + if
+demorados = []
+for t in tempos:
+    if t &gt;= 30:
+        demorados.append(t)
+
+print("Atendimentos demorados:", demorados)  # [45, 60, 30]</code></pre>
+
+              <div class="callout tip">
+                <strong>Treine fazer na mão antes de usar atalhos:</strong> tente encontrar o maior número de uma lista usando <code>for</code> e <code>if</code> (sem usar <code>max()</code> na primeira vez). Isso constrói raciocínio de programador de verdade!
+              </div>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🛠️ Prática no VS Code — Aula 3.4</strong>
+                  <span class="file-tag">python-pratica/04_listas.py</span>
+                </div>
+                <p>Resolva: (1) Pedir 5 tarefas para o usuário, guardar na lista e exibir numeradas, (2) Achar o maior valor e a média de uma lista de tempos <strong>usando <code>for</code></strong>, (3) Filtrar apenas IPs que começam com <code>"192.168."</code> para uma nova lista.</p>
+                <details class="hint-box">
+                  <summary>💡 Dica para achar o maior valor com for</summary>
+                  <div class="hint-content">Comece com <code>maior = numeros[0]</code>. Depois faça <code>for n in numeros:</code> e se <code>n &gt; maior: maior = n</code>.</div>
+                </details>
+              </div>
+              <div id="py-quiz-4"></div>
+            </div>
+          </article>
+
+          <!-- Aula 3.5 -->
+          <article class="lesson-card" data-lesson="py-5">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.5</span>
+                <h3>Dicionários — Dados Estruturados (Chave : Valor)</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-5', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Se uma lista é uma fila numerada (<code>0, 1, 2</code>), o <strong>dicionário</strong> (<code>{}</code>) é uma ficha com rótulos (<strong>chave: valor</strong>) — igualzinho a uma linha de uma tabela SQL ou a um JSON de API!</p>
+              <pre><code>chamado = {
+    "id": 101,
+    "cliente": "Ana Paula",
+    "problema": "Sem DNS no setor financeiro",
+    "status": "Aberto"
+}
+
+print(chamado["cliente"])            # Ana Paula
+chamado["status"] = "Fechado"        # atualiza um valor
+chamado["prioridade"] = "Alta"       # cria uma chave nova
+
+# Lista de dicionários (padrão nº 1 no mercado!)
+chamados = [
+    {"id": 1, "cliente": "Ana", "status": "Aberto"},
+    {"id": 2, "cliente": "Bruno", "status": "Fechado"},
+]
+
+for ch in chamados:
+    if ch["status"] == "Aberto":
+        print(f"#{ch['id']} - {ch['cliente']}")</code></pre>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🛠️ Prática no VS Code — Aula 3.5</strong>
+                  <span class="file-tag">python-pratica/05_dicionarios.py</span>
+                </div>
+                <p>Resolva: (1) Cadastro de um equipamento de TI em dicionário (patrimônio, usuário, ip, status), (2) Percorrer uma lista de dicionários de chamados e contar quantos estão abertos e fechados, (3) Contador de frequência: dada uma lista de erros <code>["DNS", "DHCP", "DNS", "Cabo", "DNS"]</code>, criar um dicionário contando quantas vezes cada erro ocorreu.</p>
+                <details class="hint-box">
+                  <summary>💡 Dica para o contador de frequência</summary>
+                  <div class="hint-content">Crie <code>contagem = {}</code>. Para cada <code>erro</code> na lista: se <code>erro in contagem</code>, faça <code>contagem[erro] += 1</code>; senão, faça <code>contagem[erro] = 1</code>.</div>
+                </details>
+              </div>
+              <div id="py-quiz-5"></div>
+            </div>
+          </article>
+
+          <!-- Aula 3.6 -->
+          <article class="lesson-card" data-lesson="py-6">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.6</span>
+                <h3>Funções Simples (def, parâmetros e return)</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-6', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Uma <strong>função</strong> é um bloco de código reutilizável com um nome claro. Em vez de repetir a mesma lógica 5 vezes, você cria uma função e chama quando precisar.</p>
+              <pre><code>def calcular_media(lista_notas):
+    if len(lista_notas) == 0:
+        return 0
+    total = sum(lista_notas)
+    return total / len(lista_notas)
+
+def classificar_sla(minutos):
+    if minutos &lt;= 30:
+        return "Dentro do SLA"
+    return "SLA Estourado"
+
+media = calcular_media([7.5, 8.0, 9.5])
+print(f"Média: {media:.2f}")
+print(classificar_sla(45))  # SLA Estourado</code></pre>
+
+              <div class="callout danger">
+                <strong>Diferença vital: <code>print()</code> vs <code>return</code>!</strong><br />
+                • <code>print()</code> apenas mostra na tela para o humano ler (e devolve <code>None</code> para o programa).<br />
+                • <code>return</code> <strong>devolve o resultado</strong> para o resto do código poder guardar numa variável, somar ou usar num <code>if</code>!
+              </div>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🛠️ Prática no VS Code — Aula 3.6</strong>
+                  <span class="file-tag">python-pratica/06_funcoes.py</span>
+                </div>
+                <p>Resolva: (1) Função <code>eh_ip_apipa(ip)</code> que retorna <code>True</code> se começar com <code>"169.254."</code>, (2) Função <code>filtrar_abertos(chamados)</code> que recebe lista de dicionários e retorna apenas os abertos, (3) Função <code>resumo_chamados(chamados)</code> que retorna total, abertos e fechados.</p>
+              </div>
+              <div id="py-quiz-6"></div>
+            </div>
+          </article>
+
+          <!-- Aula 3.7: Projeto Final -->
+          <article class="lesson-card" data-lesson="py-7">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">PROJETO FINAL</span>
+                <h3>🚀 Mini HelpDesk N1 no Terminal (Unindo Tudo!)</h3>
+              </div>
+              <label class="check-label">
+                <input type="checkbox" onchange="toggleLesson('py-7', this.checked)" />
+                Concluída
+              </label>
+            </div>
+            <div class="lesson-body">
+              <p>Nos últimos 3 dias das férias (Dias 19 a 21), você vai construir do zero, no seu VS Code e <strong>sem copiar de IA</strong>, um sistema real de linha de comando para Suporte N1 usando apenas Python puro:</p>
+              <ul>
+                <li><strong>Estrutura:</strong> uma lista <code>chamados = []</code> onde cada chamado é um dicionário (<code>id</code>, <code>cliente</code>, <code>categoria</code>, <code>descricao</code>, <code>prioridade</code>, <code>status</code>).</li>
+                <li><strong>Menu com <code>while True</code>:</strong>
+                  <ol>
+                    <li>Abrir novo chamado (gera ID sequencial automático)</li>
+                    <li>Listar todos os chamados (ou filtrar só os <code>Aberto</code>)</li>
+                    <li>Buscar chamados por nome do cliente</li>
+                    <li>Fechar um chamado pelo ID</li>
+                    <li>Mostrar estatísticas (total, abertos, fechados e contagem por categoria: Rede, DNS, Hardware, Sistema)</li>
+                    <li>Sair</li>
+                  </ol>
+                </li>
+                <li><strong>Regra de arquitetura:</strong> cada opção do menu deve chamar uma <strong>função separada</strong> (<code>abrir_chamado</code>, <code>listar_chamados</code>, <code>fechar_chamado</code>, etc.).</li>
+              </ul>
+
+              <div class="py-ex">
+                <div class="py-ex-top">
+                  <strong>🏁 Arquivo inicial pronto para você construir</strong>
+                  <span class="file-tag">python-pratica/07_projeto_helpdesk.py</span>
+                </div>
+                <p>O arquivo já tem o esqueleto comentado passo a passo. Quando terminar e testar todas as opções sem quebrar, faça commit no seu GitHub privado — esse projeto prova de verdade que você sabe lógica de Python!</p>
+                <details class="hint-box">
+                  <summary>💡 Roteiro de construção em 3 dias (30 min/dia)</summary>
+                  <div class="hint-content">
+                    <strong>Dia 19:</strong> Monte o menu <code>while</code> e as funções <code>abrir_chamado</code> e <code>listar_chamados</code>.<br />
+                    <strong>Dia 20:</strong> Implemente <code>buscar_por_cliente</code> e <code>fechar_chamado</code> (lembre de validar quando o ID não existe!).<br />
+                    <strong>Dia 21:</strong> Implemente <code>mostrar_estatisticas</code>, teste entradas inválidas (ex: digitar texto onde pede ID) e finalize seu código!
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+        </section>
+        <!-- ==================== ABA 5: SIMULADO GERAL ==================== -->
+        <section class="tab-panel" id="tab-simulado">
+          <div class="hero">
+            <span class="hero-badge">Revisão de Entrevista &amp; Fixação</span>
+            <h2>🎯 Simulado Geral — Redes + SQL + Python (12 Questões)</h2>
+            <p>
+              Teste se você realmente absorveu os 3 pilares. Responda sem olhar a cola e veja sua pontuação final e as explicações.
+            </p>
+          </div>
+
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <strong>Placar atual:</strong>
+              <span id="simScoreText" style="color:var(--cyan); font-family:var(--font-mono); margin-left:8px;">0 / 12 respondidas</span>
+            </div>
+            <button class="btn btn-sm" onclick="resetSimulado()">🔄 Refazer Simulado</button>
+          </div>
+
+          <div id="simuladoContainer"></div>
+        </section>
+
+        <!-- ==================== ABA 6: COLA RÁPIDA & GIT PRIVADO ==================== -->
+        <section class="tab-panel" id="tab-cola">
+          <div class="hero">
+            <span class="hero-badge">Referência Rápida</span>
+            <h2>📋 Cola Rápida (Redes, SQL, Python &amp; Git Privado)</h2>
+            <p>Use esta página para revisar em 5 minutos antes de uma entrevista de estágio/Suporte N1 ou para lembrar comandos do Git no VS Code.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>🌐 Redes N1 — Comandos Essenciais</h3>
+              <pre><code>ipconfig                 # IP, Máscara e Gateway
+ipconfig /all            # Inclui DNS, DHCP e MAC
+ipconfig /release        # Libera o IP do DHCP
+ipconfig /renew          # Pede novo IP ao DHCP
+ping 127.0.0.1           # Testa a própria placa TCP/IP
+ping 192.168.1.1         # Testa até o Gateway (roteador)
+ping 8.8.8.8             # Testa internet sem DNS
+ping google.com          # Testa internet + DNS
+nslookup google.com      # Testa tradução DNS</code></pre>
+              <ul>
+                <li><strong>IP <code>169.254.x.x</code>:</strong> APIPA = falha no DHCP / cabo / rede.</li>
+                <li><strong>Pinga <code>8.8.8.8</code> mas não <code>google.com</code>:</strong> problema de DNS.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>🗄️ SQL — Ordem das Cláusulas</h3>
+              <pre><code>SELECT c.nome, COUNT(ch.id) AS total
+FROM clientes c
+INNER JOIN chamados ch ON ch.cliente_id = c.id
+WHERE ch.status = 'Aberto'
+GROUP BY c.nome
+ORDER BY total DESC
+LIMIT 5;</code></pre>
+              <ul>
+                <li><code>=</code> compara igualdade; <code>!=</code> ou <code>&lt;&gt;</code> diferente.</li>
+                <li><code>LIKE '%texto%'</code> busca trecho dentro de texto.</li>
+                <li><code>INNER JOIN ... ON a.fk = b.pk</code> cruza tabelas.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>🐍 Python — Sintaxe Base</h3>
+              <pre><code># Entrada e conversão
+idade = int(input("Idade: "))
+
+# Condicional
+if idade &gt;= 18:
+    print("Maior")
+else:
+    print("Menor")
+
+# Lista + Loop
+itens = ["IP", "DNS", "DHCP"]
+itens.append("Gateway")
+for item in itens:
+    print(item)
+
+# Dicionário + Função
+def saudacao(nome):
+    return f"Olá, {nome}!"</code></pre>
+            </div>
+
+            <div class="card">
+              <h3>🔒 Git &amp; GitHub Privado (Seu fluxo diário)</h3>
+              <p>Sempre que terminar seus 30 minutos de estudo e resolver exercícios no VS Code, salve no seu repositório privado:</p>
+              <pre><code># Ver arquivos modificados
+git status
+
+# Preparar todos os arquivos alterados
+git add .
+
+# Salvar um ponto na história com mensagem clara
+git commit -m "Dia 10: conclui exercicios de variaveis"
+
+# Enviar para o seu GitHub privado
+git push</code></pre>
+              <div class="callout tip">
+                <strong>Dica no VS Code:</strong> Você também pode usar o ícone <em>Source Control</em> (<code>Ctrl + Shift + G</code>) para ver o que mudou, escrever a mensagem de commit e clicar em <strong>Sync Changes</strong>!
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    /* =========================================================================
+       1. DADOS DO CURSO (CRONOGRAMA, REDES, SQL, QUIZZES)
+       ========================================================================= */
+    const STORAGE_KEY = 'ferias_ti_progress_v1';
+
+    const LESSON_GROUPS = {
+      redes: ['redes-1', 'redes-2', 'redes-3', 'redes-4'],
+      sql: ['sql-1', 'sql-2', 'sql-3', 'sql-4', 'sql-5'],
+      python: ['py-1', 'py-2', 'py-3', 'py-4', 'py-5', 'py-6', 'py-7']
+    };
+    const ALL_LESSONS = [...LESSON_GROUPS.redes, ...LESSON_GROUPS.sql, ...LESSON_GROUPS.python];
+
+    const ROADMAP_DAYS = [
+      { day: 1, tag: 'Redes', tab: 'redes', title: 'IP, Máscara, Gateway e LAN vs WAN', desc: 'Leia a Aula 1.1 e explique em voz alta a diferença entre IP e Gateway.' },
+      { day: 2, tag: 'Redes', tab: 'redes', title: 'DNS, DHCP e o famoso IP 169.254.x.x', desc: 'Leia a Aula 1.2 e entenda os sintomas de falha de DNS e DHCP.' },
+      { day: 3, tag: 'Redes', tab: 'redes', title: 'Cabo vs Wi-Fi + Simulador CMD + Quiz N1', desc: 'Leia Aula 1.3, investigue os 3 cenários no terminal da Prática 1.4 e faça o Quiz.' },
+      { day: 4, tag: 'SQL', tab: 'sql', title: 'Tabelas (PK/FK), SELECT e WHERE básico', desc: 'Leia Aulas 2.1 e 2.2 e resolva os Desafios 1, 2 e 3 no Laboratório SQL.' },
+      { day: 5, tag: 'SQL', tab: 'sql', title: 'Filtros compostos: AND, OR, >= e LIKE', desc: 'Revise Aula 2.2 e resolva os Desafios 4 e 5 no Laboratório SQL.' },
+      { day: 6, tag: 'SQL', tab: 'sql', title: 'ORDER BY, LIMIT e DISTINCT', desc: 'Leia Aula 2.3 e resolva o Desafio 6 no Laboratório SQL.' },
+      { day: 7, tag: 'SQL', tab: 'sql', title: 'INNER JOIN na mão (sem medo!)', desc: 'Leia Aula 2.4 e resolva os Desafios 7 e 8 no Laboratório SQL.' },
+      { day: 8, tag: 'SQL', tab: 'sql', title: 'INNER JOIN avançado + COUNT e GROUP BY', desc: 'Resolva os Desafios 9 e 10 no Laboratório SQL.' },
+      { day: 9, tag: 'SQL', tab: 'sql', title: 'Revisão prática de SQL sem olhar dicas', desc: 'Refaça os Desafios 5, 7, 8 e 10 do zero no Laboratório para fixar a sintaxe.' },
+      { day: 10, tag: 'Python', tab: 'python', title: 'Variáveis, Tipos, input() e f-strings', desc: 'Leia Aula 3.1, faça o quiz e resolva python-pratica/01_variaveis_e_input.py no VS Code.' },
+      { day: 11, tag: 'Python', tab: 'python', title: 'Decisões com if, elif, else e and/or', desc: 'Leia Aula 3.2, faça o quiz e resolva python-pratica/02_condicionais.py no VS Code.' },
+      { day: 12, tag: 'Python', tab: 'python', title: 'Laços Parte 1: for, range() e acumuladores', desc: 'Leia Aula 3.3 e resolva os exercícios 1 e 2 de python-pratica/03_loops.py.' },
+      { day: 13, tag: 'Python', tab: 'python', title: 'Laços Parte 2: while, break e validações', desc: 'Complete o exercício 3 de python-pratica/03_loops.py e faça o quiz da aula.' },
+      { day: 14, tag: 'Python', tab: 'python', title: 'Listas Parte 1: índices, len() e append()', desc: 'Leia Aula 3.4 e resolva o exercício 1 de python-pratica/04_listas.py.' },
+      { day: 15, tag: 'Python', tab: 'python', title: 'Listas Parte 2: maior valor, média e filtro com for', desc: 'Resolva os exercícios 2 e 3 de python-pratica/04_listas.py sem usar max().' },
+      { day: 16, tag: 'Python', tab: 'python', title: 'Dicionários e Lista de Dicionários', desc: 'Leia Aula 3.5, faça o quiz e resolva python-pratica/05_dicionarios.py.' },
+      { day: 17, tag: 'Python', tab: 'python', title: 'Funções Parte 1: def, parâmetros e return', desc: 'Leia Aula 3.6 e resolva o exercício 1 de python-pratica/06_funcoes.py.' },
+      { day: 18, tag: 'Python', tab: 'python', title: 'Funções Parte 2: funções com listas e dicts', desc: 'Resolva os exercícios 2 e 3 de python-pratica/06_funcoes.py e faça o quiz.' },
+      { day: 19, tag: 'Projeto', tab: 'python', title: 'Mini HelpDesk N1 — Parte 1 (Menu, Abrir, Listar)', desc: 'Comece python-pratica/07_projeto_helpdesk.py no VS Code: menu + abrir + listar.' },
+      { day: 20, tag: 'Projeto', tab: 'python', title: 'Mini HelpDesk N1 — Parte 2 (Buscar e Fechar)', desc: 'Implemente buscar por cliente e fechar chamado validando ID inexistente.' },
+      { day: 21, tag: 'Revisão', tab: 'simulado', title: 'Finalizar HelpDesk + Simulado Geral + Push Git', desc: 'Termine estatísticas do projeto, faça o Simulado de 12 questões e suba tudo pro GitHub!' }
+    ];
+
+    /* ---------- SIMULADOR DE TERMINAL REDES ---------- */
+    const NET_SCENARIOS = {
+      ok: {
+        banner: 'Cenário A carregado: Estação EST-014 (Rede funcionando normalmente).\nDigite "help" para ver os comandos ou teste ipconfig e ping.',
+        ipconfig:
+`Configuração de IP do Windows
+
+Adaptador Ethernet Ethernet0:
+
+   Sufixo DNS específico de conexão. . . . . . : empresa.local
+   Endereço IPv4. . . . . . . .  . . . . . . . : 192.168.1.25
+   Máscara de Sub-rede . . . . . . . . . . . . : 255.255.255.0
+   Gateway Padrão. . . . . . . . . . . . . . . : 192.168.1.1`,
+        ipconfigAll:
+`Configuração de IP do Windows
+
+   Nome do host. . . . . . . . . . . : EST-014
+   Adaptador Ethernet Ethernet0:
+   Descrição . . . . . . . . . . . . : Realtek PCIe GbE Family Controller
+   Endereço Físico (MAC) . . . . . . : 4C-CC-6A-1F-89-20
+   DHCP Habilitado . . . . . . . . . : Sim
+   Endereço IPv4 . . . . . . . . . . : 192.168.1.25 (Preferencial)
+   Máscara de Sub-rede . . . . . . . : 255.255.255.0
+   Gateway Padrão. . . . . . . . . . : 192.168.1.1
+   Servidor DHCP . . . . . . . . . . : 192.168.1.1
+   Servidores DNS. . . . . . . . . . : 8.8.8.8
+                                       1.1.1.1`,
+        pingGateway: true,
+        pingInternetIp: true,
+        pingDomain: true,
+        nslookupOk: true
+      },
+      dns: {
+        banner: 'Cenário B (Chamado #401): Usuário do Financeiro reclama que "nenhum site abre no navegador".\nUse ipconfig, ping 192.168.1.1, ping 8.8.8.8 e ping google.com para descobrir a causa raiz!',
+        ipconfig:
+`Configuração de IP do Windows
+
+Adaptador Ethernet Ethernet0:
+
+   Sufixo DNS específico de conexão. . . . . . : empresa.local
+   Endereço IPv4. . . . . . . .  . . . . . . . : 192.168.1.42
+   Máscara de Sub-rede . . . . . . . . . . . . : 255.255.255.0
+   Gateway Padrão. . . . . . . . . . . . . . . : 192.168.1.1`,
+        ipconfigAll:
+`Configuração de IP do Windows
+
+   Nome do host. . . . . . . . . . . : FIN-008
+   Adaptador Ethernet Ethernet0:
+   DHCP Habilitado . . . . . . . . . : Não (Manual)
+   Endereço IPv4 . . . . . . . . . . : 192.168.1.42 (Preferencial)
+   Máscara de Sub-rede . . . . . . . : 255.255.255.0
+   Gateway Padrão. . . . . . . . . . : 192.168.1.1
+   Servidores DNS. . . . . . . . . . : 192.168.1.250  <-- [SERVIDOR DNS INTERNO INDISPONÍVEL]`,
+        pingGateway: true,
+        pingInternetIp: true,
+        pingDomain: false,
+        nslookupOk: false
+      },
+      dhcp: {
+        banner: 'Cenário C (Chamado #402): Computador da Recepção está com "Rede não identificada / Sem acesso à internet".\nRode ipconfig e ping para identificar o problema!',
+        ipconfig:
+`Configuração de IP do Windows
+
+Adaptador Ethernet Ethernet0:
+
+   Sufixo DNS específico de conexão. . . . . . :
+   Endereço IPv4 de Configuração Automática. . : 169.254.88.19
+   Máscara de Sub-rede . . . . . . . . . . . . : 255.255.0.0
+   Gateway Padrão. . . . . . . . . . . . . . . :`,
+        ipconfigAll:
+`Configuração de IP do Windows
+
+   Nome do host. . . . . . . . . . . : REC-002
+   Adaptador Ethernet Ethernet0:
+   DHCP Habilitado . . . . . . . . . : Sim
+   Endereço IPv4 Config. Automática. : 169.254.88.19 (APIPA!)
+   Máscara de Sub-rede . . . . . . . : 255.255.0.0
+   Gateway Padrão. . . . . . . . . . : (vazio)
+   Servidor DHCP . . . . . . . . . . : (não localizado)
+   Servidores DNS. . . . . . . . . . : (vazio)`,
+        pingGateway: false,
+        pingInternetIp: false,
+        pingDomain: false,
+        nslookupOk: false
+      }
+    };
+
+    /* ---------- QUIZZES ---------- */
+    const REDES_QUIZ = [
+      {
+        q: '1) O usuário diz que nenhum site abre. Você testa "ping 8.8.8.8" e responde com 15ms, mas "ping google.com" dá erro de host não encontrado. Qual é o problema?',
+        opts: [
+          'Cabo de rede desconectado.',
+          'Falha de DNS (resolução de nomes).',
+          'A placa de rede queimou.',
+          'Falta de endereço IP na máquina.'
+        ],
+        ans: 1,
+        explain: 'Se "ping 8.8.8.8" funciona, o cabo, IP, Gateway e link da operadora estão OK! O que falhou foi traduzir "google.com" para IP — ou seja, problema de DNS.'
+      },
+      {
+        q: '2) Você roda "ipconfig" na máquina do cliente e vê o IP 169.254.88.19 e o Gateway Padrão em branco. O que isso significa?',
+        opts: [
+          'É um IP público da operadora de fibra.',
+          'A máquina está com vírus de rede.',
+          'IP APIPA: o Windows não conseguiu receber um IP do servidor DHCP.',
+          'O DNS do Google está fora do ar.'
+        ],
+        ans: 2,
+        explain: 'A faixa 169.254.x.x (APIPA) é auto-atribuída pelo Windows quando o DHCP não responde (cabo com defeito, porta do switch derrubada, VLAN errada ou serviço DHCP parado).'
+      },
+      {
+        q: '3) Em uma entrevista de Suporte N1, o gestor pergunta: "Para que serve o Gateway Padrão?" Qual a melhor resposta?',
+        opts: [
+          'Serve para traduzir sites como google.com em números IP.',
+          'É a senha do Wi-Fi corporativo.',
+          'É o endereço do roteador que permite que os pacotes saiam da rede local (LAN) para redes externas (internet).',
+          'Serve apenas para aumentar a velocidade do Wi-Fi.'
+        ],
+        ans: 2,
+        explain: 'Perfeito! O Gateway Padrão é a "porta de saída" da rede local. Sem ele, o PC não sabe para onde enviar pacotes destinados à internet.'
+      },
+      {
+        q: '4) Um PC está no Wi-Fi distante do roteador e cai toda hora durante reuniões no Teams. O cabo RJ-45 está disponível na mesa. Qual a recomendação técnica?',
+        opts: [
+          'Conectar no cabo Ethernet para ter menor latência, sem interferência e conexão estável.',
+          'Mudar o IP para 127.0.0.1.',
+          'Desativar o DHCP e deixar sem Gateway.',
+          'Wi-Fi é sempre mais estável que cabo.'
+        ],
+        ans: 0,
+        explain: 'Cabo Ethernet sofre muito menos interferência e perda de pacotes que Wi-Fi, mantendo latência (ping) baixa e constante para chamadas e sistemas.'
+      },
+      {
+        q: '5) O comando "ping 127.0.0.1" serve para testar o quê?',
+        opts: [
+          'A velocidade da operadora de internet.',
+          'Se o Google está online.',
+          'O protocolo TCP/IP e a pilha de rede do próprio computador (loopback).',
+          'Se o servidor DHCP da empresa está ligado.'
+        ],
+        ans: 2,
+        explain: '127.0.0.1 é o endereço de loopback (localhost). Ele testa a saúde da pilha TCP/IP local sem nem precisar sair pelo cabo.'
+      },
+      {
+        q: '6) Qual comando exibe também os servidores DNS e se o DHCP está habilitado no Windows?',
+        opts: [
+          'ping /dns',
+          'ipconfig /all',
+          'cd /network',
+          'mkdir dns'
+        ],
+        ans: 1,
+        explain: 'O "ipconfig" simples mostra IP, Máscara e Gateway. Já o "ipconfig /all" traz detalhes completos: MAC address, DHCP habilitado, servidor DHCP e servidores DNS.'
+      }
+    ];
+
+    const PY_LESSON_QUIZZES = {
+      1: {
+        q: 'Teste de Mesa (Aula 3.1): Se o usuário digitar "5", o que o código abaixo imprime?\n\nx = input("Número: ")\nprint(x + x)',
+        opts: ['10', '55', 'Erro de sintaxe', '5 + 5'],
+        ans: 1,
+        explain: 'Como não houve conversão com int(), x é texto ("5"). Somar dois textos junta ("concatena") eles: "5" + "5" vira "55"!'
+      },
+      2: {
+        q: 'Teste de Mesa (Aula 3.2): Com nota = 6, o que este código imprime?\n\nif nota >= 7:\n    print("A")\nelif nota >= 5:\n    print("B")\nelse:\n    print("C")',
+        opts: ['A', 'B', 'C', 'B e C'],
+        ans: 1,
+        explain: 'nota >= 7 é False. O Python testa o elif (6 >= 5 -> True), imprime "B" e pula o else.'
+      },
+      3: {
+        q: 'Teste de Mesa (Aula 3.3): Qual será o valor final de "total"?\n\ntotal = 0\nfor i in range(1, 4):\n    total += i\nprint(total)',
+        opts: ['10', '6', '4', '3'],
+        ans: 1,
+        explain: 'range(1, 4) gera 1, 2 e 3 (o 4 não entra!). Então total = 0 + 1 + 2 + 3 = 6.'
+      },
+      4: {
+        q: 'Teste de Mesa (Aula 3.4): Qual será a saída?\n\nitens = ["IP", "DNS", "DHCP", "Gateway"]\nprint(itens[1], itens[-1])',
+        opts: ['IP Gateway', 'DNS Gateway', 'DNS DHCP', 'Erro de índice'],
+        ans: 1,
+        explain: 'Em Python os índices começam em 0! Logo itens[1] é "DNS" e itens[-1] é o último elemento ("Gateway").'
+      },
+      5: {
+        q: 'Teste de Mesa (Aula 3.5): O que será impresso?\n\nch = {"id": 10, "status": "Aberto"}\nch["status"] = "Fechado"\nprint(ch["status"])',
+        opts: ['Aberto', 'Fechado', 'id', 'Erro pois dicionário não muda'],
+        ans: 1,
+        explain: 'Dicionários são mutáveis: atribuir um novo valor a uma chave existente sobrescreve o valor anterior.'
+      },
+      6: {
+        q: 'Teste de Mesa (Aula 3.6): Qual o valor de "res"?\n\ndef dobro(n):\n    print(n * 2)\n\nres = dobro(5)',
+        opts: ['10', '5', 'None', 'Erro de sintaxe'],
+        ans: 2,
+        explain: 'Pegadinha clássica! A função usou print() em vez de return. Ela mostra 10 na tela, mas devolve None para a variável res!'
+      }
+    };
+
+    const SIMULADO_GERAL = [
+      { q: '[Redes] Um computador está com IP 192.168.0.15, Máscara 255.255.255.0 e Gateway 192.168.0.1. Ele consegue pingar 192.168.0.1, mas NÃO pinga 8.8.8.8. Onde está a falha mais provável?', opts: ['No cabo do computador até o roteador.', 'Na conexão do roteador para fora (link da operadora/WAN).', 'Apenas no servidor DNS.', 'No mouse/teclado.'], ans: 1, explain: 'Se chega no Gateway (192.168.0.1), a rede interna está boa. Se não alcança nem o IP 8.8.8.8, o problema está na saída para a internet (operadora/modem).' },
+      { q: '[Redes] Qual serviço entrega automaticamente IP, Máscara, Gateway e DNS para um notebook novo conectado na rede?', opts: ['DNS', 'HTTP', 'DHCP', 'PING'], ans: 2, explain: 'DHCP (Dynamic Host Configuration Protocol) faz a entrega automática das configurações de rede.' },
+      { q: '[Redes] Ao rodar "ipconfig", você vê 169.254.12.77. Qual é o nome desse mecanismo e o que indica?', opts: ['Loopback — placa OK.', 'APIPA — a máquina não recebeu resposta do servidor DHCP.', 'DNS Reverso — site fora do ar.', 'Gateway Dinâmico — internet funcionando.'], ans: 1, explain: '169.254.x.x é APIPA, sinal clássico de que o computador não conseguiu falar com o DHCP.' },
+      { q: '[Redes] Qual destes endereços é um IP Privado (usado dentro de casas e empresas)?', opts: ['8.8.8.8', '1.1.1.1', '192.168.10.50', '142.250.219.14'], ans: 2, explain: '192.168.x.x (assim como 10.x.x.x e 172.16–31.x.x) é faixa privada de rede local (LAN).' },
+      { q: '[SQL] Qual consulta retorna apenas nome e cidade dos clientes da cidade "Curitiba"?', opts: ["SELECT nome, cidade FROM clientes WHERE cidade == 'Curitiba';", "SELECT nome, cidade FROM clientes WHERE cidade = 'Curitiba';", "GET nome, cidade FROM clientes IF cidade = 'Curitiba';", "SELECT * WHERE cidade = 'Curitiba' FROM clientes;"], ans: 1, explain: 'Em SQL usa-se SELECT colunas FROM tabela WHERE coluna = valor (um único sinal de igual).' },
+      { q: '[SQL] Qual é a ordem CORRETA das cláusulas em uma consulta SQL?', opts: ['SELECT -> WHERE -> FROM -> ORDER BY', 'FROM -> SELECT -> ORDER BY -> WHERE', 'SELECT -> FROM -> INNER JOIN -> WHERE -> ORDER BY -> LIMIT', 'SELECT -> ORDER BY -> FROM -> WHERE'], ans: 2, explain: 'A ordem sintática correta é SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY, LIMIT.' },
+      { q: '[SQL] Para listar os chamados do maior tempo de atendimento para o menor, usamos:', opts: ['ORDER BY tempo_min ASC', 'SORT BY tempo_min TOP', 'ORDER BY tempo_min DESC', 'GROUP BY tempo_min DESC'], ans: 2, explain: 'ORDER BY ... DESC ordena de forma decrescente (do maior para o menor).' },
+      { q: '[SQL] Na tabela "chamados", a coluna "cliente_id" aponta para "id" na tabela "clientes". Como chamamos "cliente_id" e qual cláusula usamos para juntar as duas tabelas?', opts: ['Chave Estrangeira (FK) e INNER JOIN.', 'Chave Secreta e MERGE TABLE.', 'Índice Único e ORDER BY.', 'Loopback e WHERE IN.'], ans: 0, explain: 'cliente_id é uma Foreign Key (FK), e o INNER JOIN ... ON chamados.cliente_id = clientes.id junta os registros relacionados.' },
+      { q: '[Python] Qual comando lê a idade do usuário já convertida em número inteiro?', opts: ['idade = input("Idade: ")', 'idade = int(input("Idade: "))', 'int idade = input("Idade: ")', 'idade = str(input("Idade: "))'], ans: 1, explain: 'input() retorna texto; envolver com int(...) converte para inteiro.' },
+      { q: '[Python] O que "for i in range(3):" imprime se fizermos "print(i)" dentro do loop?', opts: ['1, 2, 3', '0, 1, 2', '0, 1, 2, 3', '3, 2, 1'], ans: 1, explain: 'range(3) começa em 0 e para antes do 3, gerando 0, 1 e 2.' },
+      { q: '[Python] Qual estrutura é melhor para representar UM chamado com campos nomeados (id, cliente, status)?', opts: ['Um número float', 'Um dicionário: {"id": 1, "cliente": "Ana", "status": "Aberto"}', 'Apenas um booleano True', 'Um comando range()'], ans: 1, explain: 'Dicionários armazenam pares chave:valor, ideais para representar registros/entidades com campos nomeados.' },
+      { q: '[Python] Por que usamos "return" em uma função em vez de apenas "print()"?', opts: ['Porque print() não funciona dentro de funções.', 'Porque return devolve o valor para quem chamou a função, permitindo guardar em variável e reutilizar na lógica.', 'Porque return deixa o Python 10x mais rápido.', 'Não há diferença entre os dois.'], ans: 1, explain: 'return devolve o resultado para o programa continuar processando; print() só escreve texto no terminal.' }
+    ];
+
+    /* =========================================================================
+       2. BANCO DE DADOS & MOTOR SQL EM JAVASCRIPT PURO
+       ========================================================================= */
+    const SQL_DB = {
+      clientes: [
+        { id: 1, nome: 'Ana Paula', cidade: 'Sao Paulo', plano: 'Empresarial' },
+        { id: 2, nome: 'Bruno Souza', cidade: 'Curitiba', plano: 'Basico' },
+        { id: 3, nome: 'Carla Lima', cidade: 'Sao Paulo', plano: 'Empresarial' },
+        { id: 4, nome: 'Diego Alves', cidade: 'Belo Horizonte', plano: 'Basico' },
+        { id: 5, nome: 'Eduarda Rocha', cidade: 'Curitiba', plano: 'Empresarial' },
+        { id: 6, nome: 'Felipe Costa', cidade: 'Rio de Janeiro', plano: 'Basico' }
+      ],
+      tecnicos: [
+        { id: 1, nome: 'Lucas N1', nivel: 'N1' },
+        { id: 2, nome: 'Mariana N1', nivel: 'N1' },
+        { id: 3, nome: 'Rafael N2', nivel: 'N2' }
+      ],
+      chamados: [
+        { id: 101, cliente_id: 1, tecnico_id: 1, titulo: 'Sem DNS no financeiro', prioridade: 'Alta', status: 'Aberto', tempo_min: 45 },
+        { id: 102, cliente_id: 2, tecnico_id: 2, titulo: 'Impressora offline', prioridade: 'Baixa', status: 'Fechado', tempo_min: 15 },
+        { id: 103, cliente_id: 3, tecnico_id: 3, titulo: 'Queda de link WAN', prioridade: 'Alta', status: 'Aberto', tempo_min: 90 },
+        { id: 104, cliente_id: 1, tecnico_id: 1, titulo: 'Wi-Fi oscilando na sala 3', prioridade: 'Media', status: 'Fechado', tempo_min: 30 },
+        { id: 105, cliente_id: 4, tecnico_id: 2, titulo: 'IP 169.254 falha DHCP', prioridade: 'Alta', status: 'Aberto', tempo_min: 50 },
+        { id: 106, cliente_id: 5, tecnico_id: 1, titulo: 'Reset de senha ERP', prioridade: 'Baixa', status: 'Fechado', tempo_min: 10 },
+        { id: 107, cliente_id: 2, tecnico_id: 3, titulo: 'Erro DNS no servidor web', prioridade: 'Alta', status: 'Fechado', tempo_min: 65 },
+        { id: 108, cliente_id: 6, tecnico_id: 2, titulo: 'Cabo de rede com mau contato', prioridade: 'Media', status: 'Aberto', tempo_min: 25 }
+      ]
+    };
+
+    const SQL_CHALLENGES = [
+      {
+        id: 1,
+        title: '1. SELECT básico',
+        prompt: 'Liste <strong>todas as colunas</strong> de todos os clientes.',
+        hint: 'Use SELECT * FROM nome_da_tabela;',
+        solution: 'SELECT * FROM clientes;',
+        ordered: false
+      },
+      {
+        id: 2,
+        title: '2. Escolher colunas',
+        prompt: 'Mostre apenas as colunas <code>nome</code> e <code>cidade</code> da tabela <code>clientes</code>.',
+        hint: 'Separe os nomes das colunas por vírgula: SELECT nome, cidade FROM ...',
+        solution: 'SELECT nome, cidade FROM clientes;',
+        ordered: false
+      },
+      {
+        id: 3,
+        title: '3. Filtrar com WHERE',
+        prompt: 'Liste <code>id</code>, <code>titulo</code> e <code>status</code> dos chamados que estão com <code>status = \'Aberto\'</code>.',
+        hint: "Lembre de colocar 'Aberto' entre aspas simples no WHERE.",
+        solution: "SELECT id, titulo, status FROM chamados WHERE status = 'Aberto';",
+        ordered: false
+      },
+      {
+        id: 4,
+        title: '4. WHERE com AND',
+        prompt: 'Mostre <code>titulo</code>, <code>prioridade</code> e <code>tempo_min</code> dos chamados com <code>prioridade = \'Alta\'</code> E <code>tempo_min >= 50</code>.',
+        hint: "Use WHERE prioridade = 'Alta' AND tempo_min >= 50",
+        solution: "SELECT titulo, prioridade, tempo_min FROM chamados WHERE prioridade = 'Alta' AND tempo_min >= 50;",
+        ordered: false
+      },
+      {
+        id: 5,
+        title: '5. Busca com LIKE',
+        prompt: 'Encontre <code>id</code> e <code>titulo</code> de todos os chamados cujo título contém a palavra <code>DNS</code>.',
+        hint: "Use LIKE '%DNS%' na cláusula WHERE.",
+        solution: "SELECT id, titulo FROM chamados WHERE titulo LIKE '%DNS%';",
+        ordered: false
+      },
+      {
+        id: 6,
+        title: '6. ORDER BY + LIMIT',
+        prompt: 'Liste <code>titulo</code> e <code>tempo_min</code> dos <strong>3 chamados mais demorados</strong> (do maior para o menor).',
+        hint: 'Use ORDER BY tempo_min DESC LIMIT 3',
+        solution: 'SELECT titulo, tempo_min FROM chamados ORDER BY tempo_min DESC LIMIT 3;',
+        ordered: true
+      },
+      {
+        id: 7,
+        title: '7. Primeiro INNER JOIN',
+        prompt: 'Junte <code>chamados</code> com <code>clientes</code> e mostre <code>ch.id</code>, <code>ch.titulo</code> e <code>c.nome</code> (com apelido <code>cliente</code>).',
+        hint: 'FROM chamados ch INNER JOIN clientes c ON ch.cliente_id = c.id',
+        solution: 'SELECT ch.id, ch.titulo, c.nome AS cliente FROM chamados ch INNER JOIN clientes c ON ch.cliente_id = c.id;',
+        ordered: false
+      },
+      {
+        id: 8,
+        title: '8. JOIN + WHERE + ORDER',
+        prompt: 'Mostre <code>ch.titulo</code>, <code>c.nome</code> (como <code>cliente</code>) e <code>ch.tempo_min</code> apenas dos chamados <strong>Abertos</strong>, ordenados pelo maior <code>tempo_min</code> primeiro.',
+        hint: "Junte chamados com clientes, filtre WHERE ch.status = 'Aberto' e ordene com ORDER BY ch.tempo_min DESC.",
+        solution: "SELECT ch.titulo, c.nome AS cliente, ch.tempo_min FROM chamados ch INNER JOIN clientes c ON ch.cliente_id = c.id WHERE ch.status = 'Aberto' ORDER BY ch.tempo_min DESC;",
+        ordered: true
+      },
+      {
+        id: 9,
+        title: '9. JOIN duplo (3 tabelas)',
+        prompt: 'Junte <code>chamados</code>, <code>clientes</code> e <code>tecnicos</code> para mostrar <code>ch.id</code>, <code>c.nome AS cliente</code>, <code>t.nome AS tecnico</code> e <code>ch.status</code> dos chamados de clientes do plano <code>\'Empresarial\'</code>.',
+        hint: 'Você pode encadear dois INNER JOINs: um para clientes (cliente_id) e outro para tecnicos (tecnico_id).',
+        solution: "SELECT ch.id, c.nome AS cliente, t.nome AS tecnico, ch.status FROM chamados ch INNER JOIN clientes c ON ch.cliente_id = c.id INNER JOIN tecnicos t ON ch.tecnico_id = t.id WHERE c.plano = 'Empresarial';",
+        ordered: false
+      },
+      {
+        id: 10,
+        title: '10. COUNT + GROUP BY',
+        prompt: 'Conte quantos chamados existem por <code>status</code>, retornando as colunas <code>status</code> e <code>total</code> (use <code>COUNT(*) AS total</code>).',
+        hint: 'SELECT status, COUNT(*) AS total FROM chamados GROUP BY status;',
+        solution: 'SELECT status, COUNT(*) AS total FROM chamados GROUP BY status;',
+        ordered: false
+      }
+    ];
+
+    /* Motor SQL robusto para consultas SELECT/JOIN/WHERE/GROUP/ORDER/LIMIT */
+    function splitTopLevel(str, delimiter = ',') {
+      const parts = [];
+      let cur = '';
+      let inStr = null;
+      let depth = 0;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (inStr) {
+          cur += ch;
+          if (ch === inStr && str[i - 1] !== '\\') inStr = null;
+        } else if (ch === "'" || ch === '"') {
+          inStr = ch;
+          cur += ch;
+        } else if (ch === '(') {
+          depth++;
+          cur += ch;
+        } else if (ch === ')') {
+          depth--;
+          cur += ch;
+        } else if (ch === delimiter && depth === 0) {
+          parts.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur.trim()) parts.push(cur.trim());
+      return parts;
+    }
+
+    function tokenizeWhere(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        if (/\s/.test(expr[i])) { i++; continue; }
+        if (expr[i] === '(' || expr[i] === ')' || expr[i] === ',') {
+          tokens.push({ type: 'PUNC', val: expr[i] }); i++; continue;
+        }
+        if (expr[i] === "'" || expr[i] === '"') {
+          const q = expr[i++];
+          let s = '';
+          while (i < expr.length && expr[i] !== q) { s += expr[i++]; }
+          i++;
+          tokens.push({ type: 'STR', val: s }); continue;
+        }
+        const two = expr.slice(i, i + 2);
+        if (['>=', '<=', '!=', '<>'].includes(two)) {
+          tokens.push({ type: 'OP', val: two === '<>' ? '!=' : two }); i += 2; continue;
+        }
+        if (['=', '>', '<'].includes(expr[i])) {
+          tokens.push({ type: 'OP', val: expr[i] }); i++; continue;
+        }
+        if (/[0-9]/.test(expr[i]) || (expr[i] === '-' && /[0-9]/.test(expr[i + 1]))) {
+          let num = expr[i++];
+          while (i < expr.length && /[0-9.]/.test(expr[i])) num += expr[i++];
+          tokens.push({ type: 'NUM', val: Number(num) }); continue;
+        }
+        if (/[a-zA-Z_]/.test(expr[i])) {
+          let id = '';
+          while (i < expr.length && /[a-zA-Z0-9_.*]/.test(expr[i])) id += expr[i++];
+          const up = id.toUpperCase();
+          if (['AND', 'OR', 'NOT', 'LIKE', 'IN', 'IS', 'NULL'].includes(up)) {
+            tokens.push({ type: 'KW', val: up });
+          } else {
+            tokens.push({ type: 'ID', val: id });
+          }
+          continue;
+        }
+        throw new Error(`Caractere inesperado no WHERE: "${expr[i]}"`);
+      }
+      return tokens;
+    }
+
+    function resolveField(row, ident) {
+      const key = ident.trim();
+      if (key in row) return row[key];
+      const lower = key.toLowerCase();
+      for (const k of Object.keys(row)) {
+        if (k.toLowerCase() === lower) return row[k];
+      }
+      // tenta sem prefixo (ex: "status" procurando "chamados.status")
+      if (!key.includes('.')) {
+        const matches = Object.keys(row).filter(k => k.toLowerCase().endsWith('.' + lower));
+        if (matches.length === 1) return row[matches[0]];
+        if (matches.length > 1) {
+          throw new Error(`Coluna "${key}" é ambígua (aparece em mais de uma tabela). Use apelido, ex: ch.${key}`);
+        }
+      }
+      throw new Error(`Coluna "${key}" não encontrada.`);
+    }
+
+    function evalWhere(expr, row) {
+      const tokens = tokenizeWhere(expr);
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const consume = () => tokens[pos++];
+
+      function parseOr() {
+        let left = parseAnd();
+        while (peek() && peek().type === 'KW' && peek().val === 'OR') {
+          consume();
+          const right = parseAnd();
+          left = Boolean(left || right);
+        }
+        return left;
+      }
+
+      function parseAnd() {
+        let left = parseNot();
+        while (peek() && peek().type === 'KW' && peek().val === 'AND') {
+          consume();
+          const right = parseNot();
+          left = Boolean(left && right);
+        }
+        return left;
+      }
+
+      function parseNot() {
+        if (peek() && peek().type === 'KW' && peek().val === 'NOT') {
+          consume();
+          return !parseNot();
+        }
+        return parsePrimary();
+      }
+
+      function parseVal() {
+        const t = consume();
+        if (!t) throw new Error('Expressão WHERE incompleta.');
+        if (t.type === 'STR' || t.type === 'NUM') return t.val;
+        if (t.type === 'KW' && t.val === 'NULL') return null;
+        if (t.type === 'ID') return resolveField(row, t.val);
+        throw new Error(`Valor inesperado no WHERE: ${t.val}`);
+      }
+
+      function parsePrimary() {
+        if (peek() && peek().type === 'PUNC' && peek().val === '(') {
+          consume();
+          const val = parseOr();
+          if (!peek() || peek().val !== ')') throw new Error('Faltou fechar parêntese ")" no WHERE.');
+          consume();
+          return val;
+        }
+        const left = parseVal();
+        const next = peek();
+        if (!next) return Boolean(left);
+
+        if (next.type === 'KW' && next.val === 'IS') {
+          consume();
+          let neg = false;
+          if (peek() && peek().type === 'KW' && peek().val === 'NOT') { consume(); neg = true; }
+          if (!peek() || peek().val !== 'NULL') throw new Error('Esperado NULL após IS.');
+          consume();
+          return neg ? left !== null && left !== undefined : left === null || left === undefined;
+        }
+
+        if (next.type === 'KW' && next.val === 'IN') {
+          consume();
+          if (!peek() || peek().val !== '(') throw new Error('Esperado "(" após IN.');
+          consume();
+          const list = [];
+          while (peek() && peek().val !== ')') {
+            list.push(parseVal());
+            if (peek() && peek().val === ',') consume();
+          }
+          if (!peek() || peek().val !== ')') throw new Error('Faltou ")" no IN.');
+          consume();
+          return list.some(v => String(v).toLowerCase() === String(left).toLowerCase());
+        }
+
+        if (next.type === 'KW' && next.val === 'LIKE') {
+          consume();
+          const pattern = String(parseVal());
+          const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.');
+          const re = new RegExp('^' + escaped + '$', 'i');
+          return re.test(String(left ?? ''));
+        }
+
+        if (next.type === 'OP') {
+          const op = consume().val;
+          const right = parseVal();
+          const eq = (a, b) => (typeof a === 'string' && typeof b === 'string') ? a.toLowerCase() === b.toLowerCase() : a == b;
+          if (op === '=') return eq(left, right);
+          if (op === '!=') return !eq(left, right);
+          if (op === '>') return Number(left) > Number(right);
+          if (op === '<') return Number(left) < Number(right);
+          if (op === '>=') return Number(left) >= Number(right);
+          if (op === '<=') return Number(left) <= Number(right);
+        }
+        throw new Error(`Operador inválido perto de "${next.val}".`);
+      }
+
+      const res = parseOr();
+      if (pos < tokens.length) throw new Error(`Trecho extra inesperado no WHERE perto de "${tokens[pos].val}".`);
+      return res;
+    }
+
+    function executeSQL(rawSql) {
+      let sql = rawSql
+        .replace(/--[^\n]*/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/;+$/, '')
+        .trim();
+
+      if (!sql) throw new Error('Digite uma consulta SQL antes de executar.');
+      if (!/^SELECT\b/i.test(sql)) {
+        throw new Error('Este laboratório aceita consultas de leitura começando com SELECT.');
+      }
+
+      // Extrair cláusulas principais na ordem
+      const clauseRe = /\b(SELECT|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|LIMIT)\b/gi;
+      const matches = [];
+      let m;
+      // Ignorar palavras dentro de aspas
+      let inStr = null;
+      const cleanForScan = sql.split('').map((ch) => {
+        if (inStr) { if (ch === inStr) inStr = null; return ' '; }
+        if (ch === "'" || ch === '"') { inStr = ch; return ' '; }
+        return ch;
+      }).join('');
+
+      while ((m = clauseRe.exec(cleanForScan)) !== null) {
+        matches.push({ kw: m[1].toUpperCase().replace(/\s+/g, ' '), idx: m.index, len: m[0].length });
+      }
+
+      const sections = {};
+      for (let i = 0; i < matches.length; i++) {
+        const start = matches[i].idx + matches[i].len;
+        const end = i + 1 < matches.length ? matches[i + 1].idx : sql.length;
+        sections[matches[i].kw] = sql.slice(start, end).trim();
+      }
+
+      if (!sections['SELECT'] || !sections['FROM']) {
+        throw new Error('Sua consulta precisa ter pelo menos SELECT ... FROM tabela.');
+      }
+
+      // Parse FROM + INNER JOINs
+      const fromPart = sections['FROM'];
+      const joinParts = fromPart.split(/\b(?:INNER\s+JOIN|JOIN)\b/i);
+      const baseTableSpec = joinParts[0].trim();
+
+      function parseTableSpec(spec) {
+        const parts = spec.trim().split(/\s+/);
+        const tableName = parts[0].toLowerCase();
+        if (!SQL_DB[tableName]) {
+          throw new Error(`Tabela "${parts[0]}" não existe. Use: clientes, tecnicos ou chamados.`);
+        }
+        let alias = tableName;
+        if (parts.length === 2) alias = parts[1].toLowerCase();
+        else if (parts.length === 3 && parts[1].toUpperCase() === 'AS') alias = parts[2].toLowerCase();
+        return { tableName, alias };
+      }
+
+      const base = parseTableSpec(baseTableSpec);
+      const tableMeta = [base];
+      let rows = SQL_DB[base.tableName].map(r => {
+        const obj = {};
+        for (const [k, v] of Object.entries(r)) {
+          obj[`${base.alias}.${k}`] = v;
+        }
+        return obj;
+      });
+
+      for (let j = 1; j < joinParts.length; j++) {
+        const onSplit = joinParts[j].split(/\bON\b/i);
+        if (onSplit.length !== 2) {
+          throw new Error('Todo INNER JOIN precisa de uma condição ON (ex: ON ch.cliente_id = c.id).');
+        }
+        const jt = parseTableSpec(onSplit[0].trim());
+        const onCond = onSplit[1].trim();
+        tableMeta.push(jt);
+
+        const joinedRows = [];
+        for (const leftRow of rows) {
+          for (const rightRaw of SQL_DB[jt.tableName]) {
+            const combined = { ...leftRow };
+            for (const [k, v] of Object.entries(rightRaw)) {
+              combined[`${jt.alias}.${k}`] = v;
+            }
+            if (evalWhere(onCond, combined)) {
+              joinedRows.push(combined);
+            }
+          }
+        }
+        rows = joinedRows;
+      }
+
+      // WHERE
+      if (sections['WHERE']) {
+        rows = rows.filter(r => evalWhere(sections['WHERE'], r));
+      }
+
+      // Parse SELECT list
+      let selectRaw = sections['SELECT'];
+      let isDistinct = false;
+      if (/^DISTINCT\b/i.test(selectRaw)) {
+        isDistinct = true;
+        selectRaw = selectRaw.replace(/^DISTINCT\b/i, '').trim();
+      }
+      const selectItems = splitTopLevel(selectRaw, ',').map(item => {
+        const asMatch = item.match(/^(.+?)\s+AS\s+([a-zA-Z_][a-zA-Z0-9_]*)$/i);
+        if (asMatch) return { expr: asMatch[1].trim(), alias: asMatch[2].trim() };
+        // alias implícito sem AS (evitando funções)
+        const implicit = item.match(/^([a-zA-Z_][a-zA-Z0-9_.]*)\s+([a-zA-Z_][a-zA-Z0-9_]*)$/);
+        if (implicit) return { expr: implicit[1].trim(), alias: implicit[2].trim() };
+        return { expr: item.trim(), alias: null };
+      });
+
+      const aggRe = /^(COUNT|SUM|AVG|MIN|MAX)\s*\(\s*(.+?)\s*\)$/i;
+      const hasAgg = selectItems.some(s => aggRe.test(s.expr));
+      const groupByCols = sections['GROUP BY'] ? splitTopLevel(sections['GROUP BY'], ',') : null;
+
+      let resultRows = [];
+      let columns = [];
+
+      if (hasAgg || groupByCols) {
+        const groups = new Map();
+        if (groupByCols) {
+          for (const r of rows) {
+            const gKey = JSON.stringify(groupByCols.map(c => resolveField(r, c)));
+            if (!groups.has(gKey)) groups.set(gKey, []);
+            groups.get(gKey).push(r);
+          }
+        } else {
+          groups.set('__ALL__', rows);
+        }
+
+        for (const [, gRows] of groups) {
+          const out = {};
+          for (const item of selectItems) {
+            const am = item.expr.match(aggRe);
+            if (am) {
+              const fn = am[1].toUpperCase();
+              const arg = am[2].trim();
+              const colName = item.alias || item.expr;
+              if (fn === 'COUNT') {
+                out[colName] = arg === '*' ? gRows.length : gRows.filter(r => resolveField(r, arg) != null).length;
+              } else {
+                const nums = gRows.map(r => Number(resolveField(r, arg))).filter(n => !Number.isNaN(n));
+                if (fn === 'SUM') out[colName] = nums.reduce((a, b) => a + b, 0);
+                if (fn === 'AVG') out[colName] = nums.length ? Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2)) : 0;
+                if (fn === 'MIN') out[colName] = nums.length ? Math.min(...nums) : null;
+                if (fn === 'MAX') out[colName] = nums.length ? Math.max(...nums) : null;
+              }
+            } else {
+              const colName = item.alias || (item.expr.includes('.') ? item.expr.split('.')[1] : item.expr);
+              out[colName] = gRows.length ? resolveField(gRows[0], item.expr) : null;
+            }
+          }
+          resultRows.push(out);
+        }
+        columns = selectItems.map(item => item.alias || (aggRe.test(item.expr) ? item.expr : (item.expr.includes('.') ? item.expr.split('.')[1] : item.expr)));
+      } else {
+        // Sem agregação
+        for (const r of rows) {
+          const out = {};
+          const rowCols = [];
+          for (const item of selectItems) {
+            if (item.expr === '*') {
+              for (const tm of tableMeta) {
+                for (const key of Object.keys(SQL_DB[tm.tableName][0])) {
+                  const outName = tableMeta.length > 1 ? `${tm.alias}.${key}` : key;
+                  out[outName] = r[`${tm.alias}.${key}`];
+                  rowCols.push(outName);
+                }
+              }
+            } else if (item.expr.endsWith('.*')) {
+              const pref = item.expr.slice(0, -2).toLowerCase();
+              const tm = tableMeta.find(t => t.alias === pref || t.tableName === pref);
+              if (!tm) throw new Error(`Tabela/apelido "${pref}" não encontrado.`);
+              for (const key of Object.keys(SQL_DB[tm.tableName][0])) {
+                out[key] = r[`${tm.alias}.${key}`];
+                rowCols.push(key);
+              }
+            } else {
+              const val = resolveField(r, item.expr);
+              const outName = item.alias || (item.expr.includes('.') ? item.expr.split('.')[1] : item.expr);
+              out[outName] = val;
+              rowCols.push(outName);
+            }
+          }
+          if (columns.length === 0) columns = rowCols;
+          // guarda referência das chaves internas para ORDER BY funcionar mesmo se não estiver no SELECT
+          out.__raw = r;
+          resultRows.push(out);
+        }
+        // se zero linhas, ainda calcula nomes das colunas
+        if (resultRows.length === 0) {
+          for (const item of selectItems) {
+            if (item.expr === '*') {
+              for (const tm of tableMeta) {
+                for (const key of Object.keys(SQL_DB[tm.tableName][0])) {
+                  columns.push(tableMeta.length > 1 ? `${tm.alias}.${key}` : key);
+                }
+              }
+            } else {
+              columns.push(item.alias || (item.expr.includes('.') ? item.expr.split('.')[1] : item.expr));
+            }
+          }
+        }
+      }
+
+      // DISTINCT
+      if (isDistinct) {
+        const seen = new Set();
+        resultRows = resultRows.filter(r => {
+          const sig = JSON.stringify(columns.map(c => r[c]));
+          if (seen.has(sig)) return false;
+          seen.add(sig);
+          return true;
+        });
+      }
+
+      // ORDER BY
+      if (sections['ORDER BY']) {
+        const orderSpecs = splitTopLevel(sections['ORDER BY'], ',').map(spec => {
+          const parts = spec.trim().split(/\s+/);
+          const dir = (parts[1] && parts[1].toUpperCase() === 'DESC') ? -1 : 1;
+          return { field: parts[0], dir };
+        });
+
+        resultRows.sort((a, b) => {
+          for (const os of orderSpecs) {
+            const getVal = (row) => {
+              if (os.field in row) return row[os.field];
+              const clean = os.field.includes('.') ? os.field.split('.')[1] : os.field;
+              if (clean in row) return row[clean];
+              if (row.__raw) return resolveField(row.__raw, os.field);
+              return undefined;
+            };
+            const va = getVal(a), vb = getVal(b);
+            if (va === vb) continue;
+            if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * os.dir;
+            return String(va ?? '').localeCompare(String(vb ?? '')) * os.dir;
+          }
+          return 0;
+        });
+      }
+
+      // LIMIT
+      if (sections['LIMIT']) {
+        const lim = parseInt(sections['LIMIT'], 10);
+        if (Number.isNaN(lim) || lim < 0) throw new Error('LIMIT precisa ser um número inteiro positivo.');
+        resultRows = resultRows.slice(0, lim);
+      }
+
+      // limpar __raw
+      const cleanRows = resultRows.map(r => {
+        const o = {};
+        for (const c of columns) o[c] = r[c];
+        return o;
+      });
+
+      return { columns, rows: cleanRows };
+    }
+    /* =========================================================================
+       3. ESTADO, PERSISTÊNCIA E NAVEGAÇÃO
+       ========================================================================= */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            lessons: parsed.lessons || {},
+            days: parsed.days || {},
+            sqlSolved: parsed.sqlSolved || {},
+            activeTab: parsed.activeTab || 'overview'
+          };
+        }
+      } catch (e) {}
+      return { lessons: {}, days: {}, sqlSolved: {}, activeTab: 'overview' };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('tab-' + tabId);
+      if (panel) panel.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('overlay').classList.toggle('open', open);
+    }
+
+    function toggleLesson(lessonId, checked) {
+      state.lessons[lessonId] = checked;
+      saveState();
+      syncProgressUI();
+    }
+
+    function toggleDay(dayNum, checked) {
+      state.days[dayNum] = checked;
+      saveState();
+      renderRoadmap();
+      syncProgressUI();
+    }
+
+    function syncProgressUI() {
+      // Checkboxes das lições
+      document.querySelectorAll('.lesson-card').forEach(card => {
+        const id = card.dataset.lesson;
+        const done = Boolean(state.lessons[id]);
+        card.classList.toggle('done', done);
+        const cb = card.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = done;
+      });
+
+      const countDone = (arr) => arr.filter(id => state.lessons[id]).length;
+      const rDone = countDone(LESSON_GROUPS.redes);
+      const sDone = countDone(LESSON_GROUPS.sql);
+      const pDone = countDone(LESSON_GROUPS.python);
+      const totalDone = rDone + sDone + pDone;
+      const totalPct = Math.round((totalDone / ALL_LESSONS.length) * 100);
+
+      document.getElementById('globalProgressText').textContent = `${totalPct}% (${totalDone}/${ALL_LESSONS.length} aulas)`;
+      document.getElementById('globalProgressBar').style.width = `${totalPct}%`;
+
+      document.getElementById('pill-redes').textContent = `${rDone}/${LESSON_GROUPS.redes.length}`;
+      document.getElementById('pill-sql').textContent = `${sDone}/${LESSON_GROUPS.sql.length}`;
+      document.getElementById('pill-python').textContent = `${pDone}/${LESSON_GROUPS.python.length}`;
+
+      const daysDone = ROADMAP_DAYS.filter(d => state.days[d.day]).length;
+      document.getElementById('pill-days').textContent = `${daysDone}/21`;
+
+      const setCardBar = (prefix, done, total) => {
+        const pct = Math.round((done / total) * 100);
+        document.getElementById(`card-${prefix}-pct`).textContent = `${pct}%`;
+        document.getElementById(`card-${prefix}-bar`).style.width = `${pct}%`;
+      };
+      setCardBar('redes', rDone, LESSON_GROUPS.redes.length);
+      setCardBar('sql', sDone, LESSON_GROUPS.sql.length);
+      setCardBar('py', pDone, LESSON_GROUPS.python.length);
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmapContainer');
+      container.innerHTML = ROADMAP_DAYS.map(d => {
+        const done = Boolean(state.days[d.day]);
+        const tagColor = d.tag === 'Redes' ? 'var(--cyan)' : d.tag === 'SQL' ? 'var(--amber)' : d.tag === 'Python' ? 'var(--emerald)' : 'var(--primary-light)';
+        return `
+          <div class="day-row ${done ? 'completed' : ''}">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleDay(${d.day}, this.checked)" style="width:17px;height:17px;accent-color:var(--emerald);cursor:pointer;" />
+            <span class="day-badge" style="color:${tagColor};">DIA ${String(d.day).padStart(2, '0')}</span>
+            <div>
+              <div class="day-title">${d.title}</div>
+              <div class="day-desc">${d.desc}</div>
+            </div>
+            <button class="btn btn-sm" onclick="switchTab('${d.tab}')">Abrir →</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'progresso-estudos-ferias.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgress(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          state = {
+            lessons: data.lessons || {},
+            days: data.days || {},
+            sqlSolved: data.sqlSolved || {},
+            activeTab: data.activeTab || 'overview'
+          };
+          saveState();
+          renderRoadmap();
+          renderSqlPills();
+          syncProgressUI();
+          alert('Progresso restaurado com sucesso!');
+        } catch (e) {
+          alert('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetProgress() {
+      if (!confirm('Tem certeza que deseja zerar todo o seu progresso salvo?')) return;
+      state = { lessons: {}, days: {}, sqlSolved: {}, activeTab: 'overview' };
+      saveState();
+      renderRoadmap();
+      renderSqlPills();
+      syncProgressUI();
+    }
+
+    /* =========================================================================
+       4. TIMER DE ESTUDO DIÁRIO (30 MIN)
+       ========================================================================= */
+    let timerSeconds = 30 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      const widget = document.getElementById('timerWidget');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Retomar';
+        widget.classList.remove('running');
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 30 * 60;
+        btn.textContent = 'Pausar';
+        widget.classList.add('running');
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Iniciar';
+            widget.classList.remove('running');
+            try {
+              const ctx = new (window.AudioContext || window.webkitAudioContext)();
+              const osc = ctx.createOscillator();
+              osc.type = 'sine';
+              osc.frequency.value = 660;
+              osc.connect(ctx.destination);
+              osc.start();
+              setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+            } catch (e) {}
+            alert('🎉 Parabéns! Você completou seu bloco de estudo de hoje! Marque seu dia no Mapa e faça seu commit no Git.');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(minutes) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = minutes * 60;
+      document.getElementById('timerStartBtn').textContent = 'Iniciar';
+      document.getElementById('timerWidget').classList.remove('running');
+      updateTimerDisplay();
+    }
+
+    /* =========================================================================
+       5. SIMULADOR DE TERMINAL CMD (REDES N1)
+       ========================================================================= */
+    let currentNetScenario = 'ok';
+    let termHistory = [];
+    let termHistIdx = -1;
+
+    function termAppend(text) {
+      const out = document.getElementById('termOutput');
+      out.textContent += (out.textContent ? '\n' : '') + text;
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function setNetScenario(id) {
+      currentNetScenario = id;
+      document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sc-' + id).classList.add('active');
+      document.getElementById('termOutput').textContent = '';
+      termAppend(NET_SCENARIOS[id].banner);
+    }
+
+    function runTermFromInput() {
+      const inp = document.getElementById('termInput');
+      const cmd = inp.value.trim();
+      if (!cmd) return;
+      termHistory.push(cmd);
+      termHistIdx = termHistory.length;
+      inp.value = '';
+      runTermCmd(cmd);
+    }
+
+    function runTermCmd(raw) {
+      const cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+      const sc = NET_SCENARIOS[currentNetScenario];
+
+      if (cmd === 'cls' || cmd === 'clear') {
+        document.getElementById('termOutput').textContent = sc.banner;
+        return;
+      }
+
+      termAppend(`\nC:\\SuporteN1> ${raw}`);
+
+      if (cmd === 'help') {
+        termAppend(
+`Comandos disponíveis neste simulador:
+  ipconfig              -> mostra IP, Máscara e Gateway
+  ipconfig /all         -> mostra detalhes completos (DHCP, DNS, MAC)
+  ping 127.0.0.1        -> testa placa/pilha TCP/IP local
+  ping 192.168.1.1      -> testa comunicação até o Gateway (roteador)
+  ping 8.8.8.8          -> testa saída para internet (sem usar DNS)
+  ping google.com       -> testa saída para internet + DNS
+  nslookup google.com   -> testa resolução de nome no servidor DNS
+  cls                   -> limpa a tela`
+        );
+      } else if (cmd === 'ipconfig') {
+        termAppend(sc.ipconfig);
+      } else if (cmd === 'ipconfig /all') {
+        termAppend(sc.ipconfigAll);
+      } else if (cmd === 'ping 127.0.0.1' || cmd === 'ping localhost') {
+        termAppend(
+`Disparando 127.0.0.1 com 32 bytes de dados:
+Resposta de 127.0.0.1: bytes=32 tempo<1ms TTL=128
+Resposta de 127.0.0.1: bytes=32 tempo<1ms TTL=128
+Resposta de 127.0.0.1: bytes=32 tempo<1ms TTL=128
+Estatísticas: Enviados = 3, Recebidos = 3, Perdidos = 0 (0% de perda)
+[Diagnóstico]: Placa de rede e pilha TCP/IP locais OK!`
+        );
+      } else if (cmd === 'ping 192.168.1.1') {
+        if (sc.pingGateway) {
+          termAppend(
+`Disparando 192.168.1.1 com 32 bytes de dados:
+Resposta de 192.168.1.1: bytes=32 tempo=1ms TTL=64
+Resposta de 192.168.1.1: bytes=32 tempo=1ms TTL=64
+Resposta de 192.168.1.1: bytes=32 tempo=2ms TTL=64
+Estatísticas: Enviados = 3, Recebidos = 3, Perdidos = 0 (0% de perda)
+[Diagnóstico]: Comunicação com o Gateway (roteador interno) OK!`
+          );
+        } else {
+          termAppend(
+`Disparando 192.168.1.1 com 32 bytes de dados:
+PING: falha na transmissão. Falha geral.
+PING: falha na transmissão. Falha geral.
+[Diagnóstico]: Sem rota / sem Gateway! Confira o ipconfig (possível IP APIPA 169.254.x.x).`
+          );
+        }
+      } else if (cmd === 'ping 8.8.8.8' || cmd === 'ping 1.1.1.1') {
+        if (sc.pingInternetIp) {
+          termAppend(
+`Disparando ${cmd.split(' ')[1]} com 32 bytes de dados:
+Resposta de ${cmd.split(' ')[1]}: bytes=32 tempo=14ms TTL=117
+Resposta de ${cmd.split(' ')[1]}: bytes=32 tempo=15ms TTL=117
+Resposta de ${cmd.split(' ')[1]}: bytes=32 tempo=14ms TTL=117
+Estatísticas: Enviados = 3, Recebidos = 3, Perdidos = 0 (0% de perda)
+[Diagnóstico]: Internet por IP está FUNCIONANDO! Agora teste um domínio (ping google.com).`
+          );
+        } else {
+          termAppend(
+`Disparando ${cmd.split(' ')[1]} com 32 bytes de dados:
+PING: falha na transmissão. Falha geral.
+Estatísticas: Enviados = 3, Recebidos = 0, Perdidos = 3 (100% de perda)
+[Diagnóstico]: Máquina não alcança a internet.`
+          );
+        }
+      } else if (cmd === 'ping google.com') {
+        if (sc.pingDomain) {
+          termAppend(
+`Disparando google.com [142.250.219.14] com 32 bytes de dados:
+Resposta de 142.250.219.14: bytes=32 tempo=16ms TTL=117
+Resposta de 142.250.219.14: bytes=32 tempo=17ms TTL=117
+Estatísticas: Enviados = 2, Recebidos = 2, Perdidos = 0 (0% de perda)
+[Diagnóstico]: Internet + DNS funcionando perfeitamente!`
+          );
+        } else {
+          termAppend(
+`A solicitação ping não pôde encontrar o host google.com. Verifique o nome e tente novamente.
+[Dica]: Compare este resultado com "ping 8.8.8.8" e "ipconfig /all"!`
+          );
+        }
+      } else if (cmd.startsWith('nslookup')) {
+        if (sc.nslookupOk) {
+          termAppend(
+`Servidor:  dns.google
+Address:  8.8.8.8
+
+Nome:    google.com
+Address: 142.250.219.14`
+          );
+        } else {
+          termAppend(
+`DNS request timed out.
+    timeout was 2 seconds.
+*** Tempo limite da solicitação para o servidor DNS excedido.`
+          );
+        }
+      } else {
+        termAppend(`'${raw}' não é reconhecido neste simulador. Digite "help" para ver os comandos suportados.`);
+      }
+    }
+
+    document.getElementById('termInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runTermFromInput();
+      if (e.key === 'ArrowUp' && termHistory.length) {
+        termHistIdx = Math.max(0, termHistIdx - 1);
+        e.target.value = termHistory[termHistIdx] || '';
+        e.preventDefault();
+      }
+      if (e.key === 'ArrowDown' && termHistory.length) {
+        termHistIdx = Math.min(termHistory.length, termHistIdx + 1);
+        e.target.value = termHistory[termHistIdx] || '';
+        e.preventDefault();
+      }
+    });
+
+    /* =========================================================================
+       6. INTERFACE DO LABORATÓRIO SQL
+       ========================================================================= */
+    let activeSqlChallengeId = 1; // null = modo livre
+
+    function renderSqlPills() {
+      const wrap = document.getElementById('sqlChallengePills');
+      wrap.innerHTML = SQL_CHALLENGES.map(ch => {
+        const solved = Boolean(state.sqlSolved[ch.id]);
+        const active = activeSqlChallengeId === ch.id;
+        return `<button class="ch-pill ${active ? 'active' : ''} ${solved ? 'solved' : ''}" onclick="selectSqlChallenge(${ch.id})">${solved ? '✅ ' : ''}${ch.title}</button>`;
+      }).join('');
+    }
+
+    function selectSqlChallenge(id) {
+      activeSqlChallengeId = id;
+      const ch = SQL_CHALLENGES.find(c => c.id === id);
+      document.getElementById('sqlChallengePrompt').innerHTML =
+        `<strong>Desafio ${ch.id} de ${SQL_CHALLENGES.length}:</strong> ${ch.prompt}`;
+      document.getElementById('btnCheckSql').style.display = 'inline-flex';
+      document.getElementById('btnHintSql').style.display = 'inline-flex';
+      document.getElementById('btnSolSql').style.display = 'inline-flex';
+      setSqlFeedback('', '');
+      renderSqlPills();
+    }
+
+    function setFreeSqlMode() {
+      activeSqlChallengeId = null;
+      document.getElementById('sqlChallengePrompt').innerHTML =
+        `<strong>Modo Livre:</strong> Teste qualquer consulta <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>INNER JOIN</code> ou <code>GROUP BY</code> nas tabelas <code>clientes</code>, <code>tecnicos</code> e <code>chamados</code>.`;
+      document.getElementById('btnCheckSql').style.display = 'none';
+      document.getElementById('btnHintSql').style.display = 'none';
+      document.getElementById('btnSolSql').style.display = 'none';
+      setSqlFeedback('', '');
+      renderSqlPills();
+    }
+
+    function previewSqlTable(name) {
+      const query = `SELECT * FROM ${name};`;
+      const res = executeSQL(query);
+      renderSqlTable(res, `Espiando tabela "${name}" (${res.rows.length} registros)`);
+    }
+
+    function setSqlFeedback(type, html) {
+      const box = document.getElementById('sqlFeedback');
+      box.className = 'sql-feedback' + (type ? ' ' + type : '');
+      box.innerHTML = html;
+    }
+
+    function renderSqlTable(res, caption) {
+      const area = document.getElementById('sqlResultArea');
+      if (!res.columns.length) {
+        area.innerHTML = '';
+        return;
+      }
+      const head = res.columns.map(c => `<th>${escapeHtml(c)}</th>`).join('');
+      const body = res.rows.length
+        ? res.rows.map(r => `<tr>${res.columns.map(c => `<td>${escapeHtml(String(r[c] ?? 'NULL'))}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${res.columns.length}" style="text-align:center;color:var(--text-soft);">Nenhum registro encontrado.</td></tr>`;
+
+      area.innerHTML = `
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">${caption}</div>
+        <div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      `;
+    }
+
+    function normalizeRows(res, ordered) {
+      const cols = res.columns.map(c => c.toLowerCase());
+      const rows = res.rows.map(r => res.columns.map(c => String(r[c] ?? '').toLowerCase()));
+      if (!ordered) rows.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+      return { cols, rows };
+    }
+
+    function runSqlQuery(validate) {
+      const sql = document.getElementById('sqlEditor').value;
+      try {
+        const res = executeSQL(sql);
+        renderSqlTable(res, `Resultado da sua consulta: ${res.rows.length} linha(s) retornada(s).`);
+
+        if (validate && activeSqlChallengeId) {
+          const ch = SQL_CHALLENGES.find(c => c.id === activeSqlChallengeId);
+          const expected = executeSQL(ch.solution);
+          const gotN = normalizeRows(res, ch.ordered);
+          const expN = normalizeRows(expected, ch.ordered);
+
+          if (JSON.stringify(gotN.cols) !== JSON.stringify(expN.cols)) {
+            setSqlFeedback('err', `Quase lá! As colunas esperadas são: <code>${expected.columns.join(', ')}</code>. Você retornou: <code>${res.columns.join(', ')}</code>.`);
+            return;
+          }
+          if (gotN.rows.length !== expN.rows.length) {
+            setSqlFeedback('err', `As colunas estão certas, mas o número de linhas divergiu: esperado <strong>${expN.rows.length}</strong> linha(s), você retornou <strong>${gotN.rows.length}</strong>. Revise seu <code>WHERE</code> ou <code>LIMIT</code>.`);
+            return;
+          }
+          if (JSON.stringify(gotN.rows) !== JSON.stringify(expN.rows)) {
+            setSqlFeedback('err', ch.ordered
+              ? 'As linhas ou a ordem não batem com o esperado. Revise o <code>ORDER BY</code> (ASC/DESC) e os filtros!'
+              : 'Os registros retornados não batem com o esperado. Revise as condições do <code>WHERE</code> ou <code>JOIN</code>.');
+            return;
+          }
+
+          state.sqlSolved[ch.id] = true;
+          saveState();
+          renderSqlPills();
+          setSqlFeedback('ok', `🎉 <strong>Desafio ${ch.id} correto!</strong> Excelente query. ${ch.id < SQL_CHALLENGES.length ? 'Clique no próximo desafio acima para continuar!' : 'Você completou todos os 10 desafios de SQL!'}`);
+        } else {
+          setSqlFeedback('info', `Consulta executada com sucesso (${res.rows.length} linha(s)). ${activeSqlChallengeId ? 'Clique em "✅ Corrigir Desafio" quando achar que terminou.' : ''}`);
+        }
+      } catch (err) {
+        setSqlFeedback('err', `<strong>Erro no SQL:</strong> ${escapeHtml(err.message)}`);
+      }
+    }
+
+    function showSqlHint() {
+      const ch = SQL_CHALLENGES.find(c => c.id === activeSqlChallengeId);
+      if (ch) setSqlFeedback('info', `<strong>💡 Dica:</strong> ${escapeHtml(ch.hint)}`);
+    }
+
+    function showSqlSolution() {
+      const ch = SQL_CHALLENGES.find(c => c.id === activeSqlChallengeId);
+      if (!ch) return;
+      if (!confirm('Tem certeza que tentou primeiro? Mostrar o gabarito vai preencher o editor.')) return;
+      document.getElementById('sqlEditor').value = ch.solution;
+      setSqlFeedback('info', 'Gabarito carregado no editor. Leia com calma cada parte e clique em Executar para entender por que funciona!');
+    }
+
+    document.getElementById('sqlEditor').addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runSqlQuery(Boolean(activeSqlChallengeId));
+      }
+    });
+
+    /* =========================================================================
+       7. RENDERIZAÇÃO DE QUIZZES & SIMULADO GERAL
+       ========================================================================= */
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderQuizList(containerId, items, onAnswerCallback) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = items.map((item, idx) => `
+        <div class="quiz-item" data-qidx="${idx}">
+          <div class="quiz-q" style="white-space:pre-line;">${escapeHtml(item.q)}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="quiz-opt" onclick="answerQuiz('${containerId}', ${idx}, ${oIdx}, ${item.ans}, this)">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-explain" id="${containerId}-exp-${idx}">
+            <strong>Explicação:</strong> ${escapeHtml(item.explain)}
+          </div>
+        </div>
+      `).join('');
+      el._onAnswer = onAnswerCallback || null;
+    }
+
+    const simAnswers = {};
+
+    function answerQuiz(containerId, qIdx, chosen, correct, btnEl) {
+      const container = document.getElementById(containerId);
+      const qCard = container.querySelector(`[data-qidx="${qIdx}"]`);
+      const buttons = qCard.querySelectorAll('.quiz-opt');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+        else if (i === chosen) b.classList.add('wrong');
+      });
+      document.getElementById(`${containerId}-exp-${qIdx}`).classList.add('show');
+      if (container._onAnswer) container._onAnswer(qIdx, chosen === correct);
+    }
+
+    function updateSimScore(qIdx, isRight) {
+      simAnswers[qIdx] = isRight;
+      const answered = Object.keys(simAnswers).length;
+      const hits = Object.values(simAnswers).filter(Boolean).length;
+      document.getElementById('simScoreText').textContent = `${hits} acertos de ${answered} respondidas (Total: ${SIMULADO_GERAL.length})`;
+      document.getElementById('pill-sim').textContent = `${hits}/${SIMULADO_GERAL.length}`;
+    }
+
+    function resetSimulado() {
+      for (const k of Object.keys(simAnswers)) delete simAnswers[k];
+      document.getElementById('simScoreText').textContent = `0 / ${SIMULADO_GERAL.length} respondidas`;
+      document.getElementById('pill-sim').textContent = `${SIMULADO_GERAL.length} Q`;
+      renderQuizList('simuladoContainer', SIMULADO_GERAL, updateSimScore);
+    }
+
+    /* =========================================================================
+       8. INICIALIZAÇÃO
+       ========================================================================= */
+    renderRoadmap();
+    syncProgressUI();
+    setNetScenario('ok');
+    renderQuizList('redesQuizContainer', REDES_QUIZ);
+    Object.entries(PY_LESSON_QUIZZES).forEach(([num, qObj]) => {
+      renderQuizList(`py-quiz-${num}`, [qObj]);
+    });
+    renderQuizList('simuladoContainer', SIMULADO_GERAL, updateSimScore);
+    selectSqlChallenge(1);
+    updateTimerDisplay();
+    switchTab(state.activeTab || 'overview');
+  </script>
+</body>
+</html>
