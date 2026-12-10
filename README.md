@@ -1,5 +1,7 @@
 # 🗺️ Guia de Estudos — Férias TI (Redes, SQL e Python)
 
+> 🚀 **Acesse a plataforma interativa online:** **[https://fviniciussilva.github.io/guia-ferias-ti/](https://fviniciussilva.github.io/guia-ferias-ti/)**
+
 Plataforma de estudos **tudo em uma página** + pasta de exercícios práticos em Python para estudar **30 minutos por dia** durante as férias, sem pular etapa e sem depender de IA escrevendo código por você.
 
 ## 🎯 O que tem neste repositório
@@ -28,26 +30,10 @@ Plataforma de estudos **tudo em uma página** + pasta de exercícios práticos e
 
 ---
 
-## 🔒 Como subir este projeto como repositório PRIVADO no GitHub
+## 🔄 Como salvar seu progresso dos exercícios no GitHub
 
-Este diretório já está inicializado com Git (`main`). Você tem duas formas bem simples de deixar privado no seu GitHub:
+O repositório já está conectado e publicado via GitHub Pages. Sempre que resolver exercícios em `python-pratica/` no VS Code, salve suas alterações com:
 
-### Opção 1 — Direto pelo VS Code (mais rápido)
-1. Abra a pasta `guia-ferias-ti` no VS Code.
-2. Clique no ícone de **Source Control** (Ctrl + Shift + G) na barra lateral esquerda.
-3. Clique em **Publish Branch** / **Publish to GitHub**.
-4. Escolha **`Publish to GitHub private repository`** (atenção para escolher **private**!).
-
-### Opção 2 — Pelo terminal (criando no site do GitHub)
-1. Acesse [github.com/new](https://github.com/new).
-2. Dê o nome `guia-ferias-ti`, marque a opção **Private** e clique em **Create repository** (não precisa marcar README/.gitignore).
-3. No terminal dentro desta pasta, rode os 2 comandos que o GitHub mostrar:
-   ```powershell
-   git remote add origin https://github.com/SEU_USUARIO/guia-ferias-ti.git
-   git push -u origin main
-   ```
-
-### Salvar seu progresso no dia a dia
 ```powershell
 git add .
 git commit -m "Dia 10: conclui exercicios de variaveis em Python"
