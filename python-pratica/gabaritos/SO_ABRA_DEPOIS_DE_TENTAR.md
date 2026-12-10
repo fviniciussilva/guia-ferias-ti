@@ -294,3 +294,68 @@ def mostrar_estatisticas():
     for cat, qtd in por_categoria.items():
         print(f"  - {cat}: {qtd}")
 ```
+
+---
+
+## 08 (Bônus SOC) — Análise de Logs (`.log`)
+
+```python
+from pathlib import Path
+
+CAMINHO_LOG = Path(__file__).parent / "acessos.log"
+falhas_por_ip = {}
+total_linhas = 0
+
+with open(CAMINHO_LOG, "r", encoding="utf-8") as arquivo:
+    for linha in arquivo:
+        linha = linha.strip()
+        if not linha:
+            continue
+        total_linhas += 1
+        data_hora, ip, usuario, status = linha.split(" | ")
+        if status == "LOGIN_FALHA":
+            falhas_por_ip[ip] = falhas_por_ip.get(ip, 0) + 1
+
+print(f"Total de eventos analisados: {total_linhas}")
+suspeitos = []
+for ip, qtd in falhas_por_ip.items():
+    if qtd >= 3:
+        print(f"[ALERTA BRUTE FORCE] IP {ip} teve {qtd} tentativas falhas!")
+        suspeitos.append(ip)
+
+# Extra: salvar IPs suspeitos em arquivo
+saida = Path(__file__).parent / "ips_bloqueados.txt"
+with open(saida, "w", encoding="utf-8") as f:
+    for ip in suspeitos:
+        f.write(ip + "\n")
+```
+
+---
+
+## 09 (Bônus Segurança & Redes) — DNS + Checador de Portas com `socket`
+
+```python
+import socket
+
+# Exercício 1
+dominio = input("Digite um domínio (ex: google.com): ").strip()
+try:
+    ip = socket.gethostbyname(dominio)
+    print(f"DNS resolvido: {dominio} -> {ip}")
+except socket.gaierror:
+    print(f"Não foi possível resolver o domínio '{dominio}'.")
+
+# Exercício 2
+def testar_porta(alvo, porta):
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(0.5)
+    resultado = s.connect_ex((alvo, porta))
+    s.close()
+    return resultado == 0
+
+alvo = "127.0.0.1"
+for porta, servico in portas_famosas.items():
+    aberta = testar_porta(alvo, porta)
+    estado = "ABERTA" if aberta else "fechada"
+    print(f"Porta {porta:>4} ({servico}): {estado}")
+```

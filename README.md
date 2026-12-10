@@ -4,16 +4,16 @@
 
 Plataforma de estudos **tudo em uma página** + pasta de exercícios práticos em Python para estudar **30 minutos por dia** durante as férias, sem pular etapa e sem depender de IA escrevendo código por você.
 
-## 🎯 O que tem neste repositório
+## 🎯 O que tem neste repositório (v2.0 — Suporte N1 → Cibersegurança & Python)
 
-1. **[`index.html`](./index.html)** — Plataforma interativa 100% offline (basta abrir no navegador com duplo clique!):
-   - **Cronograma guiado de 21 dias** com checklist salvo automaticamente no navegador (`localStorage`) e botão de backup em JSON.
-   - **Timer de 30 minutos** embutido no topo da página.
-   - **Módulo 1 — Redes Básicas para Suporte N1 (Dias 1 a 3):** IP, Máscara, Gateway, DNS, DHCP (APIPA `169.254.x.x`), Cabo vs Wi-Fi, **Simulador de Terminal CMD** com 3 cenários reais (`ipconfig`, `ping`, `nslookup`) e Quiz de Entrevista N1.
-   - **Módulo 2 — SQL Básico na Mão (Dias 4 a 9):** `SELECT`, `WHERE`, `ORDER BY`, `LIMIT`, `INNER JOIN`, `COUNT` e `GROUP BY`, com **Laboratório SQL interativo** e **10 desafios corrigidos automaticamente**.
-   - **Módulo 3 — Lógica de Python do Zero (Dias 10 a 21):** Variáveis, `if/else`, `for`/`while`, listas, dicionários, funções e Mini-Projeto Final (HelpDesk N1 no terminal), com quizzes de teste de mesa.
-   - **Simulado Geral (12 questões)** + **Cola Rápida** de Redes, SQL, Python e Git.
-2. **[`python-pratica/`](./python-pratica/)** — Arquivos `.py` numerados (`01_` até `07_`) para abrir no **VS Code** e resolver escrevendo na mão.
+1. **Plataforma Interativa ([`index.html`](./index.html) + [`assets/style.css`](./assets/style.css) + [`assets/app.js`](./assets/app.js)):**
+   - **🏆 Sistema de XP, Patentes & Confete:** evolua de *Recruta de TI* até *Operador SOC Jr / Dev Python* com progresso salvo no navegador (`localStorage`) e backup JSON.
+   - **🗺️ Mapa Guiado de 24 Dias (30 min/dia)** + **Timer de 30:00** embutido no topo.
+   - **🌐 Módulo 1 — Redes N1 & Visão Cibersegurança:** **Diagrama Vivo em SVG** (quebre DHCP, Gateway, WAN ou DNS ao vivo e veja onde o pacote trava!), **Mini-Jogo Plantão N1** (8 chamados modo arcade), **Simulador de Terminal CMD** e Quiz de Entrevista N1.
+   - **🗄️ Módulo 2 — SQL na Mão + Missões SOC:** Laboratório SQL real no navegador com **12 desafios corrigidos automaticamente**, incluindo 2 missões SOC investigando a tabela `logs_acesso` para caçar um ataque de força bruta!
+   - **🐍 Módulo 3 — Python do Zero até Scripts de Segurança:** 9 aulas práticas (até Funções, Mini HelpDesk, **Analisador de Logs `.log`** e **Checador Ético de Portas com `socket`**).
+   - **🎯 Simulado Geral (12 questões)** + **📋 Cola Rápida (Redes, Portas TCP, SQL e Git)**.
+2. **[`python-pratica/`](./python-pratica/)** — 9 arquivos `.py` (`01_` até `09_`) + `acessos.log` para praticar escrevendo na mão no **VS Code**.
 3. **[`python-pratica/gabaritos/SO_ABRA_DEPOIS_DE_TENTAR.md`](./python-pratica/gabaritos/SO_ABRA_DEPOIS_DE_TENTAR.md)** — Soluções comentadas para conferência somente após tentar.
 
 ---
