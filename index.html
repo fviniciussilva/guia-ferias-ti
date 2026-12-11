@@ -323,25 +323,65 @@
               </label>
             </div>
             <div class="lesson-body">
-              <p>Guarde os <strong>3 personagens</strong> para nunca mais confundir:</p>
+              <p class="lesson-intro">
+                Quando você abre um site ou envia uma mensagem no WhatsApp, o computador quebra essa informação em pedaços pequenos chamados <strong>pacotes</strong> — como cartas num correio. Para uma carta chegar e voltar, ela precisa de um <strong>remetente</strong>, um <strong>destinatário</strong> e uma <strong>portaria</strong> para sair do prédio.
+              </p>
+
+              <h4>🏠 Entendendo cada peça sem decoreba (Analogia do Condomínio)</h4>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>📍 Endereço IP (IPv4)</h5>
+                  <p>É o <strong>número da sua casa</strong> na rede. Tem 4 blocos de números de <code>0</code> a <code>255</code> separados por ponto (ex: <code>192.168.1.25</code>). Sem IP válido, a máquina não consegue conversar com ninguém.</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🧩 Máscara de Sub-rede</h5>
+                  <p>Diz onde termina o "nome do condomínio" e onde começa o "número da casa". Em <code>255.255.255.0</code>, os 3 primeiros blocos (<code>192.168.1</code>) identificam a rede local, e o último (<code>.25</code>) identifica o seu PC.</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🚪 Gateway Padrão</h5>
+                  <p>É a <strong>portaria / roteador</strong> (geralmente <code>192.168.1.1</code> ou <code>192.168.0.1</code>). Se você fala com uma impressora da mesma sala, vai direto. Se quer ir para a internet (fora do condomínio), o pacote <strong>precisa passar pelo Gateway</strong>.</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🪞 Loopback (127.0.0.1)</h5>
+                  <p>Significa <strong>"eu mesmo" (localhost)</strong>. Rodar <code>ping 127.0.0.1</code> envia pacotes para a própria placa de rede sem nem sair pelo cabo — ótimo para testar se o TCP/IP do Windows está saudável.</p>
+                </div>
+              </div>
+
+              <h4>🌍 LAN (Rede Local) vs WAN (Internet) — Por que existe IP Privado e IP Público?</h4>
+              <p>Imagine que existem bilhões de celulares e PCs no mundo, mas os endereços IPv4 são limitados. A solução da internet foi dividir os IPs em dois tipos:</p>
+              <ul>
+                <li><strong>IP Privado (LAN — dentro de casa ou da empresa):</strong> faixas reservadas que todo mundo pode repetir dentro do próprio roteador: <code>192.168.x.x</code>, <code>10.x.x.x</code> e <code>172.16.x.x</code> até <code>172.31.x.x</code>.</li>
+                <li><strong>IP Público (WAN — na internet real):</strong> é o endereço único que a operadora (Vivo, Claro, Oi, etc.) entrega para o seu roteador. Todos os PCs da sua casa saem para a internet "escondidos" atrás desse IP público (isso se chama <strong>NAT</strong>).</li>
+              </ul>
+
+              <h4>🧠 Resumo dos 3 Personagens (para nunca mais confundir!)</h4>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>Personagem</th><th>Nome Técnico</th><th>Sintoma se Quebrar</th></tr></thead>
+                  <thead><tr><th>Personagem</th><th>Nome Técnico</th><th>Função</th><th>Sintoma se Quebrar</th></tr></thead>
                   <tbody>
-                    <tr><td>🎟️ Recepcionista</td><td><strong>DHCP</strong></td><td>PC pega IP falso <code>169.254.x.x</code> (APIPA) e fica sem Gateway</td></tr>
-                    <tr><td>🚪 Portão da Rua</td><td><strong>Gateway (<code>192.168.1.1</code>)</strong></td><td>Nem <code>ping 192.168.1.1</code> responde (ilhado na LAN / cabo / Wi-Fi)</td></tr>
-                    <tr><td>📖 Agenda de Nomes</td><td><strong>DNS (<code>8.8.8.8</code>)</strong></td><td><code>ping 8.8.8.8</code> ✅ funciona, mas <code>ping google.com</code> ❌ falha!</td></tr>
+                    <tr><td>🎟️ Recepcionista</td><td><strong>DHCP</strong></td><td>Entrega IP + Máscara + Gateway + DNS</td><td>PC pega IP falso <code>169.254.x.x</code> (APIPA) e fica sem Gateway</td></tr>
+                    <tr><td>🚪 Portão da Rua</td><td><strong>Gateway (<code>192.168.1.1</code>)</strong></td><td>Porta de saída da LAN para fora</td><td>Nem <code>ping 192.168.1.1</code> responde (ilhado na rede local)</td></tr>
+                    <tr><td>📖 Agenda de Nomes</td><td><strong>DNS (<code>8.8.8.8</code>)</strong></td><td>Traduz <code>google.com</code> em IP</td><td><code>ping 8.8.8.8</code> ✅ funciona, mas <code>ping google.com</code> ❌ falha!</td></tr>
                   </tbody>
                 </table>
               </div>
-              <ul>
-                <li><strong>IP Privado (LAN):</strong> usado dentro de casa/empresa (<code>192.168.x.x</code>, <code>10.x.x.x</code>).</li>
-                <li><strong>IP Público (WAN):</strong> o endereço do seu roteador na internet real.</li>
-                <li><strong>Loopback (<code>127.0.0.1</code>):</strong> "eu mesmo". Testa a pilha TCP/IP da própria máquina.</li>
-              </ul>
-              <div class="callout cyber">
-                <strong>🕵️ Visão Cibersegurança:</strong> Todo reconhecimento de rede (Pentest) ou investigação de ataque (SOC) começa pelo <strong>IP</strong> e pelas <strong>Portas</strong>. Saber diferenciar na hora um IP interno (<code>192.168.x.x</code>) de um IP externo da internet (ex: <code>185.220.101.4</code>) é o básico nº 1 de qualquer analista de segurança!
+
+              <div class="callout warn">
+                <strong>🗣️ Como responder bonito na entrevista N1:</strong> Se perguntarem <em>"O que é Gateway Padrão?"</em>, diga: <em>"É o endereço IP do roteador que funciona como porta de saída da rede local (LAN) para redes externas, como a internet. Sem ele, a máquina só conversa internamente."</em>
               </div>
+
+              <div class="callout cyber">
+                <strong>🕵️ Visão Cibersegurança:</strong> Em um log de ataque no SOC ou num scan de Pentest, a primeira coisa que você analisa é o IP. Bater o olho e saber na hora que <code>192.168.1.15</code> é um funcionário interno, enquanto <code>185.220.101.4</code> é alguém vindo de fora da internet, já separa quem sabe do que está falando de quem só decorou slide!
+              </div>
+
+              <details class="self-check">
+                <summary>✅ Checklist Mental — Entendi mesmo a Aula 1.1?</summary>
+                <ul>
+                  <li>Sei explicar com minhas palavras a diferença entre IP Privado (LAN) e IP Público (WAN)?</li>
+                  <li>Sei dizer para que serve o Gateway Padrão (<code>192.168.1.1</code>)?</li>
+                  <li>Sei para que serve testar <code>ping 127.0.0.1</code>?</li>
+                </ul>
+              </details>
             </div>
           </article>
 
@@ -350,7 +390,7 @@
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">AULA 1.2</span>
-                <h3>DNS e DHCP — Os dois serviços invisíveis que derrubam tudo</h3>
+                <h3>DNS e DHCP — Como funcionam por baixo dos panos</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('redes-2', this.checked)" />
@@ -358,21 +398,55 @@
               </label>
             </div>
             <div class="lesson-body">
-              <div class="grid-2">
-                <div class="card" style="margin-bottom:0; background: var(--bg-elev);">
-                  <h4>📖 DNS (N de Nome)</h4>
-                  <p>Traduz nomes humanos (<code>google.com</code>) em IPs (<code>142.250.219.14</code>). DNS públicos famosos: <code>8.8.8.8</code> (Google) e <code>1.1.1.1</code> (Cloudflare).</p>
-                  <p><strong>Teste certeiro:</strong> se <code>ping 8.8.8.8</code> funciona e <code>ping google.com</code> falha → é <strong>DNS</strong>.</p>
+              <p class="lesson-intro">
+                Esses dois serviços trabalham em silêncio o tempo inteiro. Você nem lembra que eles existem — até o dia em que um deles cai e metade da empresa abre chamado dizendo <em>"a internet caiu!"</em>.
+              </p>
+
+              <h4>📖 1. Como o DNS funciona passo a passo (N de Nome!)</h4>
+              <p>Computadores <strong>não entendem palavras</strong> como <code>youtube.com</code> ou <code>github.com</code> — eles só sabem entregar pacotes para números IP. O <strong>DNS (Domain Name System)</strong> é a agenda telefônica global da internet.</p>
+              <ol class="step-list">
+                <li><span class="step-badge">PASSO 1</span><div>Você digita <code>google.com</code> no navegador e aperta Enter.</div></li>
+                <li><span class="step-badge">PASSO 2</span><div>Seu PC pergunta ao <strong>Servidor DNS</strong> configurado na placa de rede (ex: <code>8.8.8.8</code> do Google ou <code>1.1.1.1</code> da Cloudflare): <em>"Qual é o IP de google.com?"</em></div></li>
+                <li><span class="step-badge">PASSO 3</span><div>O servidor DNS responde: <em>"É <code>142.250.219.14</code>!"</em></div></li>
+                <li><span class="step-badge">PASSO 4</span><div>Só agora o navegador conecta no IP <code>142.250.219.14</code> e baixa a página!</div></li>
+              </ol>
+              <div class="callout tip">
+                <strong>Sinal inconfundível de falha de DNS:</strong> você testa <code>ping 8.8.8.8</code> e <strong>funciona</strong> (tem resposta em ms ✅), mas <code>ping google.com</code> dá <em>"não pôde encontrar o host"</em> ❌! Se o DNS estiver travado em cache antigo, o comando <code>ipconfig /flushdns</code> limpa o cache DNS do Windows.
+              </div>
+
+              <h4>🎟️ 2. Como o DHCP funciona passo a passo (o Recepcionista de IPs)</h4>
+              <p>Imagine uma empresa com 200 computadores. Se um técnico tivesse que digitar IP, Máscara, Gateway e DNS na mão em cada PC, seria um caos (e bastava repetir 1 IP para dar conflito!). O <strong>DHCP</strong> automatiza tudo em milissegundos usando 4 mensagens (famoso ciclo <strong>DORA</strong>):</p>
+              <ol class="step-list">
+                <li><span class="step-badge">D</span><div><strong>Discover (Descobrir):</strong> o PC recém-conectado grita na rede: <em>"Alô! Tem algum servidor DHCP aí? Preciso de um IP!"</em></div></li>
+                <li><span class="step-badge">O</span><div><strong>Offer (Oferecer):</strong> o roteador/servidor DHCP responde: <em>"Tenho o IP <code>192.168.1.25</code> livre, quer?"</em></div></li>
+                <li><span class="step-badge">R</span><div><strong>Request (Pedir):</strong> o PC confirma: <em>"Quero sim, pode reservar pra mim!"</em></div></li>
+                <li><span class="step-badge">A</span><div><strong>Acknowledge (Confirmar):</strong> o DHCP fecha o empréstimo (<em>Lease</em>) e entrega o kit completo: <strong>IP + Máscara + Gateway + DNS</strong>.</div></li>
+              </ol>
+
+              <h4>⚠️ O famoso IP APIPA (<code>169.254.x.x</code>) e IP Estático vs Dinâmico</h4>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>🚨 O que é 169.254.x.x (APIPA)?</h5>
+                  <p>Quando o PC grita "Discover" e <strong>ninguém responde</strong> (cabo com defeito, porta do switch desligada ou serviço DHCP parado), o Windows inventa um IP da faixa <code>169.254.x.x</code> sem Gateway. Viu isso no <code>ipconfig</code>? Já sabe: falha de DHCP/rede local! Comandos úteis: <code>ipconfig /release</code> e <code>ipconfig /renew</code>.</p>
                 </div>
-                <div class="card" style="margin-bottom:0; background: var(--bg-elev);">
-                  <h4>🎟️ DHCP (Distribuidor de IP)</h4>
-                  <p>Entrega automaticamente <strong>IP + Máscara + Gateway + DNS</strong> quando você conecta na rede.</p>
-                  <p><strong>Teste certeiro:</strong> viu <code>169.254.x.x</code> no <code>ipconfig</code>? O <strong>DHCP</strong> não respondeu! Comandos de resgate: <code>ipconfig /release</code> e <code>ipconfig /renew</code>.</p>
+                <div class="concept-box">
+                  <h5>📌 IP Dinâmico vs IP Estático (Fixo)</h5>
+                  <p>Celulares e notebooks usam <strong>IP Dinâmico (DHCP)</strong> porque podem mudar de IP sem problema. Já <strong>servidores, câmeras e impressoras de rede</strong> usam <strong>IP Estático (fixo)</strong> — imagina se a impressora mudasse de IP todo dia e ninguém conseguisse imprimir!</p>
                 </div>
               </div>
+
               <div class="callout cyber">
-                <strong>🕵️ Visão Cibersegurança:</strong> Em segurança ofensiva/defensiva, atacantes tentam criar um <em>Rogue DHCP</em> (um "recepcionista falso" que entrega o PC deles como Gateway para interceptar tráfego) ou usam <em>DNS Enumeration</em> para mapear subdomínios escondidos de um alvo autorizado.
+                <strong>🕵️ Visão Cibersegurança:</strong> Conhecer DHCP e DNS é ouro na área de segurança! Em ataques de rede interna existe o <strong>Rogue DHCP</strong> (atacante finge ser o recepcionista e entrega um Gateway falso para espionar dados), e em Pentest/Bug Bounty usamos <strong>DNS Enumeration</strong> para descobrir servidores e subdomínios escondidos de uma empresa.
               </div>
+
+              <details class="self-check">
+                <summary>✅ Checklist Mental — Entendi mesmo a Aula 1.2?</summary>
+                <ul>
+                  <li>Se o PC pinga <code>8.8.8.8</code> mas não abre nenhum site pelo nome, qual serviço falhou? (<em>Resposta: DNS</em>)</li>
+                  <li>Se o PC pegou IP <code>169.254.88.19</code> e ficou sem Gateway, qual serviço não respondeu? (<em>Resposta: DHCP</em>)</li>
+                  <li>Por que impressoras e servidores costumam usar IP fixo em vez de DHCP?</li>
+                </ul>
+              </details>
             </div>
           </article>
 
@@ -381,7 +455,7 @@
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">AULA 1.3</span>
-                <h3>Cabo vs Wi-Fi &amp; Roteiro de 5 Passos do Analista N1</h3>
+                <h3>Cabo vs Wi-Fi (2.4 / 5 GHz) &amp; Roteiro de 5 Passos do Analista N1</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('redes-3', this.checked)" />
@@ -389,24 +463,52 @@
               </label>
             </div>
             <div class="lesson-body">
+              <p class="lesson-intro">
+                Antes de sair reiniciando servidor ou formatando máquina, um bom Técnico N1 sabe diferenciar problema de meio físico (cabo/Wi-Fi) de problema lógico (IP/Gateway/DNS) e segue uma <strong>ordem lógica de eliminação</strong>.
+              </p>
+
+              <h4>🔌 Cabo Ethernet (RJ-45) vs Wi-Fi na prática</h4>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>Critério</th><th>Cabo Ethernet (RJ-45)</th><th>Wi-Fi</th></tr></thead>
+                  <thead><tr><th>Critério</th><th>Cabo Ethernet (RJ-45)</th><th>Wi-Fi (Sem Fio)</th></tr></thead>
                   <tbody>
-                    <tr><td><strong>Estabilidade</strong></td><td>Alta (sem interferência de paredes/aparelhos)</td><td>Oscila com distância e paredes</td></tr>
-                    <tr><td><strong>Latência (ping)</strong></td><td>Baixa e constante (~1ms ao roteador)</td><td>Mais alta e com variações</td></tr>
-                    <tr><td><strong>Checagem física</strong></td><td>Encaixe firme do RJ-45 + LED da placa aceso</td><td>SSID certo, sinal, modo avião, driver</td></tr>
+                    <tr><td><strong>Estabilidade</strong></td><td>Muito alta — blindado contra paredes, espelhos e micro-ondas</td><td>Oscila com distância, obstáculos e muitos celulares no mesmo roteador</td></tr>
+                    <tr><td><strong>Latência (Ping)</strong></td><td>Baixa e constante (~1ms até o roteador)</td><td>Mais alta e com picos (trava chamadas no Teams/Meet e jogos)</td></tr>
+                    <tr><td><strong>Perda de Pacotes</strong></td><td>Praticamente 0% (se o cabo não estiver quebrado)</td><td>Aumenta quando o sinal está fraco</td></tr>
+                    <tr><td><strong>O que checar primeiro</strong></td><td>Conector RJ-45 clicou firme? O <strong>LED verde/âmbar</strong> da placa acendeu?</td><td>Está no SSID certo? Modo avião desligado? Sinal fraco? Driver ativo?</td></tr>
                   </tbody>
                 </table>
               </div>
-              <h4>🩺 Ordem Profissional de Diagnóstico (responda assim na entrevista!)</h4>
-              <ol>
-                <li><strong>Físico:</strong> cabo/LED/Wi-Fi e checar se é só 1 PC ou o setor inteiro.</li>
-                <li><strong><code>ipconfig /all</code>:</strong> tem IP válido ou caiu em <code>169.254.x.x</code> (DHCP)?</li>
-                <li><strong><code>ping 192.168.1.1</code>:</strong> chega no Gateway (portão da rua)?</li>
-                <li><strong><code>ping 8.8.8.8</code>:</strong> chega na internet por número (link da operadora)?</li>
-                <li><strong><code>ping google.com</code> / <code>nslookup</code>:</strong> traduz nomes (DNS)?</li>
+
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>📶 Wi-Fi 2.4 GHz</h5>
+                  <p><strong>Alcance maior</strong> (atravessa melhor paredes), porém <strong>mais lento</strong> e sofre muita interferência (micro-ondas, Bluetooth, roteadores de vizinhos).</p>
+                </div>
+                <div class="concept-box">
+                  <h5>⚡ Wi-Fi 5 GHz</h5>
+                  <p><strong>Muito mais rápido</strong> e menos congestionado, mas o sinal <strong>enfraquece rápido</strong> com paredes e distância. Ótimo para perto do roteador!</p>
+                </div>
+              </div>
+
+              <h4>🩺 Roteiro Profissional de Diagnóstico N1 (Passo a Passo de Eliminação)</h4>
+              <p>Se um entrevistador perguntar: <em>"Um usuário ligou dizendo que está sem internet. O que você faz?"</em> — responda exatamente nesta ordem:</p>
+              <ol class="step-list">
+                <li><span class="step-badge">1. ESCOPO</span><div><strong>Isolar o problema e checar o físico:</strong> acontece só nesse PC ou no setor todo? O cabo está firme e com LED aceso (ou Wi-Fi conectado na rede certa)?</div></li>
+                <li><span class="step-badge">2. IDENTIDADE</span><div><strong>Rodar <code>ipconfig /all</code>:</strong> a máquina recebeu IP válido (ex: <code>192.168.1.x</code>), Gateway e DNS? Se aparecer <code>169.254.x.x</code>, o problema é <strong>DHCP / cabo / switch</strong>.</div></li>
+                <li><span class="step-badge">3. PORTÃO</span><div><strong>Rodar <code>ping 192.168.1.1</code> (Gateway):</strong> se falhar, o pacote nem sai da rede interna (cabo ruim, Wi-Fi travado, placa de rede ou roteador).</div></li>
+                <li><span class="step-badge">4. OPERADORA</span><div><strong>Rodar <code>ping 8.8.8.8</code> (Internet por IP):</strong> se o Gateway respondeu mas o <code>8.8.8.8</code> não, a rede interna está perfeita — quem caiu foi o <strong>link externo da operadora (WAN)</strong>!</div></li>
+                <li><span class="step-badge">5. NOMES</span><div><strong>Rodar <code>ping google.com</code> ou <code>nslookup google.com</code>:</strong> se <code>8.8.8.8</code> respondeu ✅ mas <code>google.com</code> falhou ❌, problema confirmado: <strong>DNS</strong>!</div></li>
               </ol>
+
+              <details class="self-check">
+                <summary>✅ Checklist Mental — Entendi mesmo a Aula 1.3?</summary>
+                <ul>
+                  <li>Por que a primeira pergunta de um chamado é "acontece só no seu PC ou no setor inteiro"?</li>
+                  <li>Qual a diferença prática entre Wi-Fi 2.4 GHz e 5 GHz?</li>
+                  <li>Consigo citar de cabeça os 5 passos de diagnóstico (Físico → ipconfig → Gateway → 8.8.8.8 → google.com)?</li>
+                </ul>
+              </details>
             </div>
           </article>
 
@@ -415,7 +517,7 @@
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">PRÁTICA 1.4</span>
-                <h3>💻 Simulador de Terminal CMD + Quiz de Entrevista N1</h3>
+                <h3>💻 Como ler o `ping` e o `ipconfig` + Simulador CMD + Quiz N1</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('redes-4', this.checked)" />
@@ -423,7 +525,25 @@
               </label>
             </div>
             <div class="lesson-body">
-              <p>Investigue os 3 cenários reais no terminal abaixo digitando comandos como um Técnico N1:</p>
+              <p class="lesson-intro">
+                Não basta decorar o comando: você precisa saber <strong>ler o que o terminal respondeu</strong>. Veja o que significa cada pedaço da resposta de um <code>ping</code> real:
+              </p>
+
+              <pre><code>Resposta de 8.8.8.8: bytes=32 tempo=14ms TTL=117
+Estatísticas: Enviados = 3, Recebidos = 3, Perdidos = 0 (0% de perda)</code></pre>
+              <ul>
+                <li><strong><code>bytes=32</code>:</strong> tamanho do pacotinho de teste (ICMP) enviado.</li>
+                <li><strong><code>tempo=14ms</code> (Latência):</strong> quanto tempo o pacote levou para ir até o destino e voltar (em milissegundos). Até 30ms é ótimo; acima de 150ms já dá lentidão perceptível.</li>
+                <li><strong><code>TTL=117</code> (Time To Live):</strong> quantos roteadores o pacote ainda podia atravessar antes de expirar (curiosidade hacker: pelo número inicial do TTL dá até pra chutar se o servidor é Linux ~64 ou Windows ~128!).</li>
+                <li><strong><code>Perdidos = 0 (0% de perda)</code>:</strong> se houver perda de pacotes (ex: 25% ou 50%), a conexão está instável (cabo partido, Wi-Fi fraco ou congestionamento).</li>
+              </ul>
+
+              <div class="callout tip">
+                <strong>🎯 Suas 2 Missões no Terminal abaixo:</strong><br />
+                • Clique em <strong>Cenário B: Chamado #401</strong>, rode <code>ipconfig /all</code>, <code>ping 8.8.8.8</code> e <code>ping google.com</code> e descubra qual serviço caiu.<br />
+                • Depois clique em <strong>Cenário C: Chamado #402</strong>, rode <code>ipconfig</code> e <code>ping 192.168.1.1</code> e veja o IP APIPA ao vivo!
+              </div>
+
               <div class="terminal-box">
                 <div class="terminal-bar">
                   <div class="terminal-dots">
@@ -472,11 +592,12 @@
             </p>
           </div>
 
+          <!-- Aula 2.1 -->
           <article class="lesson-card" data-lesson="sql-1">
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">AULA 2.1</span>
-                <h3>Tabelas, Chave Primária (PK) e Chave Estrangeira (FK)</h3>
+                <h3>Como um Banco Relacional funciona: Tabelas, PK e FK</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('sql-1', this.checked)" />
@@ -484,25 +605,49 @@
               </label>
             </div>
             <div class="lesson-body">
-              <ul>
-                <li><strong>Chave Primária (PK):</strong> identificador único de cada linha (ex: <code>id</code>). Nunca repete.</li>
-                <li><strong>Chave Estrangeira (FK):</strong> coluna que aponta para o <code>id</code> de outra tabela (ex: <code>chamados.cliente_id</code> → <code>clientes.id</code>). É a ponte do <code>INNER JOIN</code>!</li>
-              </ul>
-              <div class="callout tip">
-                <strong>4 Tabelas carregadas no Laboratório abaixo:</strong><br />
-                • <code>clientes</code> (<code>id</code>, <code>nome</code>, <code>cidade</code>, <code>plano</code>)<br />
-                • <code>tecnicos</code> (<code>id</code>, <code>nome</code>, <code>nivel</code>)<br />
-                • <code>chamados</code> (<code>id</code>, <code>cliente_id</code>, <code>tecnico_id</code>, <code>titulo</code>, <code>prioridade</code>, <code>status</code>, <code>tempo_min</code>)<br />
-                • <code>logs_acesso</code> 🕵️ (<code>id</code>, <code>ip</code>, <code>usuario</code>, <code>evento</code>, <code>horario</code>) — usada nas missões SOC 11 e 12!
+              <p class="lesson-intro">
+                Quase todo sistema que você usa (banco, ERP, aplicativo de entrega, sistema de chamados) guarda as informações em um <strong>Banco de Dados Relacional</strong> (como PostgreSQL, MySQL ou SQL Server), e <strong>SQL</strong> é a linguagem usada para fazer perguntas a esse banco.
+              </p>
+
+              <h4>📊 Por que separamos os dados em várias tabelas?</h4>
+              <p>Imagine guardar tudo numa planilha gigante só: toda vez que a cliente <em>Ana Paula</em> abrisse um chamado, teríamos que repetir o nome, cidade e plano dela 50 vezes. Se ela mudasse de cidade, teríamos que corrigir 50 linhas!</p>
+              <p>No banco relacional, separamos cada assunto em uma <strong>tabela</strong> e ligamos elas usando <strong>Chaves</strong>:</p>
+
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>🔑 Chave Primária (PK — Primary Key)</h5>
+                  <p>É o <strong>CPF único</strong> de cada linha dentro da tabela (quase sempre chamada <code>id</code>). Ex: na tabela <code>clientes</code>, a Ana Paula tem <code>id = 1</code>. Nunca podem existir dois clientes com <code>id = 1</code>.</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🔗 Chave Estrangeira (FK — Foreign Key)</h5>
+                  <p>É uma coluna que <strong>aponta para a PK de outra tabela</strong>. Na tabela <code>chamados</code>, em vez de escrever "Ana Paula", guardamos apenas <code>cliente_id = 1</code>. Depois juntamos os dois com <code>INNER JOIN</code>!</p>
+                </div>
               </div>
+
+              <div class="callout tip">
+                <strong>🗂️ Mapa das 4 Tabelas carregadas no nosso Laboratório abaixo:</strong><br />
+                • <code>clientes</code> → <code>id (PK)</code>, <code>nome</code>, <code>cidade</code>, <code>plano</code><br />
+                • <code>tecnicos</code> → <code>id (PK)</code>, <code>nome</code>, <code>nivel</code><br />
+                • <code>chamados</code> → <code>id (PK)</code>, <code>cliente_id (FK)</code>, <code>tecnico_id (FK)</code>, <code>titulo</code>, <code>prioridade</code>, <code>status</code>, <code>tempo_min</code><br />
+                • <code>logs_acesso</code> 🕵️ → <code>id (PK)</code>, <code>ip</code>, <code>usuario</code>, <code>evento</code>, <code>horario</code> *(usada nas missões SOC 11 e 12!)*
+              </div>
+
+              <details class="self-check">
+                <summary>✅ Checklist Mental — Entendi mesmo a Aula 2.1?</summary>
+                <ul>
+                  <li>Sei a diferença entre Chave Primária (PK) e Chave Estrangeira (FK)?</li>
+                  <li>Entendi por que a tabela <code>chamados</code> guarda <code>cliente_id</code> em vez de repetir o nome e a cidade do cliente?</li>
+                </ul>
+              </details>
             </div>
           </article>
 
+          <!-- Aula 2.2 -->
           <article class="lesson-card" data-lesson="sql-2">
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">AULA 2.2</span>
-                <h3>SELECT e WHERE — Buscando e Filtrando Dados</h3>
+                <h3>SELECT e WHERE — Buscando e Filtrando Dados na Mão</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('sql-2', this.checked)" />
@@ -510,26 +655,67 @@
               </label>
             </div>
             <div class="lesson-body">
-              <pre><code>SELECT nome, cidade FROM clientes;
+              <p class="lesson-intro">
+                Uma consulta SQL lê quase como uma frase em inglês: <strong>SELECIONE</strong> (quais colunas) <strong>DA TABELA</strong> (onde procurar) <strong>ONDE</strong> (condição do filtro).
+              </p>
 
+              <pre><code>-- 1. O asterisco (*) significa "todas as colunas" (ótimo para explorar a tabela)
+SELECT * FROM clientes;
+
+-- 2. Escolher colunas específicas (melhor prática em sistemas reais)
+SELECT nome, cidade
+FROM clientes;
+
+-- 3. Filtrar com WHERE (texto SEMPRE entre aspas simples ' ')
+SELECT id, titulo, status
+FROM chamados
+WHERE status = 'Aberto';
+
+-- 4. Combinar duas condições com AND (as duas precisam ser verdadeiras)
 SELECT titulo, prioridade, tempo_min
 FROM chamados
 WHERE prioridade = 'Alta' AND tempo_min &gt;= 40;
 
+-- 5. Buscar trecho dentro de texto com LIKE (% = qualquer coisa antes ou depois)
 SELECT id, titulo
 FROM chamados
 WHERE titulo LIKE '%DNS%';</code></pre>
-              <div class="callout warn">
-                <strong>Lembrete rápido:</strong> em SQL, igualdade é <strong>um único <code>=</code></strong> e texto fica entre aspas simples <code>'Aberto'</code>.
+
+              <h4>🧰 Tabela de Operadores do WHERE (consulte sempre que precisar)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Operador</th><th>Significado</th><th>Exemplo</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>=</code> / <code>!=</code></td><td>Igual / Diferente</td><td><code>status = 'Aberto'</code> ou <code>plano != 'Basico'</code></td></tr>
+                    <tr><td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td><td>Comparação de números</td><td><code>tempo_min &gt;= 50</code></td></tr>
+                    <tr><td><code>AND</code> / <code>OR</code></td><td>E (ambos verdadeiros) / OU (pelo menos um)</td><td><code>prioridade = 'Alta' AND status = 'Aberto'</code></td></tr>
+                    <tr><td><code>LIKE '%texto%'</code></td><td>Contém trecho de texto</td><td><code>titulo LIKE '%DNS%'</code> (acha "Sem DNS", "Erro DNS")</td></tr>
+                    <tr><td><code>IN (...)</code></td><td>Está dentro de uma lista</td><td><code>cidade IN ('Curitiba', 'Sao Paulo')</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="compare-grid">
+                <div class="compare-card bad">
+                  <strong>❌ Erro clássico de quem vem do Python</strong>
+                  <pre><code>WHERE status == 'Aberto'</code></pre>
+                  Dois sinais de igual (<code>==</code>) funcionam em Python, mas dão erro em SQL!
+                </div>
+                <div class="compare-card good">
+                  <strong>✅ Jeito certo no SQL</strong>
+                  <pre><code>WHERE status = 'Aberto'</code></pre>
+                  Em SQL, comparação de igualdade usa <strong>um único <code>=</code></strong> e texto entre <strong>aspas simples</strong>.
+                </div>
               </div>
             </div>
           </article>
 
+          <!-- Aula 2.3 -->
           <article class="lesson-card" data-lesson="sql-3">
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">AULA 2.3</span>
-                <h3>ORDER BY, LIMIT e DISTINCT</h3>
+                <h3>ORDER BY, LIMIT e DISTINCT — Ordenando e Limpando</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('sql-3', this.checked)" />
@@ -537,21 +723,45 @@ WHERE titulo LIKE '%DNS%';</code></pre>
               </label>
             </div>
             <div class="lesson-body">
-              <pre><code>SELECT titulo, tempo_min
+              <p class="lesson-intro">
+                Numa empresa real, uma tabela pode ter 5 milhões de linhas. Sem ordenar e limitar o resultado, você não acha o que importa — e ainda pode deixar o banco lento!
+              </p>
+
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>↕️ ORDER BY (Ordenar)</h5>
+                  <p><code>ASC</code> ordena crescente (A→Z, menor→maior — é o padrão se você omitir). <code>DESC</code> ordena decrescente (Z→A, maior→menor — muito usado para rankings e "últimos eventos").</p>
+                </div>
+                <div class="concept-box">
+                  <h5>✂️ LIMIT e DISTINCT</h5>
+                  <p><code>LIMIT 3</code> corta o resultado para mostrar só as 3 primeiras linhas (perfeito para "Top 3"). <code>SELECT DISTINCT cidade</code> remove valores repetidos e mostra cada cidade uma única vez.</p>
+                </div>
+              </div>
+
+              <pre><code>-- Os 3 chamados mais demorados (do maior tempo para o menor)
+SELECT titulo, tempo_min
 FROM chamados
 ORDER BY tempo_min DESC
 LIMIT 3;
 
-SELECT DISTINCT cidade FROM clientes;</code></pre>
-              <p><strong>Ordem obrigatória:</strong> <code>SELECT</code> → <code>FROM</code> → <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>ORDER BY</code> → <code>LIMIT</code>.</p>
+-- Quais cidades diferentes existem na base de clientes?
+SELECT DISTINCT cidade
+FROM clientes
+ORDER BY cidade ASC;</code></pre>
+
+              <div class="callout warn">
+                <strong>📐 Ordem obrigatória para escrever uma query SQL (não pode inverter!):</strong><br />
+                <code>1. SELECT</code> → <code>2. FROM</code> → <code>3. INNER JOIN</code> → <code>4. WHERE</code> → <code>5. GROUP BY</code> → <code>6. ORDER BY</code> → <code>7. LIMIT</code>
+              </div>
             </div>
           </article>
 
+          <!-- Aula 2.4 -->
           <article class="lesson-card" data-lesson="sql-4">
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num">AULA 2.4</span>
-                <h3>INNER JOIN + COUNT e GROUP BY</h3>
+                <h3>INNER JOIN + COUNT e GROUP BY (Sem Mistério!)</h3>
               </div>
               <label class="check-label">
                 <input type="checkbox" onchange="toggleLesson('sql-4', this.checked)" />
@@ -559,21 +769,46 @@ SELECT DISTINCT cidade FROM clientes;</code></pre>
               </label>
             </div>
             <div class="lesson-body">
+              <p class="lesson-intro">
+                Muita gente trava no <code>INNER JOIN</code> porque ninguém mostra o que ele faz de verdade: ele simplesmente <strong>cola duas tabelas lado a lado</strong> onde a chave de uma bate com a chave da outra!
+              </p>
+
+              <h4>🔗 Anatomia de um INNER JOIN linha por linha</h4>
               <pre><code>SELECT ch.id, ch.titulo, c.nome AS cliente
 FROM chamados ch
 INNER JOIN clientes c ON ch.cliente_id = c.id
-WHERE ch.status = 'Aberto';
+WHERE ch.status = 'Aberto'
+ORDER BY ch.id ASC;</code></pre>
+              <ol class="step-list">
+                <li><span class="step-badge">FROM chamados ch</span><div>Começamos pela tabela <code>chamados</code> e damos o apelido curto <code>ch</code> (para não precisar digitar <code>chamados.</code> toda hora).</div></li>
+                <li><span class="step-badge">INNER JOIN clientes c</span><div>Dizemos ao banco: <em>"Agora traga também a tabela <code>clientes</code> com o apelido <code>c</code>"</em>.</div></li>
+                <li><span class="step-badge">ON ch.cliente_id = c.id</span><div>Esta é a cola! O banco pega cada chamado (ex: <code>cliente_id = 1</code>) e procura o cliente com <code>id = 1</code> (Ana Paula) para juntar as informações na mesma linha.</div></li>
+                <li><span class="step-badge">c.nome AS cliente</span><div>O <code>AS</code> renomeia a coluna na tela final (muito útil quando você junta <code>clientes</code> e <code>tecnicos</code>, pois ambos têm uma coluna chamada <code>nome</code>!).</div></li>
+              </ol>
 
--- Contar ocorrências por grupo (usado em relatórios e alertas SOC!)
+              <h4>📊 Como funciona COUNT(*) + GROUP BY (empilhando em caixinhas!)</h4>
+              <p>Imagine que você tem 8 fichas de chamados na mesa e quer contar quantos estão <code>Aberto</code> e quantos estão <code>Fechado</code>. O <code>GROUP BY status</code> separa as fichas em duas pilhas (uma pilha "Aberto" e outra "Fechado"), e o <code>COUNT(*)</code> conta quantas fichas tem em cada pilha!</p>
+              <pre><code>-- Quantos chamados existem em cada status?
 SELECT status, COUNT(*) AS total
 FROM chamados
-GROUP BY status;</code></pre>
+GROUP BY status;
+
+-- No SOC: quantas falhas de login cada IP gerou?
+SELECT ip, COUNT(*) AS tentativas
+FROM logs_acesso
+WHERE evento = 'LOGIN_FALHA'
+GROUP BY ip
+ORDER BY tentativas DESC;</code></pre>
+
               <div class="callout cyber">
-                <strong>🕵️ Visão Cibersegurança:</strong> Entender SQL por dentro também é pré-requisito para entender <strong>SQL Injection</strong> (uma das falhas web mais famosas do mundo — OWASP Top 10) e para consultar bancos de logs em ferramentas de SIEM/SOC!
+                <strong>🕵️ Visão Cibersegurança (SOC + SQL Injection):</strong><br />
+                1) Em <strong>Defesa (SOC)</strong>, a query de <code>GROUP BY ip</code> acima é exatamente como analistas caçam ataques de força bruta em milhões de logs.<br />
+                2) Em <strong>Segurança Web (AppSec/Pentest)</strong>, entender como o <code>WHERE</code> funciona te permite entender o famoso <strong>SQL Injection</strong> (quando um site mal feito cola o texto do usuário direto no SQL, permitindo alguém digitar <code>' OR '1'='1</code> no login!).
               </div>
             </div>
           </article>
 
+          <!-- Aula 2.5 -->
           <article class="lesson-card" data-lesson="sql-5">
             <div class="lesson-header">
               <div class="lesson-title-wrap">
@@ -586,7 +821,12 @@ GROUP BY status;</code></pre>
               </label>
             </div>
             <div class="lesson-body">
-              <p>Espie as tabelas, escolha um desafio e digite sua query SQL na mão (atalho <code>Ctrl + Enter</code>). Os <strong>Desafios 11 e 12</strong> são missões reais de investigação SOC!</p>
+              <p class="lesson-intro">
+                <strong>Método infalível para resolver qualquer desafio SQL sem travar:</strong>
+                1) Clique em "Espiar tabela" para ver os nomes exatos das colunas.
+                2) Comece escrevendo <code>SELECT * FROM tabela;</code> e aperte <code>Ctrl + Enter</code>.
+                3) Só depois adicione o <code>INNER JOIN</code>, depois o <code>WHERE</code>, depois o <code>ORDER BY</code> e por fim troque o <code>*</code> pelas colunas pedidas!
+              </p>
 
               <div class="sql-toolbar">
                 <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Espiar tabelas:</span>
@@ -635,16 +875,56 @@ GROUP BY status;</code></pre>
           <!-- 3.1 -->
           <article class="lesson-card" data-lesson="py-1">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.1</span><h3>Variáveis, Tipos, input() e f-strings</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.1</span><h3>Variáveis, Tipos de Dados, input() e f-strings</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-1', this.checked)" />Concluída (+30 XP)</label>
             </div>
             <div class="lesson-body">
-              <pre><code>nome = input("Digite seu nome: ")          # sempre devolve str
-idade = int(input("Digite sua idade: "))   # converte para int
-print(f"Olá, {nome}! Próximo ano: {idade + 1}")</code></pre>
+              <p class="lesson-intro">
+                Uma <strong>variável</strong> é uma caixinha com etiqueta na memória do computador onde guardamos um valor para usar depois. Em Python, você não precisa declarar o tipo antes — ele descobre sozinho pelo valor que você colocou dentro (por convenção, nomes de variáveis usam letras minúsculas com underline: <code>tempo_medio</code>).
+              </p>
+
+              <h4>📦 Os 4 Tipos Básicos que você usa todo dia</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tipo</th><th>Nome</th><th>Exemplos</th><th>Quando usar</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>str</code></td><td>String (texto)</td><td><code>"Ana"</code>, <code>'192.168.1.1'</code></td><td>Nomes, mensagens, IPs, status</td></tr>
+                    <tr><td><code>int</code></td><td>Inteiro</td><td><code>10</code>, <code>0</code>, <code>-5</code></td><td>Contagens, idade, IDs, número de portas</td></tr>
+                    <tr><td><code>float</code></td><td>Decimal (usa <strong>ponto</strong>!)</td><td><code>7.5</code>, <code>19.90</code></td><td>Notas, médias, tempos quebrados, preços</td></tr>
+                    <tr><td><code>bool</code></td><td>Booleano</td><td><code>True</code> ou <code>False</code></td><td>Respostas de sim/não, flags (ex: <code>porta_aberta</code>)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>⌨️ Lendo dados do teclado com <code>input()</code> e formatando com <code>f-string</code></h4>
+              <pre><code>nome = input("Digite seu nome: ")            # input() SEMPRE devolve texto (str)!
+idade = int(input("Digite sua idade: "))     # int() transforma "20" em 20 (número)
+media = float(input("Sua média (ex 7.5): ")) # float() transforma "7.5" em 7.5
+
+# O 'f' antes das aspas permite colocar variáveis direto entre {chaves}
+# :.2f arredonda e mostra exatamente 2 casas decimais!
+print(f"Olá, {nome}! Ano que vem você faz {idade + 1} anos. Média: {media:.2f}")</code></pre>
+
+              <div class="compare-grid">
+                <div class="compare-card bad">
+                  <strong>❌ Erro clássico nº 1 (esquecer int/float)</strong>
+                  <pre><code>a = input("Nº 1: ")  # usuário digita 10 -> "10"
+b = input("Nº 2: ")  # usuário digita 5  -> "5"
+print(a + b)         # imprime "105" em vez de 15!</code></pre>
+                  Somar dois textos (<code>str</code>) apenas gruda um no outro!
+                </div>
+                <div class="compare-card good">
+                  <strong>✅ Jeito certo (converter na leitura)</strong>
+                  <pre><code>a = int(input("Nº 1: "))
+b = int(input("Nº 2: "))
+print(a + b)         # imprime 15 corretamente!</code></pre>
+                  Converta para <code>int()</code> ou <code>float()</code> sempre que for fazer conta.
+                </div>
+              </div>
+
               <div class="py-ex">
                 <div class="py-ex-top"><strong>🛠️ Prática no VS Code</strong><span class="file-tag">python-pratica/01_variaveis_e_input.py</span></div>
-                <p>Faça os 3 aquecimentos: tempo médio de atendimento, horas de estudo nas férias e mensagem formatada de chamado.</p>
+                <p>Faça os 3 aquecimentos escrevendo na mão: (1) tempo médio de atendimento com 2 casas decimais, (2) total de minutos e horas de estudo nas férias, (3) mensagem formatada de abertura de chamado.</p>
               </div>
               <div id="py-quiz-1"></div>
             </div>
@@ -653,19 +933,46 @@ print(f"Olá, {nome}! Próximo ano: {idade + 1}")</code></pre>
           <!-- 3.2 -->
           <article class="lesson-card" data-lesson="py-2">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.2</span><h3>Condicionais (if, elif, else e and/or)</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.2</span><h3>Condicionais (if, elif, else e Operadores Lógicos)</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-2', this.checked)" />Concluída (+30 XP)</label>
             </div>
             <div class="lesson-body">
-              <pre><code>if ping_gateway == "n":
-    print("Problema na rede local (cabo/Wi-Fi/DHCP)")
-elif ping_ip == "n":
-    print("Link da operadora caiu")
-elif ping_site == "n":
-    print("Falha de DNS!")</code></pre>
+              <p class="lesson-intro">
+                Condicionais dão <strong>poder de decisão</strong> ao seu programa. O Python lê os blocos de cima para baixo, entra <strong>apenas na primeira condição verdadeira</strong> que encontrar e pula todas as outras! Em Python, não usamos chaves <code>{}</code> — o que mostra que uma linha está "dentro" do <code>if</code> são os <strong>4 espaços (indentação)</strong> após os dois-pontos <code>:</code>.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Tipo</th><th>Operadores</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Comparação</strong></td><td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td><td>Igual, Diferente, Maior, Menor, Maior ou igual, Menor ou igual</td></tr>
+                    <tr><td><strong>Lógicos</strong></td><td><code>and</code> / <code>or</code> / <code>not</code></td><td><code>and</code>: as duas verdadeiras • <code>or</code>: pelo menos uma • <code>not</code>: inverte</td></tr>
+                    <tr><td><strong>Pertencimento</strong></td><td><code>in</code> / <code>not in</code></td><td>Verifica se existe dentro de um texto ou lista (ex: <code>" " not in senha</code>)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <pre><code># .strip() tira espaços nas pontas | .lower() deixa tudo minúsculo
+gw = input("Pinga o Gateway 192.168.1.1? (s/n): ").strip().lower()
+ip = input("Pinga 8.8.8.8? (s/n): ").strip().lower()
+dns = input("Pinga google.com? (s/n): ").strip().lower()
+
+if gw == "n":
+    print("Problema na rede local (cabo, Wi-Fi, DHCP ou roteador).")
+elif ip == "n":
+    print("Link da operadora (WAN) caiu.")
+elif dns == "n":
+    print("Falha de DNS!")
+else:
+    print("Rede 100% funcional!")</code></pre>
+
+              <div class="callout danger">
+                <strong>⚠️ Pegadinha clássica:</strong> Um igual (<code>x = 5</code>) <strong>guarda valor</strong>. Dois iguais (<code>x == 5</code>) <strong>comparam</strong> se são iguais! Nunca use um igual só dentro do <code>if</code>.
+              </div>
+
               <div class="py-ex">
                 <div class="py-ex-top"><strong>🛠️ Prática no VS Code</strong><span class="file-tag">python-pratica/02_condicionais.py</span></div>
-                <p>Inclui um script de <strong>Triagem Automática de Rede N1</strong> que diagnostica Gateway, WAN e DNS!</p>
+                <p>Resolva: (1) Situação de nota na faculdade com validação de nota inválida, (2) <strong>Triagem Automática de Rede N1</strong>, (3) Validador de senha (mínimo 8 caracteres + sem espaços).</p>
               </div>
               <div id="py-quiz-2"></div>
             </div>
@@ -674,17 +981,51 @@ elif ping_site == "n":
           <!-- 3.3 -->
           <article class="lesson-card" data-lesson="py-3">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.3</span><h3>Laços de Repetição (for, range e while)</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.3</span><h3>Laços de Repetição (for, range, while, break e continue)</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-3', this.checked)" />Concluída (+30 XP)</label>
             </div>
             <div class="lesson-body">
-              <pre><code>soma = 0
-for i in range(1, 6):  # gera 1, 2, 3, 4, 5 (o 6 não entra!)
-    soma += i
-print(soma)            # 15</code></pre>
+              <p class="lesson-intro">
+                Programadores odeiam trabalho repetitivo! Em vez de escrever 100 linhas iguais, você escreve 3 linhas dentro de um <strong>laço de repetição (loop)</strong>. A escolha entre <code>for</code> e <code>while</code> é bem simples:
+              </p>
+
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>🔁 Quando usar <code>for</code></h5>
+                  <p>Quando você <strong>sabe quantas vezes repetir</strong> (ex: 1 a 10) ou quer <strong>percorrer cada item</strong> de uma lista, texto ou arquivo de log.</p>
+                </div>
+                <div class="concept-box">
+                  <h5>⏳ Quando usar <code>while</code></h5>
+                  <p>Quando você quer repetir <strong>enquanto uma condição continuar verdadeira</strong> (ex: manter um menu rodando até o usuário digitar <code>0</code>, ou dar até 3 tentativas de senha).</p>
+                </div>
+              </div>
+
+              <h4>🎯 Como funciona o <code>range()</code> e os 2 padrões de ouro da lógica</h4>
+              <ul>
+                <li><code>range(5)</code> → gera <code>0, 1, 2, 3, 4</code> (começa em 0 e <strong>para antes do 5</strong>).</li>
+                <li><code>range(1, 6)</code> → gera <code>1, 2, 3, 4, 5</code> (o último número <strong>nunca entra</strong>!).</li>
+                <li><strong>Padrão Acumulador / Contador:</strong> crie a variável zerada (<code>soma = 0</code> ou <code>pares = 0</code>) <strong>ANTES</strong> do loop e vá somando dentro dele! Se zerar dentro do loop, ela apaga a cada volta.</li>
+                <li><strong><code>break</code></strong> interrompe o loop na hora (ex: usuário acertou a senha!). <strong><code>continue</code></strong> pula apenas a volta atual e vai para a próxima.</li>
+              </ul>
+
+              <pre><code># Exemplo 1: Acumulador com FOR
+soma = 0
+for num in range(1, 6):       # 1, 2, 3, 4, 5
+    soma += num               # equivale a: soma = soma + num
+print(f"Soma total: {soma}")  # 15
+
+# Exemplo 2: WHILE com limite de tentativas (cuidado para diminuir tentativas!)
+tentativas = 3
+while tentativas &gt; 0:
+    senha = input("Senha: ")
+    if senha == "suporte123":
+        print("Acesso liberado!")
+        break                 # sai do loop imediatamente!
+    tentativas -= 1           # sem essa linha, vira LOOP INFINITO!</code></pre>
+
               <div class="py-ex">
                 <div class="py-ex-top"><strong>🛠️ Prática no VS Code</strong><span class="file-tag">python-pratica/03_loops.py</span></div>
-                <p>Tabuada, contador de pares/ímpares e <strong>sistema de login com bloqueio após 3 tentativas</strong>.</p>
+                <p>Resolva: (1) Tabuada de 1 a 10, (2) Contador de pares, ímpares e soma total até N (dica: par é <code>num % 2 == 0</code>), (3) Sistema de login com bloqueio após 3 tentativas.</p>
               </div>
               <div id="py-quiz-3"></div>
             </div>
@@ -693,18 +1034,43 @@ print(soma)            # 15</code></pre>
           <!-- 3.4 -->
           <article class="lesson-card" data-lesson="py-4">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.4</span><h3>Listas — Percorrer e Filtrar na Mão</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.4</span><h3>Listas — Guardar, Percorrer e Filtrar Dados na Mão</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-4', this.checked)" />Concluída (+30 XP)</label>
             </div>
             <div class="lesson-body">
-              <pre><code>ips = ["192.168.1.10", "169.254.88.19", "8.8.8.8"]
+              <p class="lesson-intro">
+                Uma <strong>lista</strong> (<code>[]</code>) guarda vários valores em sequência dentro de uma única variável — como uma fila numerada. <strong>Regra sagrada da programação:</strong> a contagem das posições (índices) sempre começa no <strong>ZERO (0)</strong>!
+              </p>
+
+              <pre><code># Índices:          0               1                2          3
+ips = ["192.168.1.10", "169.254.88.19", "8.8.8.8", "192.168.1.25"]
+
+print(ips[0])      # "192.168.1.10" (primeiro elemento)
+print(ips[-1])     # "192.168.1.25" (último elemento!)
+print(len(ips))    # 4 (quantidade total de itens)
+
+ips.append("1.1.1.1")  # adiciona no FINAL da lista</code></pre>
+
+              <h4>🧠 Os 2 padrões com listas que caem em 90% dos testes técnicos</h4>
+              <ol class="step-list">
+                <li><span class="step-badge">FILTRAR</span><div>Crie uma <strong>lista nova vazia</strong> antes do loop (<code>apipa = []</code>), percorra a lista original com <code>for</code>, teste um <code>if</code> e dê <code>.append()</code> só nos itens que passarem!</div></li>
+                <li><span class="step-badge">MAIOR / MENOR</span><div>Comece chutando que o maior é o primeiro item (<code>maior = tempos[0]</code>). Depois percorra com <code>for t in tempos:</code> e toda vez que <code>t &gt; maior</code>, atualize <code>maior = t</code>!</div></li>
+              </ol>
+
+              <pre><code># Filtrando IPs APIPA na mão
 apipa = []
 for ip in ips:
     if ip.startswith("169.254."):
-        apipa.append(ip)</code></pre>
+        apipa.append(ip)
+print("PCs sem DHCP:", apipa)  # ["169.254.88.19"]</code></pre>
+
+              <div class="callout warn">
+                <strong>⚠️ Erro comum (<code>IndexError</code>):</strong> Se a lista tem 4 itens, os índices válidos são <code>0, 1, 2, 3</code>. Tentar acessar <code>ips[4]</code> quebra o programa com <code>IndexError: list index out of range</code>!
+              </div>
+
               <div class="py-ex">
                 <div class="py-ex-top"><strong>🛠️ Prática no VS Code</strong><span class="file-tag">python-pratica/04_listas.py</span></div>
-                <p>Lista de tarefas, achar maior/menor/média <strong>sem usar max()</strong> e filtrar IPs locais vs APIPA.</p>
+                <p>Resolva: (1) Cadastro de 5 tarefas com <code>append</code>, (2) Achar maior, menor e média <strong>usando <code>for</code> (sem usar <code>max()</code>)</strong>, (3) Separar IPs locais (<code>192.168.</code>) de IPs APIPA (<code>169.254.</code>).</p>
               </div>
               <div id="py-quiz-4"></div>
             </div>
@@ -713,17 +1079,42 @@ for ip in ips:
           <!-- 3.5 -->
           <article class="lesson-card" data-lesson="py-5">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.5</span><h3>Dicionários &amp; Contador de Frequência</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.5</span><h3>Dicionários, Lista de Dicionários &amp; Contador de Frequência</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-5', this.checked)" />Concluída (+30 XP)</label>
             </div>
             <div class="lesson-body">
-              <pre><code>contagem = {}
-for erro in ["DNS", "DHCP", "DNS"]:
+              <p class="lesson-intro">
+                Enquanto uma lista acessa itens por posição numérica (<code>lista[0]</code>), o <strong>dicionário</strong> (<code>{}</code>) funciona como uma <strong>ficha cadastral</strong>: cada dado tem um rótulo chamado <strong>chave</strong> ligado a um <strong>valor</strong> (<code>"chave": valor</code>). É exatamente assim que funcionam os dados JSON de APIs na internet e as linhas de um banco SQL!
+              </p>
+
+              <pre><code>chamado = {
+    "id": 101,
+    "cliente": "Ana Paula",
+    "status": "Aberto"
+}
+
+print(chamado["cliente"])       # "Ana Paula" (se a chave não existir, dá KeyError!)
+print(chamado.get("setor", "N/A"))  # .get() é seguro: devolve "N/A" se não existir
+
+chamado["status"] = "Fechado"   # atualiza um valor existente
+chamado["prioridade"] = "Alta"  # cria uma chave nova na hora</code></pre>
+
+              <h4>🔥 O Padrão "Contador de Frequência" (a arma secreta para Logs e Entrevistas!)</h4>
+              <p>Quando você quer contar quantas vezes cada erro ou cada IP apareceu numa lista ou num arquivo de log, usamos um dicionário vazio onde a <strong>chave é o item</strong> e o <strong>valor é a contagem</strong>:</p>
+              <pre><code>erros = ["DNS", "DHCP", "DNS", "Cabo", "DNS"]
+contagem = {}
+
+for erro in erros:
+    # contagem.get(erro, 0) pega o valor atual (ou 0 se for a 1ª vez) e soma +1
     contagem[erro] = contagem.get(erro, 0) + 1
-# Resultado: {'DNS': 2, 'DHCP': 1}</code></pre>
+
+# Para percorrer chave e valor juntos, use .items():
+for tipo, qtd in contagem.items():
+    print(f"{tipo}: {qtd} ocorrência(s)")</code></pre>
+
               <div class="py-ex">
                 <div class="py-ex-top"><strong>🛠️ Prática no VS Code</strong><span class="file-tag">python-pratica/05_dicionarios.py</span></div>
-                <p>Ficha de equipamento, lista de dicionários de chamados e <strong>contador de frequência</strong> (a base para contar ataques em logs!).</p>
+                <p>Resolva: (1) Ficha de equipamento de TI, (2) Percorrer lista de dicionários de chamados somando tempo e contando abertos/fechados, (3) Contador de frequência de erros de rede.</p>
               </div>
               <div id="py-quiz-5"></div>
             </div>
@@ -732,21 +1123,51 @@ for erro in ["DNS", "DHCP", "DNS"]:
           <!-- 3.6 -->
           <article class="lesson-card" data-lesson="py-6">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.6</span><h3>Funções Simples (def, parâmetros e return)</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">AULA 3.6</span><h3>Funções Simples (def, parâmetros e return) — Seu 1º Degrau Novo!</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-6', this.checked)" />Concluída (+40 XP)</label>
             </div>
             <div class="lesson-body">
-              <pre><code>def eh_ip_apipa(ip):
-    return ip.startswith("169.254.")  # return devolve o valor!
+              <p class="lesson-intro">
+                Pense numa <strong>função</strong> como uma <strong>máquina de café</strong>: você coloca os ingredientes (<strong>parâmetros</strong>), a máquina faz todo o trabalho por dentro e te entrega a xícara pronta (<strong><code>return</code></strong>). Funções evitam copiar e colar código e permitem dividir um problema grande em pecinhas fáceis de testar!
+              </p>
 
-if eh_ip_apipa("169.254.10.2"):
-    print("Falha de DHCP detectada!")</code></pre>
-              <div class="callout danger">
-                <strong><code>print()</code> vs <code>return</code>:</strong> <code>print()</code> só mostra na tela e devolve <code>None</code>. <code>return</code> entrega o valor de volta para o resto do programa usar!
+              <pre><code># 1. DEFINIÇÃO da função (aqui ela só é criada, ainda não rodou!)
+def eh_ip_apipa(ip):
+    return ip.startswith("169.254.")  # devolve True ou False
+
+# 2. CHAMADA da função (agora sim ela executa!)
+resultado = eh_ip_apipa("169.254.10.2")
+if resultado:
+    print("Alerta: falha de DHCP detectada!")</code></pre>
+
+              <div class="compare-grid">
+                <div class="compare-card bad">
+                  <strong>❌ Usar print() achando que devolve valor</strong>
+                  <pre><code>def somar(a, b):
+    print(a + b)
+
+total = somar(10, 5)  # mostra 15 na tela...
+print(total + 1)      # ERRO! total é None!</code></pre>
+                  <code>print()</code> apenas mostra texto pro humano e devolve <code>None</code> para o programa.
+                </div>
+                <div class="compare-card good">
+                  <strong>✅ Usar return para devolver o resultado</strong>
+                  <pre><code>def somar(a, b):
+    return a + b
+
+total = somar(10, 5)  # total guarda 15!
+print(total + 1)      # imprime 16 sem erro!</code></pre>
+                  <code>return</code> entrega o valor para você guardar numa variável ou usar num <code>if</code>.
+                </div>
               </div>
+
+              <div class="callout tip">
+                <strong>💡 Escopo (Regra importante):</strong> uma variável criada <em>dentro</em> de uma função só existe enquanto aquela função está rodando — ela não "vaza" para fora. Para mandar dados para dentro, use <strong>parâmetros</strong>; para tirar dados de dentro, use <strong><code>return</code></strong>!
+              </div>
+
               <div class="py-ex">
                 <div class="py-ex-top"><strong>🛠️ Prática no VS Code</strong><span class="file-tag">python-pratica/06_funcoes.py</span></div>
-                <p>Crie as funções <code>eh_ip_apipa</code>, <code>filtrar_abertos</code> e <code>gerar_resumo</code>.</p>
+                <p>Crie e teste: (1) <code>eh_ip_apipa(ip)</code>, (2) <code>filtrar_abertos(lista_chamados)</code> retornando nova lista, (3) <code>gerar_resumo(lista_chamados)</code> retornando um dicionário com total, abertos e fechados.</p>
               </div>
               <div id="py-quiz-6"></div>
             </div>
@@ -755,14 +1176,28 @@ if eh_ip_apipa("169.254.10.2"):
           <!-- 3.7 -->
           <article class="lesson-card" data-lesson="py-7">
             <div class="lesson-header">
-              <div class="lesson-title-wrap"><span class="lesson-num">PROJETO 3.7</span><h3>🚀 Mini HelpDesk N1 no Terminal</h3></div>
+              <div class="lesson-title-wrap"><span class="lesson-num">PROJETO 3.7</span><h3>🚀 Projeto Final de Base: Mini HelpDesk N1 no Terminal</h3></div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-7', this.checked)" />Concluída (+60 XP)</label>
             </div>
             <div class="lesson-body">
-              <p>Construa um sistema completo de chamados no terminal usando funções, <code>while</code>, listas e dicionários (abrir, listar, buscar por cliente, fechar por ID e mostrar estatísticas).</p>
+              <p class="lesson-intro">
+                Aqui você junta <strong>tudo que aprendeu até agora</strong> em um programa real rodando no terminal do VS Code — sem framework e sem IA escrevendo por você!
+              </p>
+
+              <h4>🏗️ Como o programa é organizado (Arquitetura)</h4>
+              <ol class="step-list">
+                <li><span class="step-badge">DADOS</span><div>Uma lista chamada <code>chamados</code> guarda vários dicionários — cada dicionário representa 1 chamado (<code>id</code>, <code>cliente</code>, <code>categoria</code>, <code>descricao</code>, <code>prioridade</code>, <code>status</code>).</div></li>
+                <li><span class="step-badge">MENU</span><div>A função <code>main()</code> roda um loop <code>while True</code> exibindo as opções de <code>1</code> a <code>6</code> (e <code>0</code> para sair com <code>break</code>).</div></li>
+                <li><span class="step-badge">FUNÇÕES</span><div>Cada opção do menu chama uma função separada: <code>abrir_chamado()</code>, <code>listar_chamados(apenas_abertos)</code>, <code>buscar_por_cliente()</code>, <code>fechar_chamado()</code> e <code>mostrar_estatisticas()</code>.</div></li>
+              </ol>
+
+              <div class="callout warn">
+                <strong>🛡️ Dica anti-crash:</strong> Na hora de pedir o ID para fechar um chamado, e se o usuário digitar <code>"abc"</code> em vez de um número? Use <code>if not entrada.isdigit():</code> antes de chamar <code>int(entrada)</code> — assim o seu sistema nunca quebra com <code>ValueError</code>!
+              </div>
+
               <div class="py-ex">
-                <div class="py-ex-top"><strong>🏁 Esqueleto guiado</strong><span class="file-tag">python-pratica/07_projeto_helpdesk.py</span></div>
-                <p>Dividido em 3 dias (Dias 19 a 21). Um projeto real de portfólio feito 100% por você!</p>
+                <div class="py-ex-top"><strong>🏁 Esqueleto guiado passo a passo</strong><span class="file-tag">python-pratica/07_projeto_helpdesk.py</span></div>
+                <p><strong>Divisão em 3 dias (30 min/dia):</strong> Dia 19 (Abrir + Listar) → Dia 20 (Buscar + Fechar) → Dia 21 (Estatísticas + Testes + Commit no GitHub).</p>
               </div>
             </div>
           </article>
@@ -772,28 +1207,53 @@ if eh_ip_apipa("169.254.10.2"):
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num cyber">CYBER 3.8</span>
-                <h3>🕵️ Ler e Analisar Logs de Invasão (`.log`) — Tarefa Real de SOC</h3>
+                <h3>🕵️ Ler e Analisar Arquivos de Log (`.log`) — Tarefa Real de SOC</h3>
               </div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-8', this.checked)" />Concluída (+60 XP)</label>
             </div>
             <div class="lesson-body">
-              <p>No dia a dia de um <strong>Analista SOC</strong> ou de Infra, você não lê 50.000 linhas de log no olho — você escreve 20 linhas de Python para o computador caçar o invasor pra você!</p>
-              <pre><code>falhas = {}
+              <p class="lesson-intro">
+                Todo servidor, roteador e firewall grava um "diário" chamado <strong>arquivo de log</strong> anotando quem tentou entrar, de qual IP e em qual horário. Um ataque de <strong>Força Bruta (Brute Force)</strong> acontece quando um invasor tenta dezenas de senhas em segundos (<code>admin</code>, <code>root</code>, <code>suporte</code>...). Com Python, você lê esse arquivo em milissegundos e pega o invasor no flagra!
+              </p>
+
+              <h4>📂 Como abrir, ler e salvar arquivos em Python</h4>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>📖 Modos do <code>open()</code></h5>
+                  <p><code>"r"</code> (read): apenas ler um arquivo existente.<br /><code>"w"</code> (write): cria um arquivo novo (ou apaga e escreve por cima).<br /><code>"a"</code> (append): acrescenta novas linhas no final sem apagar o antigo.</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🔒 Por que usar <code>with open(...) as f:</code>?</h5>
+                  <p>O <code>with</code> garante que o Python <strong>fecha o arquivo automaticamente</strong> assim que o bloco termina — mesmo se acontecer algum erro no meio!</p>
+                </div>
+              </div>
+
+              <h4>🔬 Anatomia linha por linha do seu Script SOC</h4>
+              <pre><code># Uma linha real do arquivo acessos.log tem esta cara:
+# "2026-12-10 08:12:44 | 185.220.101.4 | admin | LOGIN_FALHA\n"
+
+falhas = {}
 with open("acessos.log", "r", encoding="utf-8") as f:
     for linha in f:
+        # 1. .strip() remove o "\n" (quebra de linha) do final
+        # 2. .split(" | ") corta o texto em 4 pedaços e guarda em 4 variáveis!
         data, ip, usuario, status = linha.strip().split(" | ")
+
+        # 3. Se for falha, soma +1 no dicionário para aquele IP
         if status == "LOGIN_FALHA":
             falhas[ip] = falhas.get(ip, 0) + 1
 
+# 4. Dispara alerta para quem errou 3 ou mais vezes!
 for ip, qtd in falhas.items():
     if qtd &gt;= 3:
-        print(f"[ALERTA BRUTE FORCE] {ip} -&gt; {qtd} falhas!")</code></pre>
+        print(f"[ALERTA BRUTE FORCE] {ip} -&gt; {qtd} tentativas falhas!")</code></pre>
+
               <div class="py-ex">
                 <div class="py-ex-top">
                   <strong>🛡️ Missão SOC no VS Code</strong>
                   <span class="file-tag">python-pratica/08_analise_logs_soc.py</span>
                 </div>
-                <p>O arquivo real de treino <code>python-pratica/acessos.log</code> já está pronto! Escreva o script para detectar os IPs fazendo força bruta e salvar a lista de bloqueio em <code>ips_bloqueados.txt</code>.</p>
+                <p>O arquivo real de treino <code>python-pratica/acessos.log</code> já está pronto na pasta! Escreva o script para detectar os IPs suspeitos e, no desafio extra, salve eles em um novo arquivo <code>ips_bloqueados.txt</code> usando <code>open(..., "w")</code>.</p>
               </div>
               <div id="py-quiz-7"></div>
             </div>
@@ -804,38 +1264,61 @@ for ip, qtd in falhas.items():
             <div class="lesson-header">
               <div class="lesson-title-wrap">
                 <span class="lesson-num cyber">CYBER 3.9</span>
-                <h3>🔌 Redes em Python com `socket` — DNS + Checador Ético de Portas</h3>
+                <h3>🔌 Redes em Python com `socket` — Portas TCP + Checador Ético</h3>
               </div>
               <label class="check-label"><input type="checkbox" onchange="toggleLesson('py-9', this.checked)" />Concluída (+60 XP)</label>
             </div>
             <div class="lesson-body">
-              <p>Se o <strong>IP</strong> é o endereço do prédio, a <strong>Porta TCP</strong> é o número da sala onde cada serviço atende! Exemplos que todo profissional de TI e Segurança sabe de cor:</p>
-              <ul>
-                <li><code>22</code> → <strong>SSH</strong> (acesso remoto seguro em Linux)</li>
-                <li><code>53</code> → <strong>DNS</strong> (tradução de nomes!)</li>
-                <li><code>80</code> / <code>443</code> → <strong>HTTP / HTTPS</strong> (sites)</li>
-                <li><code>3306</code> → <strong>MySQL</strong> (banco de dados) • <code>3389</code> → <strong>RDP</strong> (Área de Trabalho Remota Windows)</li>
-              </ul>
+              <p class="lesson-intro">
+                Este é o elo que conecta <strong>Redes + Python + Cibersegurança</strong>! Pense assim: se o <strong>IP</strong> é o endereço do prédio (ex: <code>127.0.0.1</code>), a <strong>Porta TCP</strong> (de 1 a 65535) é o <strong>número da sala</strong> onde cada programa fica ouvindo pedidos. Uma ferramenta famosa como o <em>Nmap</em> faz exatamente isso em escala maior — e você vai construir uma versão básica do zero em Python puro!
+              </p>
+
+              <h4>🚪 As Portas TCP que todo profissional de TI e Cyber precisa conhecer</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Porta</th><th>Serviço</th><th>O que faz no mundo real</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>21</code></td><td>FTP</td><td>Transferência de arquivos (antigo e sem criptografia)</td></tr>
+                    <tr><td><code>22</code></td><td>SSH</td><td>Acesso remoto seguro ao terminal de servidores Linux</td></tr>
+                    <tr><td><code>53</code></td><td>DNS</td><td>Serviço que traduz nomes (<code>google.com</code>) em IP</td></tr>
+                    <tr><td><code>80 / 443</code></td><td>HTTP / HTTPS</td><td>Sites web (<code>443</code> tem cadeado/criptografia TLS)</td></tr>
+                    <tr><td><code>3306</code></td><td>MySQL</td><td>Servidor de banco de dados SQL</td></tr>
+                    <tr><td><code>3389</code></td><td>RDP</td><td>Área de Trabalho Remota do Windows (muito visada por atacantes!)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>🔬 Entendendo cada linha do módulo nativo <code>socket</code> (zero instalação!)</h4>
               <pre><code>import socket
 
-# 1. Resolver DNS com Python
+# 1. Consultar DNS diretamente do Python
 ip = socket.gethostbyname("google.com")
-print("IP do Google:", ip)
+print("IP encontrado:", ip)
 
-# 2. Testar se uma porta está aberta no próprio PC (127.0.0.1)
+# 2. Testar se uma porta TCP está aberta no seu próprio PC (127.0.0.1)
+# AF_INET = IPv4 | SOCK_STREAM = protocolo TCP (faz o aperto de mão)
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.settimeout(0.5)
-aberta = (s.connect_ex(("127.0.0.1", 80)) == 0)
-s.close()</code></pre>
+s.settimeout(0.5)  # espera no máximo meio segundo para não travar!
+
+# connect_ex() tenta conectar e devolve 0 se a porta respondeu ABERTA
+codigo = s.connect_ex(("127.0.0.1", 80))
+s.close()          # sempre feche o socket depois de testar!
+
+if codigo == 0:
+    print("Porta 80 está ABERTA!")
+else:
+    print("Porta 80 está fechada.")</code></pre>
+
               <div class="callout warn">
-                <strong>⚖️ Regra de Ouro da Cibersegurança Ética:</strong> Só teste portas em <code>127.0.0.1</code> (sua própria máquina) ou em laboratórios autorizados como o TryHackMe.
+                <strong>⚖️ Regra de Ouro da Cibersegurança Ética:</strong> Só execute testes de porta na sua própria máquina (<code>127.0.0.1</code>) ou em laboratórios feitos para isso (como o TryHackMe). Escanear servidores de terceiros sem autorização viola termos de uso e pode ser enquadrado como invasão!
               </div>
+
               <div class="py-ex">
                 <div class="py-ex-top">
                   <strong>⚡ Missão Redes + Python no VS Code</strong>
                   <span class="file-tag">python-pratica/09_scanner_etico_socket.py</span>
                 </div>
-                <p>Sem instalar nenhuma biblioteca externa, construa seu próprio tradutor DNS e checador de portas locais!</p>
+                <p>Construa seu próprio tradutor DNS com tratamento de erro (<code>try/except socket.gaierror</code>) e um checador de portas locais rodando em <code>127.0.0.1</code>!</p>
               </div>
               <div id="py-quiz-8"></div>
             </div>
