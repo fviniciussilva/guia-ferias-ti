@@ -983,3 +983,163 @@ details.hint-box .hint-content { margin-top: 8px; font-size: 0.88rem; color: var
 @media (max-width: 920px) {
   .concept-grid, .compare-grid { grid-template-columns: 1fr; }
 }
+
+/* ==================== v3.0: FASES, TERMINAL LINUX/SOC & CASOS REAIS ==================== */
+.phase-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.phase-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.phase-pill:hover { border-color: var(--cyan); color: #fff; }
+.phase-pill.active {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.phase-banner {
+  background: linear-gradient(120deg, rgba(167, 139, 250, 0.16), rgba(34, 211, 238, 0.08));
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.phase-banner.feb {
+  background: linear-gradient(120deg, rgba(251, 113, 133, 0.15), rgba(251, 191, 36, 0.09));
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+.linux-terminal {
+  background: #04070e;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0 18px;
+  font-family: var(--font-mono);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.linux-term-bar {
+  background: #0d1626;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.79rem;
+}
+.linux-term-output {
+  padding: 14px 16px;
+  min-height: 260px;
+  max-height: 410px;
+  overflow-y: auto;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #d1fae5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.linux-term-prompt {
+  color: #34d399;
+  font-weight: 700;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+.linux-term-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.87rem;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+.case-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cyan);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.case-card.solved {
+  border-left-color: var(--emerald-bright);
+  background: rgba(16, 185, 129, 0.06);
+}
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sev-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.sev-crit { background: rgba(251, 113, 133, 0.18); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.45); }
+.sev-alta { background: rgba(251, 191, 36, 0.16); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.45); }
+.sev-media { background: rgba(34, 211, 238, 0.15); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.4); }
+
+.case-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.case-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+.case-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  display: none;
+}
+.case-feedback.show { display: block; }
+.case-feedback.ok { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.45); color: #d1fae5; }
+.case-feedback.err { background: rgba(251, 113, 133, 0.15); border: 1px solid rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+
+.tag-linux { background: rgba(52, 211, 153, 0.15); color: var(--emerald-bright); }
+.tag-soc { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+.career-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.career-check-item input { accent-color: var(--emerald-bright); margin-top: 4px; width: 16px; height: 16px; flex-shrink: 0; }

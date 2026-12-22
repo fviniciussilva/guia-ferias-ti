@@ -359,3 +359,152 @@ for porta, servico in portas_famosas.items():
     estado = "ABERTA" if aberta else "fechada"
     print(f"Porta {porta:>4} ({servico}): {estado}")
 ```
+
+---
+
+## 10 (Parte 2) — HTTP, Status Codes & Headers
+
+```python
+import urllib.request
+import urllib.error
+
+def checar_site(url):
+    try:
+        with urllib.request.urlopen(url, timeout=5) as resp:
+            return (resp.status, "ONLINE")
+    except urllib.error.HTTPError as e:
+        return (e.code, "ERRO HTTP")
+    except urllib.error.URLError:
+        return (0, "FORA DO AR / DNS")
+
+for u in urls_para_checar:
+    codigo, estado = checar_site(u)
+    print(f"[{codigo}] {estado} -> {u}")
+
+with urllib.request.urlopen("https://example.com", timeout=5) as resp:
+    for header in ["Server", "Content-Type", "Strict-Transport-Security", "X-Frame-Options"]:
+        valor = resp.headers.get(header, "(AUSENTE)")
+        print(f"{header}: {valor}")
+```
+
+---
+
+## 11 (Parte 2) — Relatórios CSV de Chamados
+
+```python
+campos = ["id", "cliente", "categoria", "prioridade", "tempo_min", "status"]
+with open(ARQUIVO_CSV, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=campos)
+    writer.writeheader()
+    writer.writerows(chamados)
+
+abertos = 0
+tempos = []
+clientes_alta = []
+with open(ARQUIVO_CSV, "r", encoding="utf-8") as f:
+    for linha in csv.DictReader(f):
+        if linha["status"] == "Aberto":
+            abertos += 1
+        tempos.append(int(linha["tempo_min"]))
+        if linha["prioridade"] == "Alta":
+            clientes_alta.append(linha["cliente"])
+
+print(f"Abertos: {abertos} | Média: {sum(tempos)/len(tempos):.1f} min")
+print("Clientes prioridade Alta:", clientes_alta)
+```
+
+---
+
+## 12 (Parte 2) — Regex Parser de Logs Web
+
+```python
+ips_unicos = set()
+suspeitos = {}
+assinaturas = ["UNION SELECT", "'1'='1", "/.env", "/wp-login.php", "/backup.zip"]
+
+with open(CAMINHO_WEB, "r", encoding="utf-8") as f:
+    for linha in f:
+        match = re.search(PADRAO_IP, linha)
+        if not match:
+            continue
+        ip = match.group(0)
+        ips_unicos.add(ip)
+        for ass in assinaturas:
+            if ass.lower() in linha.lower():
+                suspeitos[ip] = suspeitos.get(ip, 0) + 1
+                break
+
+print(f"IPs únicos: {len(ips_unicos)} -> {sorted(ips_unicos)}")
+for ip, qtd in suspeitos.items():
+    print(f"[ALERTA WEB] IP {ip} -> {qtd} requisição(ões) suspeita(s)")
+```
+
+---
+
+## 13 (Parte 2) — Hash SHA-256 & Força de Senha
+
+```python
+def sha256_texto(texto):
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()
+
+print("Suporte2027:", sha256_texto("Suporte2027"))
+print("suporte2027:", sha256_texto("suporte2027"))
+
+with open(CAMINHO_LOG, "rb") as f:
+    print("SHA-256 acessos.log:", hashlib.sha256(f.read()).hexdigest())
+
+def avaliar_senha(senha):
+    pontos = 0
+    if len(senha) >= 12: pontos += 1
+    if any(c.isupper() for c in senha): pontos += 1
+    if any(c.isdigit() for c in senha): pontos += 1
+    if any(c in "!@#$%^&*()-_=+" for c in senha): pontos += 1
+    if pontos == 4: return "FORTE"
+    if pontos >= 2: return "MEDIA"
+    return "FRACA"
+```
+
+---
+
+## 14 (Parte 3 — Capstone) — Mini-SIEM Triage CLI
+
+```python
+def calcular_sha256_arquivo(caminho):
+    with open(caminho, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+def analisar_brute_force(caminho_log):
+    falhas = {}
+    with open(caminho_log, "r", encoding="utf-8") as f:
+        for linha in f:
+            partes = linha.strip().split(" | ")
+            if len(partes) == 4 and partes[3] == "LOGIN_FALHA":
+                falhas[partes[1]] = falhas.get(partes[1], 0) + 1
+    alertas = []
+    for ip, qtd in falhas.items():
+        if qtd >= 3:
+            alertas.append({"origem": "acessos.log", "ip": ip, "tipo": "BRUTE_FORCE", "severidade": "ALTA", "evidencia": f"{qtd} falhas"})
+    return alertas
+
+def analisar_ataques_web(caminho_log):
+    padrao_ip = r"\b\d{1,3}(?:\.\d{1,3}){3}\b"
+    alertas = []
+    with open(caminho_log, "r", encoding="utf-8") as f:
+        for linha in f:
+            m = re.search(padrao_ip, linha)
+            if not m: continue
+            ip = m.group(0)
+            low = linha.lower()
+            if "union select" in low or "'1'='1" in low:
+                alertas.append({"origem": "web_access.log", "ip": ip, "tipo": "SQL_INJECTION", "severidade": "CRITICA", "evidencia": linha.strip()[:80]})
+            elif "/.env" in low or "/wp-login.php" in low or "/backup.zip" in low:
+                alertas.append({"origem": "web_access.log", "ip": ip, "tipo": "WEB_SCAN", "severidade": "MEDIA", "evidencia": linha.strip()[:80]})
+    return alertas
+
+def exportar_relatorio_csv(alertas, caminho_saida):
+    campos = ["origem", "ip", "tipo", "severidade", "evidencia"]
+    with open(caminho_saida, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=campos)
+        writer.writeheader()
+        writer.writerows(alertas)
+```

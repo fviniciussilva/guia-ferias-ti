@@ -39,14 +39,14 @@
         <div class="nav-group-label">Quartel-General</div>
         <div class="nav-list">
           <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
-            <span class="nav-left">🗺️ Mapa 24 Dias</span>
-            <span class="nav-pill" id="pill-days">0/24</span>
+            <span class="nav-left">🗺️ Mapa Dez→Fev</span>
+            <span class="nav-pill" id="pill-days">0/60</span>
           </button>
         </div>
       </div>
 
       <div>
-        <div class="nav-group-label">Os 3 Pilares</div>
+        <div class="nav-group-label">Parte 1 · Dezembro (Base)</div>
         <div class="nav-list">
           <button class="nav-btn" data-tab="redes" onclick="switchTab('redes')">
             <span class="nav-left">🌐 1. Redes N1 &amp; Cyber</span>
@@ -59,6 +59,20 @@
           <button class="nav-btn" data-tab="python" onclick="switchTab('python')">
             <span class="nav-left">🐍 3. Python + Scripts</span>
             <span class="nav-pill" id="pill-python">0/9</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Parte 2 &amp; 3 · Jan–Fev</div>
+        <div class="nav-list">
+          <button class="nav-btn" data-tab="parte2" onclick="switchTab('parte2')">
+            <span class="nav-left">🐧 Parte 2 · Linux &amp; Web</span>
+            <span class="nav-pill" id="pill-parte2">0/5</span>
+          </button>
+          <button class="nav-btn" data-tab="parte3" onclick="switchTab('parte3')">
+            <span class="nav-left">🚨 Parte 3 · SOC &amp; Casos</span>
+            <span class="nav-pill" id="pill-parte3">0/5</span>
           </button>
         </div>
       </div>
@@ -98,7 +112,7 @@
           <div class="progress-box">
             <div class="progress-meta">
               <span>Progresso das missões</span>
-              <strong id="globalProgressText">0% (0/18 aulas)</strong>
+              <strong id="globalProgressText">0% (0/28 aulas)</strong>
             </div>
             <div class="progress-bar">
               <div class="progress-fill" id="globalProgressBar"></div>
@@ -173,9 +187,41 @@
             </div>
           </div>
 
+          <div class="grid-2" style="margin-top:-6px;">
+            <div class="card pillar-card" onclick="switchTab('parte2')">
+              <div>
+                <span class="pillar-tag tag-linux">PARTE 2 · JANEIRO (DIAS 25–44)</span>
+                <h3>🐧 Linux, HTTP/Web, Windows/AD &amp; Python Nível 2</h3>
+                <p><strong>Terminal Linux integrado com pipes reais</strong> (<code>ls</code>, <code>grep</code>, <code>tail</code>, <code>ss</code>, <code>ps</code>, <code>curl</code>), status HTTP, segurança web, Active Directory e scripts <code>10_</code> a <code>13_</code>.</p>
+              </div>
+              <div>
+                <div class="progress-meta"><span>Progresso</span><span id="card-parte2-pct">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="card-parte2-bar"></div></div>
+              </div>
+            </div>
+
+            <div class="card pillar-card" onclick="switchTab('parte3')">
+              <div>
+                <span class="pillar-tag tag-soc">PARTE 3 · FEVEREIRO (DIAS 45–60)</span>
+                <h3>🚨 SOC na Prática, 5 Casos Reais &amp; Mini-SIEM</h3>
+                <p>Investigue <strong>5 incidentes reais de plantão</strong> no terminal, construa o Capstone <code>14_mini_siem_triage.py</code> e feche o checklist de entrevistas e carreira.</p>
+              </div>
+              <div>
+                <div class="progress-meta"><span>Progresso</span><span id="card-parte3-pct">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="card-parte3-bar"></div></div>
+              </div>
+            </div>
+          </div>
+
           <div class="card">
-            <h3>📅 Cronograma Guiado de 24 Dias (30 min por dia)</h3>
-            <p>Não tente engolir 4 aulas de uma vez — 30 minutos focados por dia vencem qualquer maratona cansativa. Cada dia concluído dá <strong>+25 XP</strong>!</p>
+            <h3>📅 Cronograma Guiado Completo — Dezembro → Fevereiro (60 Dias)</h3>
+            <p>30 minutos focados por dia vencem qualquer maratona. Todo o seu progresso da <strong>Parte 1</strong> foi mantido intacto! Cada dia concluído dá <strong>+25 XP</strong>.</p>
+            <div class="phase-filters" id="phaseFilters">
+              <button class="phase-pill active" data-phase="all" onclick="setRoadmapPhase('all')">Todas (60 dias)</button>
+              <button class="phase-pill" data-phase="p1" onclick="setRoadmapPhase('p1')">Dez · Parte 1 (1–24)</button>
+              <button class="phase-pill" data-phase="p2" onclick="setRoadmapPhase('p2')">Jan · Parte 2 (25–44)</button>
+              <button class="phase-pill" data-phase="p3" onclick="setRoadmapPhase('p3')">Fev · Parte 3 (45–60)</button>
+            </div>
             <div class="roadmap-list" id="roadmapContainer"></div>
           </div>
 
@@ -1321,6 +1367,329 @@ else:
                 <p>Construa seu próprio tradutor DNS com tratamento de erro (<code>try/except socket.gaierror</code>) e um checador de portas locais rodando em <code>127.0.0.1</code>!</p>
               </div>
               <div id="py-quiz-8"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== ABA 4B: PARTE 2 — JANEIRO (LINUX, WEB, AD & PYTHON 2) ==================== -->
+        <section class="tab-panel" id="tab-parte2">
+          <div class="hero">
+            <span class="hero-badge">Parte 2 · Janeiro 2027 · Dias 25 a 44</span>
+            <h2>🐧 Linux, Terminal Integrado, HTTP/Web, Windows/AD &amp; Python Nível 2</h2>
+            <p>
+              Agora você sai do básico e começa a trabalhar como alguém que já está dentro de uma empresa de TI:
+              navegando em servidor Linux real, usando <strong>pipes e grep em logs</strong>, entendendo HTTP/segurança web,
+              dominando Active Directory no Windows e escrevendo scripts úteis de automação no VS Code.
+            </p>
+          </div>
+
+          <div class="phase-banner">
+            <strong>🖥️ Terminal Integrado Linux / SOC (100% no navegador com sistema de arquivos real!):</strong>
+            Ele funciona com <code>ls</code>, <code>cd</code>, <code>pwd</code>, <code>cat</code>, <code>head</code>, <code>tail</code>, <code>grep</code>, <code>wc -l</code>, <code>sort</code>, <code>uniq -c</code>, <code>find</code>, <code>whoami</code>, <code>id</code>, <code>ps aux</code>, <code>ss -tulnp</code>, <code>ip a</code>, <code>ping</code>, <code>nslookup</code>, <code>curl -I</code>, <code>chmod</code> e <strong>pipes (<code>|</code>) reais</strong>!
+          </div>
+
+          <!-- TERMINAL LINUX / SOC INTEGRADO (usado na Parte 2 e Parte 3) -->
+          <div class="linux-terminal" id="linuxTerminalBox">
+            <div class="linux-term-bar">
+              <div class="terminal-dots">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span style="margin-left:8px; color:var(--emerald-bright); font-weight:700;">analista@soc-lab:~ (Ubuntu 24.04 LTS — Simulador Interativo)</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="chip" onclick="runLinuxCmd('help')">help</button>
+                <button class="chip" onclick="runLinuxCmd('ls -la /var/log')">ls -la /var/log</button>
+                <button class="chip" onclick="runLinuxCmd('grep LOGIN_FALHA /var/log/auth.log | wc -l')">grep | wc -l</button>
+                <button class="chip" onclick="runLinuxCmd('ps aux')">ps aux</button>
+                <button class="chip" onclick="runLinuxCmd('ss -tulnp')">ss -tulnp</button>
+                <button class="chip" onclick="runLinuxCmd('clear')">clear</button>
+              </div>
+            </div>
+            <div class="linux-term-output" id="linuxTermOutput"></div>
+            <div class="terminal-input-row">
+              <span class="linux-term-prompt" id="linuxTermPrompt">analista@soc-lab:~$</span>
+              <input class="linux-term-input" id="linuxTermInput" placeholder="Digite um comando Linux (ex: ls, cd /var/log, grep admin /var/log/auth.log, help) e Enter" autocomplete="off" />
+              <button class="btn btn-sm btn-emerald" onclick="runLinuxFromInput()">Executar</button>
+            </div>
+          </div>
+
+          <!-- Aula P2-1 -->
+          <article class="lesson-card" data-lesson="p2-1">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.1 · LINUX</span>
+                <h3>Sistema de Arquivos, Navegação e Permissões (<code>rwx</code> / <code>chmod</code>)</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p2-1', this.checked)" />Concluída (+50 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Quase todo servidor web, banco de dados e ferramenta de segurança roda em <strong>Linux</strong>. Em vez de <code>C:\</code>, o Linux começa tudo na barra <code>/</code> (raiz).
+              </p>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>📁 Pastas que você vê todo dia</h5>
+                  <p><code>/home/analista</code> → sua pasta pessoal<br /><code>/etc</code> → arquivos de configuração (ex: <code>/etc/passwd</code>)<br /><code>/var/log</code> → <strong>todos os logs de sistema e ataque!</strong><br /><code>/tmp</code> → pasta temporária (atacantes adoram largar script lá!)</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🔐 Permissões Linux (<code>r w x</code>)</h5>
+                  <p><code>r</code> (4) = ler · <code>w</code> (2) = escrever · <code>x</code> (1) = executar.<br />Ex: <code>chmod 644 arquivo</code> (dono lê/escreve, outros só leem).<br /><strong>Alerta vermelho:</strong> <code>chmod 777</code> dá permissão TOTAL para qualquer usuário — péssima prática de segurança!</p>
+                </div>
+              </div>
+              <p><strong>Teste agora no terminal acima:</strong> <code>pwd</code>, <code>ls -la /opt/scripts</code>, <code>cat /etc/passwd</code> e <code>find / -name backup.sh</code>.</p>
+              <div id="p2-quiz-1"></div>
+            </div>
+          </article>
+
+          <!-- Aula P2-2 -->
+          <article class="lesson-card" data-lesson="p2-2">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.2 · LOGS</span>
+                <h3>Pipes (<code>|</code>), <code>grep</code>, <code>head</code>, <code>tail</code>, <code>sort</code> e <code>uniq -c</code></h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p2-2', this.checked)" />Concluída (+50 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                O maior superpoder do Linux é o <strong>pipe (<code>|</code>)</strong>: ele pega a saída de um comando e joga direto como entrada do próximo, igual uma linha de montagem!
+              </p>
+              <pre><code># 1. Filtrar só falhas de login dentro do log SSH/autenticação
+grep LOGIN_FALHA /var/log/auth.log
+
+# 2. Contar quantas linhas deram falha (pipe para wc -l)
+grep LOGIN_FALHA /var/log/auth.log | wc -l
+
+# 3. Ver as últimas 5 requisições web (muito usado em incidente ao vivo!)
+tail -n 5 /var/log/nginx/access.log
+
+# 4. Procurar tentativa de SQL Injection no log do site
+grep UNION /var/log/nginx/access.log</code></pre>
+              <div class="callout cyber">
+                <strong>🕵️ Missão rápida no Terminal Integrado:</strong> rode <code>grep LOGIN_FALHA /var/log/auth.log | wc -l</code> e <code>cat /var/log/nginx/access.log | grep 404 | wc -l</code> para ver quantas falhas de login e quantos erros 404 de scanner existem no servidor!
+              </div>
+              <div id="p2-quiz-2"></div>
+            </div>
+          </article>
+
+          <!-- Aula P2-3 -->
+          <article class="lesson-card" data-lesson="p2-3">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num cyber">AULA 2.3 · WEB</span>
+                <h3>HTTP, Status Codes, Headers &amp; Principais Ataques Web (OWASP)</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p2-3', this.checked)" />Concluída (+50 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Toda vez que você abre um site ou uma API, o navegador faz uma requisição <strong>HTTP/HTTPS</strong> (GET, POST) e o servidor devolve um <strong>código de status</strong> dizendo o que aconteceu.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Código</th><th>Significado</th><th>No Suporte N1 &amp; SOC</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>200</code></td><td>OK</td><td>Página carregou normalmente</td></tr>
+                    <tr><td><code>301 / 302</code></td><td>Redirect</td><td>Redirecionou para outro endereço (ex: HTTP → HTTPS)</td></tr>
+                    <tr><td><code>401</code></td><td>Unauthorized</td><td>Faltou login/token válido (vários 401 seguidos = possível Brute Force!)</td></tr>
+                    <tr><td><code>403</code></td><td>Forbidden</td><td>Logado ou bloqueado, mas <strong>sem permissão</strong> (ex: firewall barrou <code>/.env</code>)</td></tr>
+                    <tr><td><code>404</code></td><td>Not Found</td><td>Não existe (muitos 404 rápidos = <strong>scanner procurando falha!</strong>)</td></tr>
+                    <tr><td><code>500</code></td><td>Internal Server Error</td><td>Erro no código/banco do servidor (às vezes causado por payload de SQLi!)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Teste no terminal:</strong> digite <code>curl -I https://portal.empresa.local</code> para inspecionar os headers de resposta (note quais headers de segurança estão presentes ou ausentes!).</p>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>💉 SQL Injection (SQLi)</h5>
+                  <p>Quando o sistema junta texto do usuário direto na query SQL. Ex: <code>' OR '1'='1</code>. <strong>Defesa:</strong> consultas parametrizadas (<em>prepared statements</em>).</p>
+                </div>
+                <div class="concept-box">
+                  <h5>🎣 Phishing &amp; XSS</h5>
+                  <p><strong>Phishing:</strong> e-mail/site falso para roubar senha (engenharia social). <strong>XSS:</strong> injeção de JavaScript malicioso numa página web.</p>
+                </div>
+              </div>
+              <div id="p2-quiz-3"></div>
+            </div>
+          </article>
+
+          <!-- Aula P2-4 -->
+          <article class="lesson-card" data-lesson="p2-4">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 2.4 · WINDOWS</span>
+                <h3>Windows Corporativo, Active Directory &amp; Comandos de Suporte N1</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p2-4', this.checked)" />Concluída (+50 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Em vagas de <strong>Suporte N1 / Help Desk / Assistente de TI</strong> em empresas médias e grandes, o que mais cai na entrevista e no dia a dia é <strong>Active Directory (AD)</strong> e diagnóstico de Windows!
+              </p>
+              <div class="concept-grid">
+                <div class="concept-box">
+                  <h5>🏢 Active Directory (AD)</h5>
+                  <p>É o "cadastro central" da empresa: controla login, senhas, grupos de permissão e máquinas no domínio. Organizado em <strong>OUs</strong> (Financeiro, TI, RH). Quase 40% dos chamados N1 são desbloqueio de conta e reset de senha no AD!</p>
+                </div>
+                <div class="concept-box">
+                  <h5>⚙️ GPO (Group Policy Object)</h5>
+                  <p>Regras aplicadas automaticamente em centenas de PCs: bloquear pendrive, exigir senha forte, mapear pasta de rede e instalar programas. Comando para forçar atualização: <code>gpupdate /force</code>.</p>
+                </div>
+              </div>
+              <pre><code># Comandos Windows que você usa no dia a dia do N1:
+whoami                  # mostra domínio\usuário logado
+hostname                # mostra o nome do computador na rede
+gpupdate /force         # força o PC a baixar novas regras (GPO) do AD
+ipconfig /flushdns      # limpa cache DNS travado
+tasklist                # lista programas/processos abertos
+sfc /scannow            # verifica e repara arquivos corrompidos do Windows</code></pre>
+              <div id="p2-quiz-4"></div>
+            </div>
+          </article>
+
+          <!-- Aula P2-5 -->
+          <article class="lesson-card" data-lesson="p2-5">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num cyber">AULA 2.5 · PYTHON 2</span>
+                <h3>Automação Python Nível 2 (<code>urllib</code>, <code>csv</code>, <code>re</code> e <code>hashlib</code>)</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p2-5', this.checked)" />Concluída (+70 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Todos os 4 scripts abaixo usam <strong>somente a biblioteca padrão do Python</strong> (sem instalar nada com <code>pip</code>). Resolva um por dia no VS Code na pasta <code>python-pratica/</code>!
+              </p>
+              <div class="py-ex">
+                <div class="py-ex-top"><strong>🌐 Monitor de Status HTTP &amp; Headers</strong><span class="file-tag">python-pratica/10_http_e_status.py</span></div>
+                <p>Cheque URLs (200, 404, 500, erro DNS) e inspecione cabeçalhos de segurança usando <code>urllib.request</code>.</p>
+              </div>
+              <div class="py-ex">
+                <div class="py-ex-top"><strong>📊 Relatório CSV de Chamados</strong><span class="file-tag">python-pratica/11_relatorio_csv_chamados.py</span></div>
+                <p>Gere <code>chamados_janeiro.csv</code> e depois leia o arquivo de volta calculando chamados abertos, tempo médio e clientes prioritários.</p>
+              </div>
+              <div class="py-ex">
+                <div class="py-ex-top"><strong>🕵️ Parser de Logs Web com Regex</strong><span class="file-tag">python-pratica/12_regex_parser_logs.py</span></div>
+                <p>Use <code>re</code> para extrair IPs únicos de <code>web_access.log</code> e detectar varreduras (<code>/.env</code>, <code>/wp-login.php</code>) e SQL Injection (<code>UNION SELECT</code>).</p>
+              </div>
+              <div class="py-ex">
+                <div class="py-ex-top"><strong>🔐 Hash SHA-256 &amp; Força de Senha</strong><span class="file-tag">python-pratica/13_hash_e_senhas.py</span></div>
+                <p>Veja o efeito avalanche do SHA-256, gere o hash de integridade de um arquivo real (<code>acessos.log</code>) e crie um avaliador de força de senha.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== ABA 4C: PARTE 3 — FEVEREIRO (SOC, CASOS REAIS & CARREIRA) ==================== -->
+        <section class="tab-panel" id="tab-parte3">
+          <div class="hero">
+            <span class="hero-badge">Parte 3 · Fevereiro 2027 · Dias 45 a 60</span>
+            <h2>🚨 SOC na Prática, 5 Casos Reais de Incidente &amp; Portfólio Final</h2>
+            <p>
+              Em fevereiro você deixa de ser estudante e pensa como <strong>Analista em plantão</strong>:
+              investiga incidentes reais usando o terminal integrado, entrega o <strong>Mini-SIEM em Python</strong>
+              para o seu GitHub/LinkedIn e fecha a preparação de entrevistas técnicas!
+            </p>
+          </div>
+
+          <div class="phase-banner feb">
+            <strong>💡 Como resolver os Casos Reais abaixo:</strong>
+            Cada caso tem um botão <strong>"Abrir no Terminal →"</strong> que já leva você direto para o Terminal Integrado Linux/SOC com os logs do incidente carregados. Investigue primeiro e só depois escolha a causa raiz!
+          </div>
+
+          <!-- Aula P3-1 -->
+          <article class="lesson-card" data-lesson="p3-1">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num cyber">AULA 3.1 · IR</span>
+                <h3>Como funciona um SOC N1 &amp; Ciclo de Resposta a Incidentes</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p3-1', this.checked)" />Concluída (+50 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Um <strong>SOC (Security Operations Center)</strong> é a central que monitora alertas 24x7. Como Analista N1, seu papel é fazer a <strong>triagem</strong>: separar falso positivo de ataque real, coletar evidência e acionar contenção antes que vire desastre!
+              </p>
+              <ol class="step-list">
+                <li><span class="step-badge">1. DETECTAR</span><div>Analisar alerta (SIEM, firewall, antivírus, chamado de usuário) e validar se é real ou falso positivo.</div></li>
+                <li><span class="step-badge">2. CONTER</span><div><strong>Frear o sangramento:</strong> bloquear IP no firewall, desativar conta comprometida ou tirar o PC da rede (<strong>não desligue o PC</strong> se precisar de perícia da memória!).</div></li>
+                <li><span class="step-badge">3. ERRADICAR</span><div>Remover malware, corrigir a vulnerabilidade, fechar porta exposta e trocar senhas/tokens afetados.</div></li>
+                <li><span class="step-badge">4. RECUPERAR</span><div>Restaurar serviços/backups limpos e monitorar de perto para garantir que o invasor não voltou.</div></li>
+                <li><span class="step-badge">5. DOCUMENTAR</span><div>Registrar linha do tempo, IPs/IOCs, causa raiz e lições aprendidas para evitar que aconteça de novo.</div></li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- Aula P3-2: 5 CASOS REAIS -->
+          <article class="lesson-card" data-lesson="p3-2">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num cyber">LAB 3.2 · CASOS</span>
+                <h3>🕵️ 5 Casos Reais de Plantão (Suporte N1 + SOC Jr) — +60 XP cada!</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p3-2', this.checked)" />Concluída (+80 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Investigue cada chamado real abaixo usando o Terminal Integrado Linux/SOC e escolha o <strong>diagnóstico correto + ação imediata</strong>. Clique em qualquer comando sugerido para executá-lo automaticamente no terminal!
+              </p>
+              <div class="case-grid" id="realCasesContainer"></div>
+            </div>
+          </article>
+
+          <!-- Aula P3-3: Capstone -->
+          <article class="lesson-card" data-lesson="p3-3">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num cyber">CAPSTONE 3.3</span>
+                <h3>🏆 Projeto Final de Fevereiro: Mini-SIEM Triage CLI</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p3-3', this.checked)" />Concluída (+100 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">
+                Este é o projeto que vai fechar suas férias com chave de ouro e virar seu <strong>Post de Marco Final no LinkedIn</strong>! Ele junta Python puro, Regex, análise de múltiplos logs, integridade SHA-256 e exportação CSV.
+              </p>
+              <div class="py-ex">
+                <div class="py-ex-top"><strong>🚀 Esqueleto completo no VS Code</strong><span class="file-tag">python-pratica/14_mini_siem_triage.py</span></div>
+                <p>Lê <code>acessos.log</code> e <code>web_access.log</code>, classifica alertas em <code>CRITICA</code> / <code>ALTA</code> / <code>MEDIA</code>, calcula o hash SHA-256 das evidências e exporta <code>relatorio_incidentes.csv</code>.</p>
+              </div>
+              <div class="callout tip">
+                <strong>Roteiro de 4 dias (30 min/dia):</strong> Dia 53 (<code>calcular_sha256_arquivo</code>) → Dia 54 (<code>analisar_brute_force</code>) → Dia 55 (<code>analisar_ataques_web</code>) → Dia 56 (<code>exportar_relatorio_csv</code> + commit + push!).
+              </div>
+            </div>
+          </article>
+
+          <!-- Aula P3-4: Entrevista STAR -->
+          <article class="lesson-card" data-lesson="p3-4">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">AULA 3.4 · VAGA</span>
+                <h3>🎤 Perguntas Reais de Entrevista (N1 / Infra / Estágio SOC)</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p3-4', this.checked)" />Concluída (+50 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">Treine responder em voz alta usando o método <strong>S.T.A.R.</strong> (Situação → Tarefa → Ação → Resultado). Clique para abrir a resposta modelo só depois de pensar na sua!</p>
+              <details class="hint-box"><summary>1. "Um usuário está sem internet e só o PC dele caiu. Qual o seu passo a passo?"</summary><div class="hint-content">Começo pelo físico (cabo/LED ou Wi-Fi e conferir escopo). Rodo <code>ipconfig /all</code> para ver se pegou IP válido ou <code>169.254.x.x</code> (falha DHCP). Depois testo <code>ping 192.168.1.1</code> (Gateway), <code>ping 8.8.8.8</code> (WAN/operadora) e <code>ping google.com</code> / <code>nslookup</code> (DNS).</div></details>
+              <details class="hint-box"><summary>2. "Como você lida com um usuário nervoso ou sem paciência?"</summary><div class="hint-content">Escuto sem interromper, valido o impacto no trabalho dele ("entendo a urgência, já vou priorizar"), comunico de forma simples (sem jargão técnico) o que estou testando e dou previsão de retorno.</div></details>
+              <details class="hint-box"><summary>3. "Você ainda não tem experiência CLT em TI. Por que deveríamos te contratar?"</summary><div class="hint-content">Mostre o que você <strong>faz de verdade</strong>: faculdade em andamento + disciplina diária comprovada no GitHub com exercícios em Python escritos à mão, domínio de diagnóstico de Redes N1, SQL em logs e Linux básico.</div></details>
+              <details class="hint-box"><summary>4. "Qual a diferença entre um erro 401, 403, 404 e 500?"</summary><div class="hint-content"><code>401</code> = não autenticado (falta login/senha válida); <code>403</code> = autenticado ou bloqueado, mas sem permissão; <code>404</code> = recurso não existe (comum em varreduras); <code>500</code> = erro interno do servidor/aplicação.</div></details>
+              <details class="hint-box"><summary>5. "Vimos 50 tentativas de login SSH falhas vindas de um IP externo. O que você faz?"</summary><div class="hint-content">Confirmo nos logs (<code>/var/log/auth.log</code>) se alguma tentativa teve sucesso (<code>LOGIN_OK</code> / <code>Accepted</code>), salvo as evidências/hash, bloqueio o IP no firewall (contenção), reviso se há falha de política/MFA e documento o incidente.</div></details>
+            </div>
+          </article>
+
+          <!-- Aula P3-5: Checklist Carreira Fev -->
+          <article class="lesson-card" data-lesson="p3-5">
+            <div class="lesson-header">
+              <div class="lesson-title-wrap">
+                <span class="lesson-num">META 3.5 · FEV</span>
+                <h3>✅ Checklist Final de Fevereiro — Pronto pro Mercado!</h3>
+              </div>
+              <label class="check-label"><input type="checkbox" onchange="toggleLesson('p3-5', this.checked)" />Concluída (+60 XP)</label>
+            </div>
+            <div class="lesson-body">
+              <p class="lesson-intro">Marque cada conquista real que você fechar até o final de fevereiro (salvo automaticamente no navegador!):</p>
+              <div id="careerChecklistContainer"></div>
             </div>
           </article>
         </section>
